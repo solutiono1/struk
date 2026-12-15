@@ -1,0 +1,88 @@
+# Truth register — verified facts, decisions, and boundaries
+
+Last consolidated: 2026-12-15 (Day 1 start). Anything marked "as measured" was observed in this session; re-verify before final submission if it matters to a claim.
+
+## 1. Hackathon (Cortensor Hackathon #5)
+
+- DoraHacks 2418; kickoff 2026-10-16; **deadline 2026-12-18 07:59 UTC**; prize pool **$1,150** (vs $3,000 for #4); 50% paid as one-month-locked staking; 393 hackers; evaluation/winner announcement TBD; Portal and Gemma4 access coordination TBD.
+- Submission must use **OpenMinion 0.1 Python SDK** as a meaningful part of the runtime; require README, **Building Blocks Tested**, **What We Learned**, demo video (1–5 min, real model-backed run); bonus for bug report + substantive fix PR.
+- Scoring: working functionality 25% · SDK usage 20% · reproducibility/demo 20% · **building-block findings 25%** · Cortensor relevance 10%.
+- Screening rejects: prompt-only apps, scripted execution, insufficient evidence, workflows that bypass the required runtime. Historically 115 submissions / ~19% passed screening.
+- Portal/router use is optional/encouraged; hosted Portal is degraded and has no access key here (see §5).
+
+## 2. Locked product decisions (2026-12-15)
+
+- **Name:** **Struk** (Indonesian for a receipt slip; short, product-like, matches the paper-receipt UI metaphor). Runner-up was Sanad (Arabic: document/credential). Repo: `solutiono1/struk` (user creates it).
+- **Demo order:** **retail tenant first**, Cortensor tenant second (read-only). Both tenants fully built. Default UI tenant = retail.
+- **Pitch:** *Struk — an AI support agent that answers, acts, holds, and proves.* Cortensor sells cheap inference; businesses won't buy it without receipts. We built the receipt layer and the reference app.
+- **Merged product (Path A + Path B):** routing ledger UX + verification engine. Differentiation from Cortensor Guard / Router Sentinel / consensus verifiers: claim-level grounding to specific tool results; receipt derived from runtime stats, hashed and hybrid-signed, verifiable offline by a third party; approval-gated write with idempotency; per-phase cost attribution that exposes the real cost of "cheap" routing.
+- **Runtime:** OpenMinion 0.1.x Python SDK. Backend: **FastAPI**, same routes as the old Express app (`/api/chat`, `/api/usage`, `/api/health`, `/api/auth/verify`) so `public/index.html` is largely reused. Node/Express dropped. BTL gateway dropped (keep design, not vendor).
+- **Model path:** Gemini via OpenMinion `openai` provider pointed at `https://generativelanguage.googleapis.com/v1beta/openai`, model `gemini-3.5-flash-lite` (tool calling verified; ~10 s/turn). `gemini-3.5-flash` times out (>90 s). Provider must remain switchable by env/config (Cortensor Portal as a one-env-var switch if key exists).
+- **Tenants:** `retail` (tools: `lookup_order` READ_ONLY, `get_return_policy` READ_ONLY, `issue_refund` WRITE_SAFE approval-gated with idempotency key) and `cortensor` (read-only: `check_network_status` from `api.cortensor.app/health` + `/public/stats/summary` with timeout and timestamped bundled snapshot fallback; `lookup_model_catalog` static snapshot). Out-of-scope asks → hold/escalate, never a fabricated action. No fake write tool for Cortensor tenant.
+- **Auth:** Google sign-in only, one Google account = one isolated user account (conversations, ledger, cache namespace, receipts). No bypass flag in app code; tests mock the Google verifier. Consent on first sign-in.
+- **PQC scope (honest terms only):** canonicalize receipt (RFC 8785 JCS) → SHA-256 Merkle root over evidence items → hybrid **Ed25519 + ML-DSA-65** signatures (both must verify) → key manifest with IDs/rotation → offline `verify` CLI → OpenSSL cross-check. No on-chain anchor required (stretch only and never called PQC); no PQ transport/chain/“quantum-safe AI” claims.
+- **Compliance:** the 10 items in `compliance.md` are in scope (2 are N/A and documented as such).
+- **License:** Apache-2.0 (intended; add LICENSE file before public push).
+- **Author/contributor:** only the user `Solution <solutionkanu206128@gmail.com>` / GitHub `solutiono1`. No AI co-authors. See `agents/claude.md`.
+
+## 3. Origin repo — `solutiono1/receipts` (user's own prior build)
+
+- Created 2026-07-04, last push 2026-07-05; for BTL Runtime Hackathon (Jul 3–5 2026). No LICENSE, no tests.
+- Files: `server.js` (~18 KB Express), `public/index.html` (~31 KB, 915 lines vanilla JS), `README.md`, `package.json`, `.env.example`.
+- **Worth keeping:** receipt/ledger metaphor; per-answer model/cache/escalation/hold/cost; fail-safe orientation (unparseable classification → sensitive; critic non-yes → hold; discarded work still costed); real pricing labelled `est.` where estimated; finished ledger UI (sign-in gate, clock, tear animation, ledger panel, mascot, quick prompts).
+- **Weaknesses to fix (all in scope):** no tools (chat wrapper only); receipt not hashable/signed/replayable; in-memory `Map` cache; one-word classifier with no confidence; display-only keyword lists; zero tests / no typed contracts.
+- UI routes it calls today: `POST /api/auth/verify`, `POST /api/chat`, `GET /api/usage`; response fields read by UI include `reply, model, status, cost, costIsEstimate, routingCost, generationCost, generationCostIsEstimate, criticCost, reason`. Statuses used: `ROUTED`, `ESCALATED`, `HELD`, `CACHE_HIT`, `CACHE_HIT_ESCALATED`.
+
+## 4. OpenMinion environment and verified findings
+
+- Installed checkout `/home/solution/openminion` (v0.1.26, Apache-2.0); working venv `/home/solution/openminion/.venv` (Python 3.12.16, `openminion` imports, `Agent` imports). Config at `/home/solution/openminion/.openminion/agents.json` (provider `openai` → Gemini base_url).
+- Working Gemini key stored in `/home/solution/.config/watch/.env` (`GEMINI_API_KEY`, prefix `AQ.Ab8`); `OPENAI_API_KEY` there has no credits. Never commit keys.
+- `Agent` API confirmed from source: `Agent(instructions=..., config_path=..., agent_id=..., model=..., tools=[...], forced_tools=[...], session_id=..., output_type=...)`; `agent.run(message, session_id=..., timeout_seconds=..., approval_callback=...)`; `AgentRunResult` has `text, output, raw, run_id, run_state, session_id, id, metadata, stats, thread_id`. `@tool(min_scope="READ_ONLY", idempotent=True)` decorator exists.
+- Reproduced locally during research (recorded; re-confirm in Day 1 tests/runs before citing as current):
+  - **#719** first-turn `task_update` failure: "I could not safely update the task conditions…" on `"hello"`.
+  - **#1074** `"hello"` consumed **11,054 input tokens** in one call; upstream: one-line turn ≈45 KB (~11k-token) prompt, retried 7–9×.
+  - **#618** state DBs created **0644 world-readable**.
+  - **#603** in-process fallback after daemon turn fails with `Session 'cli-run' belongs to target 'cli-user', not 'api-user'`.
+- Other verified issue facts (from repo issue search): #1031 stalled session locking, #1021 "closure judgment unavailable" as text, #602 truncated/safety output reported normal, #328 judge replaced correct tool-grounded answer with refusal, #478 freshness guard passes stale memory as evidence, #642 approval binding itself works (exact invocation hash, allow_once/deny, durable events).
+- Architecture gap (issue/PR target): `src/openminion/modules/identity/` has **no signing primitives**; approvals bind via plain `stable_invocation_hash` (`policy/runtime/service.py`); artifacts are unsigned → locally sound, externally unverifiable.
+- New finding candidate: fixed ~11k-token brain prompt means “cheap routing” (classifier + answer + verifier calls) can cost **more** than a single strong call on OpenMinion. Publish measured table from our own runs.
+- Repo scale facts: ~2,378 of ~2,700 commits by `wireindevice`; 256 open issues at research time; releases ~2×/week (0.1.12→0.1.26 in six weeks).
+
+## 5. Cortensor ecosystem (measured 2026-12-14 unless noted)
+
+- `api.cortensor.app/v1/models` → **401** `missing_api_key`. No Portal key available in this environment.
+- `api.cortensor.app/health`: `tracked_session_count: 11`, every session capacity `1`; pools `gemma4, oss-120b, oss-20b, qwen`; `oss-120b` has `session_count: 0`, "no_pinned_capacity".
+- `api.cortensor.app/public/stats/summary` last 24 h (at measurement): **487 requests → 219 completed, 268 failed = 45% success**; p50 **17.7 s**, p95 **436.6 s**; `status.state: "incident"`; disruption-resolved event spans the window.
+- Explorer stats: 3,335,905 blocks, 6,677,119 txs, **172 total addresses**, 33,071 txs today (~38.8k tx/address — inference: scripted/sequencer-heavy, not 172 real users).
+- Engine/router/contracts closed source: `github.com/cortensor` has 4 public repos (`community-projects`, `installer`, `salt`, deprecated `desktop-app`).
+- Chains: Mainnet Lite (Mainnet-0) = Arbitrum One (42161); Mainnet Full (Mainnet-1) = Cortensor COR L3 (4485770); testnets Arb Sepolia / Testnet-1A.
+- Products: Portal + API Gateway (OpenAI/Anthropic compatible), Dashboard, Explorer, Router Node (no public URL listed), Corgent (trust oracle; docs only — `corgent.cortensor.network` does not resolve), Bardiel (`bardiel.tech`), PyClaw (local-first agent framework, docs only, no endpoint), OpenMinion (separate project, not a Cortensor product, Apache-2.0, 135 stars/135 forks at research time).
+- Docs legal disclaimer (GitBook) calls platform and `$COR` "EXCLUSIVELY EXPERIMENTAL TESTNET/DEVNET SIMULATIONS… ZERO FINANCIAL VALUE"; docs-v2 claims authority to blacklist/freeze/seize wallets.
+- $COR as of 2026-12-14: ~$0.000704, mcap **$538K**, −97.2% from ATH $0.02535 (2024-12-25), 24h volume **$6,541** (CoinGecko; circulating supply inconsistent across trackers).
+- Community: Discord invite in hackathon brief dead (`Unknown Invite`, code 10006); promised dedicated submission repo nonexistent with unanswered Q&A questions on 2026-11-15, 2026-11-28, 2026-12-13; maintainer confirmed `openminion/openminion` is not the submission target.
+- Portal/OpenMinion caveats: 480 s timeout documented; concurrent requests can surface `router_v4_correlation_mismatch` as 502.
+- **Implication:** demo must not depend on Portal. Provider-agnostic via config; Portal reliability under agent concurrency is a documented finding, not a dependency.
+
+## 6. Prior art / competitors at Hackathon #5 (research snapshot)
+
+- ~115 submissions; ~40 public repos scanned. Saturated lanes: research brief (×6), issue/PR triage (×9), bounty/airdrop radar (×5), security/guard/sentinel/quorum (×8), probe suites (MinionProbe: 46 issues + 59 merged PRs; Gauntlet 36 probes; amnesia).
+- Taken lane: "Cortensor Guard — validated inference routing with retry, escalation and auditable receipts", Router Sentinel, redundant-consensus verifier. We enter it differently via claim-level grounding + genuinely verifiable receipts + approval-gated write + per-phase cost attribution.
+- Empty lanes noted: human-in-the-loop UI, long-running scheduling, cross-session memory, cost/metering, verification of claims about shipped work.
+
+## 7. Tooling facts for PQC (verified 2026-12-14)
+
+- `openssl 3.5.5`: has `ML-DSA-44/65/87` and `SLH-DSA`; generated ML-DSA-65 key, signed, verified → "Signature Verified Successfully". Artifacts in `/tmp/opencode/pq` (temporary).
+- `cryptography 46.0.5` here has **no** `ml_dsa`/`ml_kem` modules.
+- PyPI: `pqcrypto` 1.0.0, `dilithium-py` 1.5.1 (pure Python, `py3-none-any` wheel), `liboqs-python` 0.17.0.
+- Plan: sign via OpenSSL CLI (or pure-Python lib) and verify via `dilithium-py` for cross-implementation check.
+
+## 8. Honest non-claims (do not cross)
+
+- No "quantum-safe AI"; PQC protects keys/signatures, not model behavior.
+- No PQ transport (TLS X25519MLKEM768 hybrid already exists).
+- No ML-KEM encryption of local state as a fix for #618 (fix is permissions/KMS).
+- No PQ on-chain claims (EVM is secp256k1/keccak); optional chain anchor is ordering only.
+- No claim that Portal was used for the demo unless a real Portal key + successful run exists.
+- No claim that all OpenMinion findings are novel; distinguish reproduced upstream issues from our new findings.
+- No legal over-claim: compliance files are product hygiene, not legal advice.
+- Market/on-chain numbers are point-in-time snapshots and must be labelled with dates.
