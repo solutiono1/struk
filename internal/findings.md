@@ -11,6 +11,15 @@ Scoring values building-block findings at 25%. Rule: every entry has evidence (c
 | F3 | **#618** state DBs created **0644 world-readable** | open ~6 weeks at research | observed locally | verify fresh project-local dir; we lock ours to 0700/0600 |
 | F4 | **#603** in-process fallback after daemon turn → `Session 'cli-run' belongs to target 'cli-user', not 'api-user'` | open (#603 / related #574/#578) | observed locally during research | test whether our Agent usage path hits it; document workaround |
 
+### Day 1 additions (2026-12-15, 0.1.26)
+
+| ID | Finding | Evidence | Status |
+|---|---|---|---|
+| F7 | **Agent profile display name breaks resolution.** `agents.struk.name="Struk"` + `Agent(agent_id="struk")` → `UnknownProfileError: Unknown agent profile 'Struk'`; `services/runtime/ingress/requests.py` uses `agent_profile.name` as the id. | command/output captured in session; reproduce in a small script using our committed config with name changed. | confirmed; candidate upstream issue + tiny PR |
+| F8 | **Freshness verifier rejects valid tool evidence.** `lookup_order` returned `delivered_on: 2026-12-10`; runtime refused with "Missing exact-date evidence…" because only keys in `_DATED_EVIDENCE_KEYS` are accepted. | tool run output; code path `modules/brain/runtime/verification/policy.py` `_DATED_EVIDENCE_KEYS` / `_contains_dated_evidence`. | confirmed; workaround `observed_at`; likely linked to #478 |
+| F9 | **Leaked tool invocation as final answer.** With tools disabled and prior session context, reply was `file.list(path=".")` and stats showed 0 tool calls; without validation this would be shown as an answer. | observed in smoke attempt; runtime guard added. | confirmed; guard in `struk/runtime.py` |
+| F10 | **Tool surface cost blow-up.** No explicit tool list + prompt that triggers tool use produced 89,821 input tokens / 12 calls / 10 tool calls and a token-budget refusal; explicit `tools=[]` reduced a hello turn to 4,628 tokens / 3 calls. | `docs/evidence/day1/` + session outputs. | confirmed; feeds F5 cost table |
+
 ## B. New finding to measure and publish (ours)
 
 **F5 — "Cheap routing" can cost more than one strong call on OpenMinion.**

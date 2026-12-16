@@ -1,0 +1,81 @@
+{
+  "default_agent": "struk",
+  "providers": {
+    "openai": {
+      "api_key": "",
+      "api_key_env": "GEMINI_API_KEY",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "enable_vision_input": false,
+      "http_connection_reuse_enabled": true,
+      "max_tokens": 0,
+      "model": "gemini-3.1-flash-lite-preview",
+      "provider_identity": {},
+      "temperature": 0.2,
+      "timeout_seconds": 90,
+      "tool_call_strategy": "hybrid"
+    },
+    "cortensor": {
+      "api_key": "",
+      "api_key_env": "CORTENSOR_API_KEY",
+      "api_mode": "auto",
+      "base_url": "http://127.0.0.1:8080/api/v2/completions",
+      "dedicated_session_ids": [],
+      "ephemeral_session_ids": [],
+      "frequency_penalty": 0.0,
+      "http_connection_reuse_enabled": true,
+      "max_tokens": 4096,
+      "model": "gpt-oss-20b",
+      "node_type": 0,
+      "precommit_timeout_seconds": 300,
+      "presence_penalty": 0.0,
+      "privacy_level": "high",
+      "prompt_type": 1,
+      "result_wait_attempts": 3,
+      "result_wait_interval_seconds": 2.0,
+      "session_id": 1,
+      "session_ids": [],
+      "session_parallel_requests": 1,
+      "session_pool": "auto",
+      "session_retry_rounds": 1,
+      "stream": false,
+      "temperature": 0.2,
+      "timeout_seconds": 420,
+      "tool_call_strategy": "hybrid",
+      "top_k": 0,
+      "top_p": 1.0,
+      "transport_timeout_buffer_seconds": 30
+    }
+  },
+  "agents": {
+    "struk": {
+      "name": "struk",
+      "default_channel": "console",
+      "provider": "openai",
+      "role": "support assistant",
+      "system_prompt": "You are Struk, a support assistant. Answer using only the tools and context provided. If you do not have evidence, say so and hold for a human. Never invent order data, policy, refunds, or Cortensor statistics.",
+      "thinking": ""
+    }
+  },
+  "action_policy": {
+    "mode": "auto",
+    "default_action": "require_confirm",
+    "allow_read_only_without_prompt": true,
+    "affirmative_tokens": ["yes", "y", "proceed", "go", "confirm", "sure", "approve"],
+    "negative_tokens": ["no", "n", "cancel", "stop", "abort", "deny"]
+  },
+  "enabled_channels": ["console"],
+  "runtime": {
+    "chat_turn_timeout_seconds": 90.0,
+    "brain_turn_timeout_seconds": 300,
+    "agent_loop_max_steps": 12,
+    "agent_loop_tool_result_max_chars": 4000,
+    "debug_enabled": false,
+    "daemon_auto_start": false
+  },
+  "storage": {
+    "backend": "sqlite"
+  },
+  "security": {
+    "allow_shell": false
+  }
+}
