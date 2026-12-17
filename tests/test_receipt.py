@@ -67,6 +67,21 @@ def test_receipt_is_runtime_derived_and_never_contains_raw_message() -> None:
     assert receipt["llm_call_counts_by_purpose"] == {"entry": 1}
 
 
+def test_cli_verify_reports_missing_files(tmp_path: Path, capsys) -> None:
+    from struk.cli import main
+
+    code = main(
+        [
+            "verify",
+            str(tmp_path / "missing.json"),
+            "--manifest",
+            str(ROOT / "keys.json"),
+        ]
+    )
+    assert code == 2
+    assert "could not read receipt" in capsys.readouterr().out
+
+
 def test_account_ref_is_pseudonymous_and_stable() -> None:
     first = account_ref("acct-123")
     second = account_ref("acct-123")

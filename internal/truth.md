@@ -101,7 +101,7 @@ Last consolidated: 2026-12-15 (Day 1 start). Anything marked "as measured" was o
 
 - **Tools must return dicts with top-level `observed_at` + `source`.** Original tools returned JSON strings; OpenMinion's freshness verifier did not parse the string payload, causing intermittent "Missing exact-date evidence for an exact-date freshness answer" (`live_day2_summary_run1.json`). Returning dicts puts keys top-level in `tool_results` and fixed it. Evidence extraction in `struk/grounding.py` handles both dict and legacy nested JSON-string shapes.
 - **Grounding timestamp normalization:** deterministic claim check extracts dates/times from ISO timestamps; claims like `00:21:36` match `observed_at` fractional timestamps after `_TIMESTAMP`/`_with_timestamp_parts` (test `test_grounding_matches_iso_timestamp_date_and_time_parts`).
-- **Live full-flow result (`docs/evidence/day2/live_day2_summary.json`, ok true, 20 checks):**
+- **Live full-flow result (`docs/evidence/day2/live_day2_summary.json`, ok true, 19 checks):**
   - retail order 1042 → ROUTED, answer "Order 1042 was delivered on 2026-12-10 to the front desk.", 13,226 in / 418 out, 6 LLM calls, `lookup_order` evidence `demo_fixture`, grounding passed.
   - normalized cache repeat → CACHE_HIT, 0 tokens/calls/cost, references original receipt.
   - refund propose → APPROVAL_REQUIRED ($84.50, order 1042), 6,606 in / 318 out, 4 calls; approve executes exactly once (`rf_9d65e54e927f4d6cb9e21407d81f1991`), replay same result, one DB row; mode `fixture`; action receipt verifies.
@@ -113,3 +113,15 @@ Last consolidated: 2026-12-15 (Day 1 start). Anything marked "as measured" was o
 - **Fonts self-hosted:** IBM Plex Mono 400/500/600 + Sans variable under `web/fonts/`, served by `/fonts/{name}`; no Google Fonts request at runtime. Only external browser script remains Google Identity Services.
 - **Compliance alignment:** age confirmation is **13+** in UI/Privacy/compliance (was stale 18+ in early docs); privacy deletion wording updated to hard delete of account + linked rows (matches code/test).
 - **Costs:** provider returns no currency cost; ledger labels unpriced / `$0.0000` computed from zero price table — never claim provider is free.
+
+
+## 10. Day 4 verified facts (2026-12-17, follow-up block)
+
+- **Offline test suite:** `41 passed` (`.venv/bin/python -m pytest -q`), including `struk verify` CLI tests (valid exit 0, tampered exit 1, missing manifest exit 2).
+- **CLI verify:** `.venv/bin/python -m struk.cli verify docs/evidence/day2/receipt_retail_order.json --manifest keys.json` → `ok: true`, recomputed root matches, exit 0.
+- **OpenSSL stock-CLI cross-check:** `scripts/openssl_crosscheck.py` recomputes root (20 leaves, `64d6d889…86ee`) and verifies raw signature bytes with `openssl pkeyutl -verify` outside `struk.verify`: original Ed25519 + ML-DSA-65 both "Signature Verified Successfully"; tampered `status→ESCALATED` root mismatch + both fail. Output: `docs/evidence/day2/openssl_crosscheck.txt`. Still same OpenSSL backend for ML-DSA; not a second implementation.
+- **UI smoke rerun after fonts route:** `ok: true`, 29/29 checks, 0 page/console errors, screenshots refreshed in `docs/evidence/day2/ui/`; `/fonts/ibm-plex-mono-400.woff2` HTTP 200.
+- **Public docs written:** root `README.md`, `BUILDING_BLOCKS_TESTED.md`, `WHAT_WE_LEARNED.md`, `THREAT_MODEL.md`, `THIRD_PARTY.md`.
+- **Upstream:** issue https://github.com/openminion/openminion/issues/1227 and PR https://github.com/openminion/openminion/pull/1228 (base `dev`, commit `cfa708cb6`, 18 freshness-routing tests pass / 32 with contract tests); evidence in `docs/evidence/upstream/`. Both OPEN.
+- **Demo video:** `docs/demo/struk_demo.mp4`, 2:59 (179.2s), 1440×900, 25 fps, H.264+AAC, ~7 MB; real Playwright recording of live app with real Gemini/OpenMinion calls; narration synthesized via Google Translate public TTS (disclosed); browser session operator-minted cookie (no app bypass, disclosed); first-visit cookie banner remains visible. Run log `docs/demo/raw/walkthrough.json` (marks 0–156.5s, replies/chips recorded). Intermediate raw `.webm` 33.8 MB and audio are gitignored.
+- **Staged audit:** no actual `GEMINI_API_KEY` value in staged files; no `.env`/private keys/`data/`/raw media staged; commits authored/committed only by `Solution <solutionkanu206128@gmail.com>`; no AI co-author trailers; UI/Privacy 13+ consistent; only external browser script is Google Identity Services.

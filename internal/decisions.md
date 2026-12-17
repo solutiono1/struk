@@ -33,7 +33,7 @@ Newest entries at the bottom. Format: date — decision — why — alternatives
 - Struk = Indonesian for a (paper) receipt slip; matches UI metaphor, short, product-like. Runner-up Sanad (trust/document connotation). Brand spelled `Struk` (title case), package `struk`, repo lowercase.
 
 ## 2026-12-15 — D9: Google sign-in only; no bypass flag in app code
-- One Google account = one isolated account (conversation, ledger, cache namespace, receipts). Tests mock the Google verifier; no DEMO_MODE backdoor in production app. First sign-in requires consent + 18+ confirmation.
+- One Google account = one isolated account (conversation, ledger, cache namespace, receipts). Tests mock the Google verifier; no DEMO_MODE backdoor in production app. First sign-in requires consent + 13+ confirmation (age threshold aligned to 13+ in later note).
 
 ## 2026-12-15 — D10: 10 compliance/professionalism items in scope
 - See `compliance.md`. Two are N/A (no emails sent, no reviews exist) and are documented rather than faked.

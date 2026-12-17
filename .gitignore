@@ -24,6 +24,14 @@ keys/private/
 *.pem
 *.key
 
+# demo video intermediates (final MP4, poster, captions, and logs are committed)
+docs/demo/raw/*.webm
+docs/demo/raw/*.png
+docs/demo/audio/
+docs/demo/narration.wav
+docs/demo/title.mp4
+docs/demo/end.mp4
+
 # OS/editor
 .DS_Store
 .idea/
