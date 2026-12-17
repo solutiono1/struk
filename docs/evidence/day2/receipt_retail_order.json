@@ -1,0 +1,190 @@
+{
+  "account_ref": "acct_9c7d0f13fe842d1ad97918e1",
+  "action": null,
+  "answer": {
+    "chars": 57,
+    "sha256": "4a211b6ef86dbe234cf99e9cf4285ad541721815e997162dbc4a347032c5d5fc"
+  },
+  "approval": null,
+  "cache": null,
+  "created_at": "2026-12-17T00:23:09.780760+00:00",
+  "decision": {
+    "confidence": 1.0,
+    "intent": "order_status",
+    "model": "gemini-3.1-flash-lite-preview",
+    "route": "agent",
+    "sensitive": false,
+    "triage_degraded": false,
+    "triage_reason": "The user is inquiring about the delivery status of a specific order number.",
+    "triage_status": "ok"
+  },
+  "evidence": [
+    {
+      "call_id": "call_13308004837168791764",
+      "error": null,
+      "observed_at": "2026-12-17T00:23:02.862132+00:00",
+      "ok": true,
+      "result": {
+        "fixture_version": "2026-12-16",
+        "found": true,
+        "observed_at": "2026-12-17T00:23:02.862132+00:00",
+        "order": {
+          "currency": "USD",
+          "customer_note": "Delivered to the front desk.",
+          "delivered_on": "2026-12-10",
+          "items": [
+            {
+              "name": "Everyday tee (M)",
+              "qty": 1,
+              "sku": "STRK-TEE-M",
+              "unit_price": "34.00"
+            },
+            {
+              "name": "Stoneware mug",
+              "qty": 1,
+              "sku": "STRK-MUG",
+              "unit_price": "22.00"
+            },
+            {
+              "name": "Standard shipping",
+              "qty": 1,
+              "sku": "STRK-SHIP",
+              "unit_price": "28.50"
+            }
+          ],
+          "order_id": "1042",
+          "placed_on": "2026-12-05",
+          "status": "delivered",
+          "total": "84.50"
+        },
+        "source": "demo_fixture"
+      },
+      "result_sha256": "a56264bac4c6aa22836242231d0647f28c88006301125a4357bdd980182a5904",
+      "source": "demo_fixture",
+      "tool_name": "lookup_order"
+    }
+  ],
+  "grounding": {
+    "claims": [
+      {
+        "evidence_refs": [
+          "lookup_order"
+        ],
+        "kind": "date",
+        "supported": true,
+        "text": "20261210"
+      },
+      {
+        "evidence_refs": [
+          "lookup_order"
+        ],
+        "kind": "number",
+        "supported": true,
+        "text": "1042"
+      },
+      {
+        "evidence_refs": [
+          "lookup_order"
+        ],
+        "kind": "order_id",
+        "supported": true,
+        "text": "1042"
+      },
+      {
+        "evidence_refs": [
+          "lookup_order"
+        ],
+        "kind": "status",
+        "supported": true,
+        "text": "delivered"
+      }
+    ],
+    "evidence_count": 1,
+    "reason": "every extracted factual claim appears in the tool results",
+    "status": "passed"
+  },
+  "integrity": {
+    "canonicalization": "RFC8785-JCS",
+    "hash": "SHA-256",
+    "manifest_version": 1,
+    "merkle_leaf_count": 20,
+    "merkle_root_sha256": "64d6d8893ea84e369c85c43b73e8bb2d77498112e919b81a51edbd88928386ee",
+    "signatures": [
+      {
+        "alg": "Ed25519",
+        "key_id": "ed25519-2026-12",
+        "sig": "LVl8uTh3o264pxPfHCyq50YN4ts+O/KD3BE7P3pCYtCJkPTS22leqzn/46Tc3qE/+2BXBAtMxI3G3tXn1QolDA=="
+      },
+      {
+        "alg": "ML-DSA-65",
+        "key_id": "ml-dsa-65-2026-12",
+        "sig": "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"
+      }
+    ],
+    "status": "signed"
+  },
+  "kind": "chat",
+  "llm_call_counts_by_purpose": {
+    "act": 1,
+    "decide": 0,
+    "entry": 1,
+    "follow_up": 0,
+    "freshness_classify": 1,
+    "judge": 1,
+    "plan": 0,
+    "reflect": 1,
+    "self_compaction": 0,
+    "skill_selection": 0,
+    "summarize": 0,
+    "tool_shortlist": 0
+  },
+  "phases": [
+    {
+      "calls": 1,
+      "cost_is_estimate": false,
+      "cost_usd": null,
+      "input_tokens": 277,
+      "model": "gemini-3.1-flash-lite-preview",
+      "name": "triage",
+      "output_tokens": 50,
+      "source": "provider.usage",
+      "status": "ok"
+    },
+    {
+      "calls": 5,
+      "cost_is_estimate": false,
+      "cost_usd": null,
+      "input_tokens": 12949,
+      "model": "gemini-3.1-flash-lite-preview",
+      "name": "answer",
+      "output_tokens": 368,
+      "source": "openminion.stats.aggregate"
+    }
+  ],
+  "reason": null,
+  "receipt_id": "rcpt_5318e487f0de46d7857abf3bdba7ca73",
+  "request": {
+    "message_chars": 20,
+    "message_sha256": "944947fe1107a10e7ba6f4f6ed9ec09df6ed061fa4e1b89367b6512113e6e1ad"
+  },
+  "run": {
+    "model_reported": "brain-orchestrator",
+    "model_requested": "gemini-3.1-flash-lite-preview",
+    "provider": "openminion",
+    "run_id": "8c684fb3376a4cdf9c2940ddc2520c5e",
+    "run_state": "completed",
+    "session_id": "struk-7fe20c381c3f4014-retail",
+    "thread_id": "struk-7fe20c381c3f4014-retail:e50efebca7484151877a01cf7790a28d"
+  },
+  "status": "ROUTED",
+  "tenant": "retail",
+  "usage": {
+    "cache_read_tokens": 0,
+    "duration_ms": 16684,
+    "input_tokens": 13226,
+    "llm_calls": 6,
+    "output_tokens": 418,
+    "tool_calls": 1
+  },
+  "version": "struk.receipt/1"
+}

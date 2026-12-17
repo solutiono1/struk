@@ -1,0 +1,74 @@
+{
+  "account_ref": "acct_9c7d0f13fe842d1ad97918e1",
+  "action": null,
+  "answer": {
+    "chars": 57,
+    "sha256": "4a211b6ef86dbe234cf99e9cf4285ad541721815e997162dbc4a347032c5d5fc"
+  },
+  "approval": null,
+  "cache": {
+    "hit": true,
+    "of_receipt_id": "rcpt_5318e487f0de46d7857abf3bdba7ca73",
+    "original_model": "gemini-3.1-flash-lite-preview",
+    "original_status": "ROUTED"
+  },
+  "created_at": "2026-12-17T00:23:14.819623+00:00",
+  "decision": {
+    "confidence": 1.0,
+    "intent": "repeat",
+    "model": "gemini-3.1-flash-lite-preview",
+    "route": "cache",
+    "sensitive": false,
+    "triage_degraded": false,
+    "triage_reason": "exact normalized question already answered",
+    "triage_status": "skipped"
+  },
+  "evidence": [],
+  "grounding": {
+    "claims": [],
+    "evidence_count": 0,
+    "reason": "exact cache hit; see the original receipt for evidence",
+    "status": "cached"
+  },
+  "integrity": {
+    "canonicalization": "RFC8785-JCS",
+    "hash": "SHA-256",
+    "manifest_version": 1,
+    "merkle_leaf_count": 20,
+    "merkle_root_sha256": "54eccea6d108d08a19e2172f17abe12444a47975d5b3d7fbdf69e614e570cdb7",
+    "signatures": [
+      {
+        "alg": "Ed25519",
+        "key_id": "ed25519-2026-12",
+        "sig": "Oxtcjzxs9WpoJ9l3lyWNyl1Tprx73e3WrkzjCvJPsj5pBBnoy2IeskSpXcGTTTMwpS/1Mux+NZUhm6rI+yg/DA=="
+      },
+      {
+        "alg": "ML-DSA-65",
+        "key_id": "ml-dsa-65-2026-12",
+        "sig": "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"
+      }
+    ],
+    "status": "signed"
+  },
+  "kind": "cache_hit",
+  "llm_call_counts_by_purpose": {},
+  "phases": [],
+  "reason": null,
+  "receipt_id": "rcpt_5c34cc2c05bc40df82b6a0fc7d71c550",
+  "request": {
+    "message_chars": 22,
+    "message_sha256": "23ecd2e0f485bd0d5acfacccaea8498d28484308c5cf7cd8eeb639a2f0727a49"
+  },
+  "run": null,
+  "status": "CACHE_HIT",
+  "tenant": "retail",
+  "usage": {
+    "cache_read_tokens": 0,
+    "duration_ms": 0,
+    "input_tokens": 0,
+    "llm_calls": 0,
+    "output_tokens": 0,
+    "tool_calls": 0
+  },
+  "version": "struk.receipt/1"
+}

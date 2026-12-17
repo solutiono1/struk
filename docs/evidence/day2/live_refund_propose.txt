@@ -1,0 +1,98 @@
+/home/solution/struk/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+/home/solution/struk/.venv/lib/python3.12/site-packages/httpx/_client.py:1144: StarletteDeprecationWarning: You should not use the 'timeout' argument with the TestClient. See https://github.com/Kludex/starlette/issues/1108 for more information.
+  return self.request(
+HTTP 200
+{
+  "reply": "Refund of $84.50 for order 1042 requires approval before it can be issued. I have held the exact action for a human; no refund has been issued.",
+  "model": "gemini-3.1-flash-lite-preview",
+  "status": "APPROVAL_REQUIRED",
+  "reason": "human approval required for issue_refund",
+  "cost": null,
+  "costIsEstimate": false,
+  "routingCost": null,
+  "generationCost": null,
+  "generationCostIsEstimate": false,
+  "criticCost": 0.0,
+  "receipt_id": "rcpt_5de993e209424399826d2c903e316413",
+  "verify_url": "/api/receipts/rcpt_5de993e209424399826d2c903e316413/verify",
+  "run_id": "6a39ad9e8dce445ea53255c8c31c1d15",
+  "session_id": "struk-36cc853c3c4943a5-retail",
+  "tenant": "retail",
+  "input_tokens": 6620,
+  "output_tokens": 329,
+  "llm_calls": 4,
+  "tool_calls": 0,
+  "phases": [
+    {
+      "name": "triage",
+      "model": "gemini-3.1-flash-lite-preview",
+      "input_tokens": 288,
+      "output_tokens": 48,
+      "calls": 1,
+      "cost_usd": null,
+      "cost_is_estimate": false,
+      "source": "provider.usage",
+      "status": "ok"
+    },
+    {
+      "name": "answer",
+      "model": "gemini-3.1-flash-lite-preview",
+      "input_tokens": 6332,
+      "output_tokens": 281,
+      "calls": 3,
+      "cost_usd": null,
+      "cost_is_estimate": false,
+      "source": "openminion.stats.aggregate"
+    }
+  ],
+  "evidence": [],
+  "grounding": {
+    "status": "passed",
+    "claims": [
+      {
+        "text": "1042",
+        "kind": "order_id",
+        "supported": true,
+        "evidence_refs": [
+          "issue_refund"
+        ]
+      },
+      {
+        "text": "84.5",
+        "kind": "number",
+        "supported": true,
+        "evidence_refs": [
+          "issue_refund"
+        ]
+      }
+    ],
+    "evidence_count": 0,
+    "reason": "approval arguments match the held invocation"
+  },
+  "decision": {
+    "route": "approval",
+    "intent": "refund_request",
+    "confidence": 1.0,
+    "sensitive": true,
+    "triage_status": "ok",
+    "triage_reason": "The customer is explicitly requesting a refund for a specific order.",
+    "triage_degraded": false,
+    "model": "gemini-3.1-flash-lite-preview"
+  },
+  "approval": {
+    "id": "apr_35b4850ee83b420abc42f1700ee06c09",
+    "tool_name": "issue_refund",
+    "args": {
+      "amount": 84.5,
+      "order_id": "1042",
+      "reason": "arrived damaged"
+    },
+    "invocation_hash": "4dcea177bb64b24d4151321e2c0601a0334eeed8d37332e4976f9cd7f5f34dcc",
+    "sdk_approval_id": "call_17789860228067823432",
+    "status": "pending",
+    "created_at": "2026-12-17T00:08:17.013448+00:00",
+    "expires_at": "2026-12-17T01:08:17.013448+00:00"
+  },
+  "cache": null
+}

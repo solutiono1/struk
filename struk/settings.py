@@ -36,6 +36,23 @@ def _optional_float(name: str) -> float | None:
         return None
 
 
+def _float(name: str, default: float) -> float:
+    raw = (os.environ.get(name) or "").strip()
+    if not raw:
+        return default
+    try:
+        return float(raw)
+    except ValueError:
+        return default
+
+
+def _bool(name: str, default: bool) -> bool:
+    raw = (os.environ.get(name) or "").strip().lower()
+    if not raw:
+        return default
+    return raw in {"1", "true", "yes", "on"}
+
+
 @dataclass(frozen=True)
 class Settings:
     root: Path
@@ -53,6 +70,17 @@ class Settings:
     turn_timeout_seconds: float
     input_usd_per_mtok: float | None
     output_usd_per_mtok: float | None
+    base_url: str
+    triage_enabled: bool
+    triage_model: str
+    triage_timeout_seconds: float
+    triage_min_confidence: float
+    approval_ttl_seconds: int
+    cortensor_health_url: str
+    cortensor_stats_url: str
+    cortensor_timeout_seconds: float
+    receipt_keys_dir: Path
+    receipt_manifest: Path
 
     @property
     def is_secure_origin(self) -> bool:
@@ -68,11 +96,6 @@ def get_settings() -> Settings:
         # Local development only. Set SESSION_SECRET in any deployed instance so
         # sessions survive restarts and are not forgeable across processes.
         session_secret = secrets.token_urlsafe(48)
-    timeout_raw = (os.environ.get("STRUK_TURN_TIMEOUT_SECONDS") or "120").strip()
-    try:
-        timeout = float(timeout_raw)
-    except ValueError:
-        timeout = 120.0
     return Settings(
         root=ROOT,
         data_dir=data_dir,
@@ -93,9 +116,32 @@ def get_settings() -> Settings:
             or os.environ.get("STRUK_MODEL")
             or "gemini-3.1-flash-lite-preview"
         ).strip(),
-        turn_timeout_seconds=timeout,
+        turn_timeout_seconds=_float("STRUK_TURN_TIMEOUT_SECONDS", 180.0),
         input_usd_per_mtok=_optional_float("STRUK_INPUT_USD_PER_MTOK"),
         output_usd_per_mtok=_optional_float("STRUK_OUTPUT_USD_PER_MTOK"),
+        base_url=(
+            os.environ.get("OPENAI_BASE_URL")
+            or "https://generativelanguage.googleapis.com/v1beta/openai"
+        ).rstrip("/"),
+        triage_enabled=_bool("STRUK_TRIAGE_ENABLED", True),
+        triage_model=(
+            os.environ.get("STRUK_TRIAGE_MODEL")
+            or os.environ.get("STRUK_MODEL")
+            or "gemini-3.1-flash-lite-preview"
+        ).strip(),
+        triage_timeout_seconds=_float("STRUK_TRIAGE_TIMEOUT_SECONDS", 15.0),
+        triage_min_confidence=_float("STRUK_TRIAGE_MIN_CONFIDENCE", 0.55),
+        approval_ttl_seconds=int(_float("STRUK_APPROVAL_TTL_SECONDS", 3600.0)),
+        cortensor_health_url=(
+            os.environ.get("CORTENSOR_HEALTH_URL") or "https://api.cortensor.app/health"
+        ).strip(),
+        cortensor_stats_url=(
+            os.environ.get("CORTENSOR_STATS_URL")
+            or "https://api.cortensor.app/public/stats/summary"
+        ).strip(),
+        cortensor_timeout_seconds=_float("CORTENSOR_TIMEOUT_SECONDS", 8.0),
+        receipt_keys_dir=_path(os.environ.get("STRUK_KEYS_DIR", ""), data_dir / "keys"),
+        receipt_manifest=_path(os.environ.get("STRUK_KEY_MANIFEST", ""), ROOT / "keys.json"),
     )
 
 
@@ -106,6 +152,7 @@ def ensure_local_dirs(settings: Settings) -> None:
         settings.data_dir,
         settings.openminion_home,
         settings.openminion_data_root,
+        settings.receipt_keys_dir,
     ):
         directory.mkdir(parents=True, exist_ok=True)
         try:

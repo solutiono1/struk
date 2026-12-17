@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookie Notice — Struk</title>
+<style>
+  :root{--ink:#1B1B18;--cream:#F7F3EA;--soft:#6B665C;--line:#CFC8B8;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6}
+  main{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+  h1{font-size:34px;letter-spacing:-.5px;margin:0 0 6px}
+  h2{font-size:19px;margin-top:32px}
+  .meta{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;color:var(--soft);margin-bottom:28px}
+  .lede{font-size:18px}
+  a{color:var(--ink)}
+  nav{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;margin-bottom:24px}
+  footer{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:var(--soft);margin-top:48px;border-top:1px solid var(--line);padding-top:16px}
+  table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:rgba(0,0,0,.04)}
+  code{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="/">← back to Struk</a></nav>
+  <h1>Cookie Notice</h1>
+  <div class="meta">demo service · last updated 2026-12-17 · plain-language description, not legal advice</div>
+  <p class="lede">Struk uses one first-party cookie for sign-in and three browser storage keys for interface preferences. There is no advertising or analytics tracking.</p>
+
+  <h2>1. Cookies we set</h2>
+  <table>
+    <tr><th>Name</th><th>Type</th><th>Purpose</th><th>Lifetime</th></tr>
+    <tr><td><code>struk_session</code></td><td>First-party, HttpOnly, SameSite=Lax</td><td>HMAC-signed account reference so you stay signed in</td><td>7 days (or until logout/deletion)</td></tr>
+  </table>
+
+  <h2>2. Browser storage we use</h2>
+  <table>
+    <tr><th>Key</th><th>Storage</th><th>Purpose</th></tr>
+    <tr><td><code>struk_muted</code></td><td>localStorage</td><td>Remembers whether receipt sound effects are muted</td></tr>
+    <tr><td><code>struk_cookie_notice</code></td><td>localStorage</td><td>Remembers that you dismissed the cookie banner</td></tr>
+    <tr><td><code>struk_tenant</code></td><td>localStorage</td><td>Remembers your last selected tenant (retail or Cortensor)</td></tr>
+  </table>
+
+  <h2>3. Third-party scripts</h2>
+  <p>The sign-in page loads Google Identity Services (<code>accounts.google.com/gsi/client</code>) to show the “Continue with Google” button. Google may set its own cookies under its policies when you interact with that button. No other third-party scripts, pixels or fonts are loaded for tracking; the page uses system fonts with local fallbacks.</p>
+
+  <h2>4. Your choices</h2>
+  <p>You can clear cookies and local storage in your browser at any time. Blocking the session cookie will prevent sign-in. The cookie banner has an “accept” button that records your acknowledgement in localStorage; it does not enable any additional tracking.</p>
+
+  <h2>5. Contact</h2>
+  <p>Maintained by Solution (<a href="https://github.com/solutiono1">github.com/solutiono1</a>). Open an issue in the repository for questions.</p>
+
+  <footer>Struk · an AI agent that answers, acts, holds, and proves. · <a href="/legal/terms">Terms</a> · <a href="/legal/privacy">Privacy</a></footer>
+</main>
+</body>
+</html>

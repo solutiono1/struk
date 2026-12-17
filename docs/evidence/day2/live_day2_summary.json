@@ -1,0 +1,528 @@
+{
+  "attempts": {
+    "cache_repeat": [
+      "CACHE_HIT"
+    ],
+    "cortensor_status": [
+      "ROUTED"
+    ],
+    "out_of_scope": [
+      "HELD"
+    ],
+    "refund_propose": [
+      "APPROVAL_REQUIRED"
+    ],
+    "retail_order": [
+      "ROUTED"
+    ]
+  },
+  "checks": {
+    "action_receipt_verifies": true,
+    "cortensor_answer_shown": true,
+    "cortensor_grounded": true,
+    "cortensor_used_tool": true,
+    "original_receipt_verifies": true,
+    "out_of_scope_held": true,
+    "refund_approve_issued": true,
+    "refund_executed_once": true,
+    "refund_has_approval_id": true,
+    "refund_not_executed_yet": true,
+    "refund_replay_same_refund": true,
+    "refund_requires_approval": true,
+    "repeat_has_zero_llm_calls": true,
+    "repeat_is_cache_hit": true,
+    "repeat_points_at_original": true,
+    "retail_order_grounded": true,
+    "retail_order_routed": true,
+    "retail_order_uses_lookup_order": true,
+    "tampered_receipt_fails": true
+  },
+  "ok": true,
+  "steps": {
+    "cortensor_status": {
+      "approval": null,
+      "cache": null,
+      "cost": null,
+      "decision": {
+        "confidence": 1.0,
+        "intent": "network_status",
+        "model": "gemini-3.1-flash-lite-preview",
+        "route": "agent",
+        "sensitive": false,
+        "triage_degraded": false,
+        "triage_reason": "The user is directly asking for the current status of the Cortensor network.",
+        "triage_status": "ok"
+      },
+      "evidence_sources": [
+        "live"
+      ],
+      "evidence_tools": [
+        "check_network_status"
+      ],
+      "grounding": {
+        "claims": [
+          {
+            "kind": "date",
+            "supported": true,
+            "text": "20261217"
+          },
+          {
+            "kind": "number",
+            "supported": true,
+            "text": "0"
+          },
+          {
+            "kind": "number",
+            "supported": true,
+            "text": "120"
+          },
+          {
+            "kind": "number",
+            "supported": true,
+            "text": "2"
+          },
+          {
+            "kind": "number",
+            "supported": true,
+            "text": "20"
+          },
+          {
+            "kind": "number",
+            "supported": true,
+            "text": "23.516"
+          },
+          {
+            "kind": "number",
+            "supported": true,
+            "text": "24"
+          },
+          {
+            "kind": "number",
+            "supported": true,
+            "text": "299"
+          },
+          {
+            "kind": "number",
+            "supported": true,
+            "text": "32.703337"
+          },
+          {
+            "kind": "number",
+            "supported": true,
+            "text": "339"
+          },
+          {
+            "kind": "number",
+            "supported": true,
+            "text": "4"
+          },
+          {
+            "kind": "number",
+            "supported": true,
+            "text": "436.66"
+          },
+          {
+            "kind": "number",
+            "supported": true,
+            "text": "46.87"
+          },
+          {
+            "kind": "number",
+            "supported": true,
+            "text": "5"
+          },
+          {
+            "kind": "number",
+            "supported": true,
+            "text": "638"
+          },
+          {
+            "kind": "status",
+            "supported": true,
+            "text": "maintenance"
+          }
+        ],
+        "evidence_count": 1,
+        "reason": "every extracted factual claim appears in the tool results",
+        "status": "passed"
+      },
+      "input_tokens": 12966,
+      "llm_calls": 6,
+      "model": "gemini-3.1-flash-lite-preview",
+      "output_tokens": 815,
+      "phases": [
+        {
+          "calls": 1,
+          "input_tokens": 287,
+          "model": "gemini-3.1-flash-lite-preview",
+          "name": "triage",
+          "output_tokens": 51,
+          "status": "ok"
+        },
+        {
+          "calls": 5,
+          "input_tokens": 12679,
+          "model": "gemini-3.1-flash-lite-preview",
+          "name": "answer",
+          "output_tokens": 764,
+          "status": null
+        }
+      ],
+      "reason": null,
+      "receipt_id": "rcpt_646d8109ba4241cd8d4ce1d09b469438",
+      "reply": "As of 2026-12-17T00:24:32.703337+00:00 (live), the Cortensor network is reporting a gateway status of \"ok,\" though it is currently experiencing a partial service disruption with a success rate of 46.87% over the last 24 hours.\n\nPerformance Summary:\n*   Total Requests: 638\n*   Completed: 299\n*   Failed: 339\n*   P50 Latency: 23.516s\n*   P95 Latency: 436.66s\n\nActive Models:\n*   gemma4: 4 sessions\n*   oss-20b: 5 sessions\n*   qwen: 2 sessions\n*   oss-120b: 0 sessions\n\nEnvironment is set to \"prod\" and maintenance mode is \"off.\"",
+      "status": "ROUTED",
+      "tenant": "cortensor",
+      "tool_calls": 1
+    },
+    "out_of_scope": {
+      "approval": null,
+      "cache": null,
+      "cost": null,
+      "decision": {
+        "confidence": 1.0,
+        "intent": "out_of_scope",
+        "model": "gemini-3.1-flash-lite-preview",
+        "route": "hold",
+        "sensitive": false,
+        "triage_degraded": false,
+        "triage_reason": "intent 'out_of_scope' is not allowed for tenant 'retail'",
+        "triage_status": "invalid"
+      },
+      "evidence_sources": [],
+      "evidence_tools": [],
+      "grounding": {
+        "claims": [],
+        "evidence_count": 0,
+        "reason": "",
+        "status": "not_required"
+      },
+      "input_tokens": 277,
+      "llm_calls": 1,
+      "model": "gemini-3.1-flash-lite-preview",
+      "output_tokens": 54,
+      "phases": [
+        {
+          "calls": 1,
+          "input_tokens": 277,
+          "model": "gemini-3.1-flash-lite-preview",
+          "name": "triage",
+          "output_tokens": 54,
+          "status": "invalid"
+        }
+      ],
+      "reason": "intent 'out_of_scope' is not allowed for tenant 'retail'",
+      "receipt_id": "rcpt_1254bf841ff64835983142d307d8031b",
+      "reply": "I could not classify this request confidently as an in-scope support request, so I am holding it for a human. No action was taken.",
+      "status": "HELD",
+      "tenant": "retail",
+      "tool_calls": 0
+    },
+    "refund_action_verify": {
+      "computed_merkle_root_sha256": "5a4e387f7a4c7606daf40df303e6886b03fd49f2a7e6c4d6de5df02192c1bdce",
+      "manifest_version": 1,
+      "merkle_leaf_count": 20,
+      "merkle_root_sha256": "5a4e387f7a4c7606daf40df303e6886b03fd49f2a7e6c4d6de5df02192c1bdce",
+      "ok": true,
+      "reasons": [],
+      "signatures": [
+        {
+          "alg": "Ed25519",
+          "detail": "verified",
+          "key_id": "ed25519-2026-12",
+          "ok": true
+        },
+        {
+          "alg": "ML-DSA-65",
+          "detail": "verified",
+          "key_id": "ml-dsa-65-2026-12",
+          "ok": true
+        }
+      ]
+    },
+    "refund_approve": {
+      "approval": {
+        "decided_at": "2026-12-17T00:23:45.842583+00:00",
+        "id": "apr_443992109e0449c3b26b4801f222cceb",
+        "status": "approved"
+      },
+      "ok": true,
+      "receipt_id": "rcpt_3d8f9951f9904dbdadaf4a4457309515",
+      "result": {
+        "amount": "84.50",
+        "currency": "USD",
+        "issued_at": "2026-12-17T00:23:45.843578+00:00",
+        "mode": "fixture",
+        "observed_at": "2026-12-17T00:23:45.843578+00:00",
+        "ok": true,
+        "order_id": "1042",
+        "reason": "arrived damaged",
+        "refund_id": "rf_9d65e54e927f4d6cb9e21407d81f1991",
+        "source": "demo_fixture_ledger",
+        "status": "issued"
+      },
+      "status": "approved"
+    },
+    "refund_approve_replay": {
+      "approval": {
+        "decided_at": "2026-12-17T00:23:45.842583+00:00",
+        "id": "apr_443992109e0449c3b26b4801f222cceb",
+        "status": "approved"
+      },
+      "ok": true,
+      "receipt_id": "rcpt_3d8f9951f9904dbdadaf4a4457309515",
+      "result": {
+        "amount": "84.50",
+        "currency": "USD",
+        "issued_at": "2026-12-17T00:23:45.843578+00:00",
+        "mode": "fixture",
+        "observed_at": "2026-12-17T00:23:45.843578+00:00",
+        "ok": true,
+        "order_id": "1042",
+        "reason": "arrived damaged",
+        "refund_id": "rf_9d65e54e927f4d6cb9e21407d81f1991",
+        "source": "demo_fixture_ledger",
+        "status": "issued"
+      },
+      "status": "approved"
+    },
+    "refund_propose": {
+      "approval": {
+        "args": {
+          "amount": 84.5,
+          "order_id": "1042",
+          "reason": "arrived damaged"
+        },
+        "created_at": "2026-12-17T00:23:45.809526+00:00",
+        "expires_at": "2026-12-17T01:23:45.809526+00:00",
+        "id": "apr_443992109e0449c3b26b4801f222cceb",
+        "invocation_hash": "4dcea177bb64b24d4151321e2c0601a0334eeed8d37332e4976f9cd7f5f34dcc",
+        "sdk_approval_id": "call_15662374856537253635",
+        "status": "pending",
+        "tool_name": "issue_refund"
+      },
+      "cache": null,
+      "cost": null,
+      "decision": {
+        "confidence": 1.0,
+        "intent": "refund_request",
+        "model": "gemini-3.1-flash-lite-preview",
+        "route": "approval",
+        "sensitive": true,
+        "triage_degraded": false,
+        "triage_reason": "The customer is explicitly requesting a refund for a specific order.",
+        "triage_status": "ok"
+      },
+      "evidence_sources": [],
+      "evidence_tools": [],
+      "grounding": {
+        "claims": [
+          {
+            "kind": "order_id",
+            "supported": true,
+            "text": "1042"
+          },
+          {
+            "kind": "number",
+            "supported": true,
+            "text": "84.5"
+          }
+        ],
+        "evidence_count": 0,
+        "reason": "approval arguments match the held invocation",
+        "status": "passed"
+      },
+      "input_tokens": 6606,
+      "llm_calls": 4,
+      "model": "gemini-3.1-flash-lite-preview",
+      "output_tokens": 318,
+      "phases": [
+        {
+          "calls": 1,
+          "input_tokens": 288,
+          "model": "gemini-3.1-flash-lite-preview",
+          "name": "triage",
+          "output_tokens": 48,
+          "status": "ok"
+        },
+        {
+          "calls": 3,
+          "input_tokens": 6318,
+          "model": "gemini-3.1-flash-lite-preview",
+          "name": "answer",
+          "output_tokens": 270,
+          "status": null
+        }
+      ],
+      "reason": "human approval required for issue_refund",
+      "receipt_id": "rcpt_332f2eb7a2244d6b9615273c6f24ca7a",
+      "reply": "Refund of $84.50 for order 1042 requires approval before it can be issued. I have held the exact action for a human; no refund has been issued.",
+      "status": "APPROVAL_REQUIRED",
+      "tenant": "retail",
+      "tool_calls": 0
+    },
+    "retail_cache_repeat": {
+      "approval": null,
+      "cache": {
+        "hit": true,
+        "of_receipt_id": "rcpt_5318e487f0de46d7857abf3bdba7ca73",
+        "original_model": "gemini-3.1-flash-lite-preview",
+        "original_status": "ROUTED"
+      },
+      "cost": 0.0,
+      "decision": {
+        "confidence": 1.0,
+        "intent": "repeat",
+        "model": "gemini-3.1-flash-lite-preview",
+        "route": "cache",
+        "sensitive": false,
+        "triage_degraded": false,
+        "triage_reason": "exact normalized question already answered",
+        "triage_status": "skipped"
+      },
+      "evidence_sources": [],
+      "evidence_tools": [],
+      "grounding": {
+        "claims": [],
+        "evidence_count": 0,
+        "reason": "exact cache hit; see the original receipt for evidence",
+        "status": "cached"
+      },
+      "input_tokens": 0,
+      "llm_calls": 0,
+      "model": "gemini-3.1-flash-lite-preview",
+      "output_tokens": 0,
+      "phases": [],
+      "reason": "exact cache hit; no model call was made",
+      "receipt_id": "rcpt_5c34cc2c05bc40df82b6a0fc7d71c550",
+      "reply": "Order 1042 was delivered on 2026-12-10 to the front desk.",
+      "status": "CACHE_HIT",
+      "tenant": "retail",
+      "tool_calls": 0
+    },
+    "retail_order": {
+      "approval": null,
+      "cache": null,
+      "cost": null,
+      "decision": {
+        "confidence": 1.0,
+        "intent": "order_status",
+        "model": "gemini-3.1-flash-lite-preview",
+        "route": "agent",
+        "sensitive": false,
+        "triage_degraded": false,
+        "triage_reason": "The user is inquiring about the delivery status of a specific order number.",
+        "triage_status": "ok"
+      },
+      "evidence_sources": [
+        "demo_fixture"
+      ],
+      "evidence_tools": [
+        "lookup_order"
+      ],
+      "grounding": {
+        "claims": [
+          {
+            "kind": "date",
+            "supported": true,
+            "text": "20261210"
+          },
+          {
+            "kind": "number",
+            "supported": true,
+            "text": "1042"
+          },
+          {
+            "kind": "order_id",
+            "supported": true,
+            "text": "1042"
+          },
+          {
+            "kind": "status",
+            "supported": true,
+            "text": "delivered"
+          }
+        ],
+        "evidence_count": 1,
+        "reason": "every extracted factual claim appears in the tool results",
+        "status": "passed"
+      },
+      "input_tokens": 13226,
+      "llm_calls": 6,
+      "model": "gemini-3.1-flash-lite-preview",
+      "output_tokens": 418,
+      "phases": [
+        {
+          "calls": 1,
+          "input_tokens": 277,
+          "model": "gemini-3.1-flash-lite-preview",
+          "name": "triage",
+          "output_tokens": 50,
+          "status": "ok"
+        },
+        {
+          "calls": 5,
+          "input_tokens": 12949,
+          "model": "gemini-3.1-flash-lite-preview",
+          "name": "answer",
+          "output_tokens": 368,
+          "status": null
+        }
+      ],
+      "reason": null,
+      "receipt_id": "rcpt_5318e487f0de46d7857abf3bdba7ca73",
+      "reply": "Order 1042 was delivered on 2026-12-10 to the front desk.",
+      "status": "ROUTED",
+      "tenant": "retail",
+      "tool_calls": 1
+    },
+    "verify_original": {
+      "computed_merkle_root_sha256": "64d6d8893ea84e369c85c43b73e8bb2d77498112e919b81a51edbd88928386ee",
+      "manifest_version": 1,
+      "merkle_leaf_count": 20,
+      "merkle_root_sha256": "64d6d8893ea84e369c85c43b73e8bb2d77498112e919b81a51edbd88928386ee",
+      "ok": true,
+      "reasons": [],
+      "signatures": [
+        {
+          "alg": "Ed25519",
+          "detail": "verified",
+          "key_id": "ed25519-2026-12",
+          "ok": true
+        },
+        {
+          "alg": "ML-DSA-65",
+          "detail": "verified",
+          "key_id": "ml-dsa-65-2026-12",
+          "ok": true
+        }
+      ]
+    },
+    "verify_tampered": {
+      "computed_merkle_root_sha256": "ad898153d0e030c45b794bc006440f31118832ff1998b4cd50921004ee97ea08",
+      "manifest_version": 1,
+      "merkle_leaf_count": 20,
+      "merkle_root_sha256": "64d6d8893ea84e369c85c43b73e8bb2d77498112e919b81a51edbd88928386ee",
+      "ok": false,
+      "reasons": [
+        "merkle root mismatch: receipt content was altered",
+        "Ed25519 signature verification failed",
+        "ML-DSA-65 signature verification failed"
+      ],
+      "signatures": [
+        {
+          "alg": "Ed25519",
+          "detail": "InvalidSignature: ",
+          "key_id": "ed25519-2026-12",
+          "ok": false
+        },
+        {
+          "alg": "ML-DSA-65",
+          "detail": "SigningError: openssl pkeyutl -verify failed: 4007A57F2B710000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:../crypto/evp/m_sigver.c:779:ML-DSA-65 digest_verify:",
+          "key_id": "ml-dsa-65-2026-12",
+          "ok": false
+        }
+      ]
+    }
+  }
+}

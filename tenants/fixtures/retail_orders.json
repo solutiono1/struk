@@ -1,0 +1,57 @@
+{
+  "fixture_version": "2026-12-16",
+  "source": "demo fixtures (not a real merchant)",
+  "orders": {
+    "1042": {
+      "order_id": "1042",
+      "status": "delivered",
+      "placed_on": "2026-12-05",
+      "delivered_on": "2026-12-10",
+      "total": "84.50",
+      "currency": "USD",
+      "items": [
+        {"sku": "STRK-TEE-M", "name": "Everyday tee (M)", "qty": 1, "unit_price": "34.00"},
+        {"sku": "STRK-MUG", "name": "Stoneware mug", "qty": 1, "unit_price": "22.00"},
+        {"sku": "STRK-SHIP", "name": "Standard shipping", "qty": 1, "unit_price": "28.50"}
+      ],
+      "customer_note": "Delivered to the front desk."
+    },
+    "1187": {
+      "order_id": "1187",
+      "status": "shipped",
+      "placed_on": "2026-12-12",
+      "shipped_on": "2026-12-15",
+      "estimated_delivery": "2026-12-19",
+      "total": "42.00",
+      "currency": "USD",
+      "items": [
+        {"sku": "STRK-NOTE", "name": "Lined notebook", "qty": 1, "unit_price": "18.00"},
+        {"sku": "STRK-PEN", "name": "Steel pen", "qty": 1, "unit_price": "24.00"}
+      ],
+      "carrier": "DemoPost",
+      "tracking": "DP-1187-2026"
+    },
+    "2201": {
+      "order_id": "2201",
+      "status": "processing",
+      "placed_on": "2026-12-16",
+      "estimated_ship_date": "2026-12-18",
+      "total": "129.99",
+      "currency": "USD",
+      "items": [
+        {"sku": "STRK-BAG", "name": "Canvas weekender", "qty": 1, "unit_price": "129.99"}
+      ]
+    },
+    "3300": {
+      "order_id": "3300",
+      "status": "cancelled",
+      "placed_on": "2026-12-01",
+      "cancelled_on": "2026-12-02",
+      "total": "19.00",
+      "currency": "USD",
+      "items": [
+        {"sku": "STRK-SOCKS", "name": "Wool socks", "qty": 1, "unit_price": "19.00"}
+      ]
+    }
+  }
+}

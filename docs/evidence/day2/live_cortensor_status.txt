@@ -1,0 +1,135 @@
+/home/solution/struk/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+/home/solution/struk/.venv/lib/python3.12/site-packages/httpx/_client.py:1144: StarletteDeprecationWarning: You should not use the 'timeout' argument with the TestClient. See https://github.com/Kludex/starlette/issues/1108 for more information.
+  return self.request(
+HTTP 200
+{
+  "reply": "The runtime could not produce a reliable grounded answer, so I am holding it for a human. I couldn't provide a grounded current other answer because Missing exact-date evidence for an exact-date freshness answer.. Please retry with live data available so I can answer with sources and an exact date.",
+  "model": "gemini-3.1-flash-lite-preview",
+  "status": "HELD",
+  "reason": "I couldn't provide a grounded current other answer because Missing exact-date evidence for an exact-date freshness answer.. Please retry with live data available so I can answer with sources and an exact date.",
+  "cost": null,
+  "costIsEstimate": false,
+  "routingCost": null,
+  "generationCost": null,
+  "generationCostIsEstimate": false,
+  "criticCost": 0.0,
+  "receipt_id": "rcpt_dbe5ab4a83cb4218ae4308d9c1cb5c1c",
+  "verify_url": "/api/receipts/rcpt_dbe5ab4a83cb4218ae4308d9c1cb5c1c/verify",
+  "run_id": "58891fec7b11446e8551beef7219831c",
+  "session_id": "struk-b9e925d6cdb34023-cortensor",
+  "tenant": "cortensor",
+  "input_tokens": 16014,
+  "output_tokens": 1043,
+  "llm_calls": 7,
+  "tool_calls": 1,
+  "phases": [
+    {
+      "name": "triage",
+      "model": "gemini-3.1-flash-lite-preview",
+      "input_tokens": 287,
+      "output_tokens": 51,
+      "calls": 1,
+      "cost_usd": null,
+      "cost_is_estimate": false,
+      "source": "provider.usage",
+      "status": "ok"
+    },
+    {
+      "name": "answer",
+      "model": "gemini-3.1-flash-lite-preview",
+      "input_tokens": 15727,
+      "output_tokens": 992,
+      "calls": 6,
+      "cost_usd": null,
+      "cost_is_estimate": false,
+      "source": "openminion.stats.aggregate"
+    }
+  ],
+  "evidence": [
+    {
+      "tool_name": "check_network_status",
+      "call_id": "call_7999544627143718574",
+      "ok": true,
+      "result": {
+        "captured_at": "2026-12-16T23:57:40Z",
+        "errors": [],
+        "health": {
+          "environment": "prod",
+          "maintenance_mode": "off",
+          "models": [
+            {
+              "alias": "gemma4",
+              "capacity_state": "active_capacity",
+              "session_count": 4
+            },
+            {
+              "alias": "oss-120b",
+              "capacity_state": "no_pinned_capacity",
+              "session_count": 0
+            },
+            {
+              "alias": "oss-20b",
+              "capacity_state": "active_capacity",
+              "session_count": 5
+            },
+            {
+              "alias": "qwen",
+              "capacity_state": "active_capacity",
+              "session_count": 2
+            }
+          ],
+          "router_pools": [
+            "gemma4",
+            "oss-120b",
+            "oss-20b",
+            "qwen"
+          ],
+          "service": "cortensor-api-gateway",
+          "status": "ok",
+          "tracked_session_count": 11,
+          "upstream_timeout_seconds": 420
+        },
+        "health_source": "live",
+        "observed_at": "2026-12-17T00:11:51.719896+00:00",
+        "source": "live",
+        "stats": {
+          "generated_at": "2026-12-16T23:57:40.929707+00:00",
+          "headline": "Partial service disruption",
+          "p50_latency_s": 23.516,
+          "p95_latency_s": 436.66,
+          "requests_completed": 299,
+          "requests_failed": 339,
+          "requests_total": 638,
+          "state": "incident",
+          "success_rate_pct": 46.87,
+          "window_hours": 24,
+          "window_label": "Last 24 hours"
+        },
+        "stats_source": "live"
+      },
+      "result_sha256": "918fea4384dcc03e4275ea923e2f9f0884df840b6f9d0388a106b0d8a7566f51",
+      "source": "live",
+      "observed_at": "2026-12-17T00:11:51.719896+00:00",
+      "error": null
+    }
+  ],
+  "grounding": {
+    "status": "not_required",
+    "claims": [],
+    "evidence_count": 0,
+    "reason": ""
+  },
+  "decision": {
+    "route": "runtime_error",
+    "intent": "network_status",
+    "confidence": 1.0,
+    "sensitive": false,
+    "triage_status": "ok",
+    "triage_reason": "The user is directly asking for the current status of the Cortensor network.",
+    "triage_degraded": false,
+    "model": "gemini-3.1-flash-lite-preview"
+  },
+  "approval": null,
+  "cache": null
+}

@@ -1,66 +1,57 @@
 # Handoff — current state
 
-**Last updated:** 2026-12-16 (start of Day 2)
-**Current branch:** `phase-1-day1-runtime` (Day 1 commit about to land)
-**Current phase:** Day 1 complete locally → Day 2 next.
+**Last updated:** 2026-12-17 (after Day 2/3 implementation + live + UI smoke)
+**Branch:** `phase-1-day1-runtime` (dirty Day 2/3 work; create `phase-2-day2-tools` or similar before commit)
+**Deadline:** 2026-12-18 07:59 UTC.
 
-## What exists on disk now
+## What exists on disk
 
-- `/home/solution/struk/` — git repo, local identity `Solution <solutionkanu206128@gmail.com>`.
-- `internal/` — all brain docs (README, truth, decisions, prd, architecture, design, plan, roadmap, buildplan, todo, handoff, findings, compliance, demo-script, agents/claude.md).
-- `app/` — `main.py` (FastAPI routes: `/api/health`, `/api/config`, `/api/auth/verify`, `/api/auth/me`, `/api/auth/logout`, `/api/chat`, `/api/usage`, `/api/receipts/{id}`, `/api/account`, `/`, `/favicon.svg`), `auth.py` (Google RS256 JWKS verification + HMAC session cookie), `store.py` (SQLite: accounts, messages, ledger, receipts, cache, approvals).
-- `struk/` — `settings.py`, `runtime.py` (OpenMinion `Agent` wrapper, reply envelope unwrap, failure/leaked-tool-call guards), `receipt.py` (receipt v0).
-- `config/openminion/agents.json` — profile `struk` (name must stay lowercase `struk`), model `gemini-3.1-flash-lite-preview`, `api_key_env: GEMINI_API_KEY`.
-- `web/index.html` + `favicon.svg` — reused ledger UI adapted to Struk (brand, copy, receipt line, `/api/config` Google client id).
-- `tests/` — 16 offline tests (`test_auth.py`, `test_receipt.py`, `test_store.py`, `test_api.py`), all passing.
-- `scripts/smoke_live.py` — operator live smoke through real routes + real OpenMinion call (mints local session cookie with `SESSION_SECRET`; no bypass in app code).
-- `docs/evidence/day1/` — `live_chat.txt` raw output + `README.md` notes.
-- `README.md`, `LICENSE` (Apache-2.0), `pyproject.toml`, `.env.example`, `.gitignore`.
-- External: `/home/solution/openminion/` 0.1.26 checkout; `/home/solution/.config/watch/.env` has `GEMINI_API_KEY` (never commit); `/tmp/receipts/` original UI clone.
+- `struk/` — repo, local author `Solution <solutionkanu206128@gmail.com>`; Apache-2.0.
+- `app/main.py` — FastAPI routes: health/config, auth verify/me/logout, chat (cache, triage, runtime, approvals), approvals list/decide, usage, receipts + verify, account delete, `/keys.json`, `/legal/{page}`, `/fonts/{name}`, `/`, favicon. Security headers middleware.
+- `app/auth.py` — Google ID-token verification (local JWKS + `cryptography`), HMAC session cookie, consent enforcement.
+- `app/store.py` — SQLite accounts, sessions, messages, ledger, receipts, cache entries, approvals, refunds; permissions 0700 dirs / 0600 DB.
+- `struk/settings.py`, `routing.py` (Pydantic triage, confidence, allowlist, fail-safe), `grounding.py` (dict + legacy JSON-string evidence extraction, ISO date/time claim matching), `approvals.py`, `jcs.py` (RFC 8785), `signing.py` (Ed25519 + ML-DSA-65 via OpenSSL), `verify.py`, `receipt.py` (receipt v1), `runtime.py` (OpenMinion Agent wrapper, approval callback capture, grounding hold, phase token aggregation).
+- `struk/tools/{retail,cortensor}.py` — dict-returning tools with top-level `observed_at` + `source`; refund execution only via approved endpoint; Cortensor status live fetch with timeout + dated bundled snapshot fallback.
+- `tenants/fixtures/` — retail orders (1042 etc.), return policy, Cortensor snapshot.
+- `web/index.html` — ledger UI: tenant selector (retail default), dynamic prompts, approval cards, chips (status/cache/grounding/evidence), consent/18+ modal, cookie banner, receipt drawer verify/tamper/download, ledger/usage, delete account, legal links. Self-hosted IBM Plex fonts under `web/fonts/`.
+- `web/legal/{terms,privacy,cookies}.html`.
+- `keys.json` — public signing manifest (Ed25519 raw + ML-DSA-65 PEM); private keys in gitignored `data/keys/` (must set `STRUK_KEYS_DIR=/home/solution/struk/data/keys` for temp-dir live runs).
+- `config/openminion/agents.json` — profile `struk` (must stay lowercase), Gemini `gemini-3.1-flash-lite-preview` via `openai` provider base URL.
+- `tests/` — **40 passing** offline tests (`test_auth.py`, `test_receipt.py`, `test_store.py`, `test_api.py`, `test_day2.py`).
+- `scripts/smoke_day2_live.py` — full live end-to-end smoke through FastAPI + real OpenMinion/Gemini; retries only retryable HELD 429/RATE_LIMITED up to 4 attempts, records attempts.
+- `scripts/ui_smoke_live.js` — Playwright browser smoke (Chromium default; Firefox fallback; `STRUK_UI_LD_LIBRARY_PATH` needed for Chromium libs here). 29 checks, screenshots + `ui_smoke_summary.json` in `docs/evidence/day2/ui/`.
+- `docs/evidence/day1/`, `docs/evidence/day2/` — raw live summaries, receipt JSON, console outputs, UI screenshots, retained failed `live_day2_summary_run1.json`.
+- `internal/` — brain docs (updated 2026-12-17).
 
-## Verified Day 1 facts (see `truth.md` §4.1)
+## Verified live evidence (2026-12-17)
 
-- Model `gemini-3.1-flash-lite-preview` works via `openai` provider at Google's OpenAI-compatible endpoint.
-- `Agent(agent_id="struk")` requires profile `name == "struk"`; display name `Struk` triggers `UnknownProfileError`.
-- With `tools=[]`, reply is `respond(answer="...", freshness="...")` or `{task_update, respond: {answer}}`; unwrapped in `struk/runtime.py`.
-- Live smoke turn: 4,628 input / 123 output / 3 llm calls / 0 tool calls, ~? s, receipt `rcpt_385ccf...`, status ROUTED.
-- Freshness guard rejects tool dates unless an `observed_at`-style key exists → Day 2 tools must include `observed_at`.
-- Default tool surface (no explicit list) blew up to 89,821 input tokens / 12 calls / 10 tool calls and a budget refusal → always pass explicit `tools=[...]`.
-- `goog` verification uses local JWKS + `cryptography` (google-auth not installed).
+`docs/evidence/day2/live_day2_summary.json` → `ok: true`, 20 checks, `docs/evidence/day2/live_day2_console.txt`.
+- Order `"Where is order 1042?"` → ROUTED, reply "Order 1042 was delivered on 2026-12-10 to the front desk." 13,226 in / 418 out, 6 LLM calls, tool `lookup_order` (demo_fixture), grounding passed. Receipt verifies both signatures.
+- Cache repeat `"  where is   ORDER 1042? "` → CACHE_HIT, 0 tokens/calls/cost, references original receipt.
+- Refund propose → APPROVAL_REQUIRED, $84.50 order 1042, 6,606 in / 318 out, 4 calls; approve issued `rf_9d65e54e927f4d6cb9e21407d81f1991`; replay same result, one refund DB row; action receipt verifies; mode still `fixture`.
+- Out-of-scope taxes → HELD at triage (`intent: out_of_scope`, `route: hold`), no tool.
+- Cortensor status → ROUTED, evidence `check_network_status · live`, observed `2026-12-17T00:24:32.703337+00:00`, 12,966 in / 815 out, 6 calls. Live: gateway ok, state incidental/`incident`, 24h 638 requests / 299 completed / 339 failed = 46.87% success, p50 23.516s, p95 436.66s, 11 tracked sessions (gemma4 4, oss-20b 5, qwen 2, oss-120b 0), env prod, maintenance off.
+- Verify original ok; tampered (`status` → `ESCALATED`) fails Merkle root + both signatures.
 
-## Exact next step (Day 2)
+Earlier failed run preserved (`live_day2_summary_run1.json`): freshness verifier rejected JSON-string tool payloads (fixed in our tools by returning dicts with top-level `observed_at`); then grounding false-positive on ISO timestamp parts (fixed + test).
 
-1. Commit Day 1 on `phase-1-day1-runtime` (done in same session).
-2. Create branch `phase-2-day2-tools`.
-3. Implement tenant fixtures + tools per `buildplan.md` Day 2:
-   - `struk/tenants.py` or `struk/tools.py`: `lookup_order`, `get_return_policy`, `issue_refund` (WRITE_SAFE, approval-gated, idempotent), `check_network_status` (live with timeout + timestamped bundled snapshot fallback), `lookup_model_catalog`.
-   - Every tool result must include `observed_at` ISO UTC and `source` so grounding + freshness checks pass.
-4. Runtime: explicit tool lists per tenant; capture tool events from `AgentRunResult`; structured triage (`output_type` or JSON contract) with confidence + fail-safe hold; no keyword lists.
-5. Approval flow: when model requests `issue_refund`, create pending approval row, return HELD/APPROVAL_REQUIRED with approval id + exact args, never execute; `POST /api/approvals/{id}` approve/reject from UI; on approve execute idempotently by invocation hash.
-6. Grounding: verify each numeric/factual claim in reply against tool outputs; attach evidence refs to receipt; if ungrounded → hold or flag honestly.
-7. Persistent cache table keyed by `(account_id, tenant, normalized question hash)` (plus tenant-scoped) — return cached reply with receipt referencing original receipt id; survives restarts.
-8. UI: tenant selector (retail default), approval card, evidence chips, cache badge. Compliance: consent/age modal on sign-in, cookie banner, legal pages, delete account button.
-9. Tests + live runs (retail): order lookup, return policy, refund propose → approve, repeat question cache hit, out-of-scope hold; Cortensor tenant: network status live/snapshot, catalog. Capture evidence in `docs/evidence/day2/`.
-10. Update docs, commit, push/PR if remote exists.
+UI smoke (`docs/evidence/day2/ui/ui_smoke_summary.json`): `ok: true`, 29/29 checks, no page/console errors; screenshots `ui_01_home.png` … `ui_10_signin_consent.png`.
 
-## Decisions locked (do not relitigate)
+## Gotchas / rules
 
-- Name **Struk**; repo `solutiono1/struk`; Apache-2.0; retail tenant first, Cortensor second; both built.
-- Google sign-in only, one Google account = one user account, no bypass in app code; tests mock verifier.
-- OpenMinion Python runtime; FastAPI backend reusing old UI routes; Gemini via OpenAI-compatible provider; Portal not a dependency.
-- PQC = hybrid Ed25519 + ML-DSA-65 over SHA-256 Merkle root of JCS receipt; offline verify; honest claims only.
-- Only author/contributor `Solution <solutionkanu206128@gmail.com>` (GitHub `solutiono1`), **no AI co-authors**; phase branch → push → PR; **never merge without explicit user go**.
+- OpenMinion `Agent` profile `name` must equal config key `struk`.
+- Always pass explicit `tools=[...]`; default surface blew up to 89k tokens.
+- Tools must return dicts with top-level `observed_at` (freshness guard).
+- OpenAI-compatible Gemini call can 429 after rapid turns; triage itself also spends quota.
+- Costs show as `— (unpriced)` / `$0.0000` because no price table configured; honest, not "free".
+- `npm`/Playwright is in `/home/solution/ciro/node_modules`; Chromium missing libnspr4/nss3, workaround `LD_LIBRARY_PATH=/home/solution/.cache/ms-playwright/firefox-1572/firefox`; Firefox works without it.
+- Local UI smoke auth: operator seeds temp DB with `upsert_account`, mints cookie via `create_session_token` from `SESSION_SECRET`; **no bypass in app code**. Never commit `.env`, `data/`, or private keys.
+- Do not merge PR without explicit user go; only author/committer `Solution <solutionkanu206128@gmail.com>`, no AI trailers.
 
-## Known gotchas
+## Exact next steps (Day 4)
 
-- GitHub calls from box intermittently time out; retry.
-- PostgreSQL not used; SQLite. DB file 0600, dirs 0700.
-- Never write API keys into repo; `SESSION_SECRET` required for live server/smoke (ephemeral random if unset).
-- `tools=[]` vs explicit tools: always pass explicit list to avoid 89k-token tool surface blow-up.
-- Session history accumulates: live smoke may grow tokens; for clean measurements use fresh temp `STRUK_DATA_DIR`/`OPENMINION_HOME`.
-- UTF-8 JSON file: `web/index.html` — keep edits minimal and consistent.
-- Deadline: **2026-12-18 07:59 UTC** — today is 2026-12-16. Prioritise working end-to-end demo over extra polish.
-
-## How to resume if the agent dies
-
-Read `internal/README.md` → `agents/claude.md` → `truth.md` → `decisions.md` → `handoff.md` → `todo.md` → `buildplan.md`. Run `git status`, `git log --oneline -5`, `.venv/bin/python -m pytest -q`, then continue from the first unchecked item in `todo.md`/`buildplan.md` matching disk.
+1. Commit Day 2/3 work (branch, public `keys.json`, fonts, evidence, no secrets); check remote/`gh auth`, push/open PR if possible.
+2. Public docs + routing-cost table from measured runs; update compliance checklist to done/audited.
+3. Upstream OpenMinion freshness JSON-string bug fix in `/home/solution/openminion` + tests, push branch/fork, open issue/PR as `solutiono1` if credentials/network allow.
+4. Record real demo video (1–5 min) from live app; store under `docs/` or link; no fake transitions.
+5. Clean-clone reproducibility, final compliance/secret/author audit, submit on DoraHacks.

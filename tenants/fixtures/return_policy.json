@@ -1,0 +1,10 @@
+{
+  "policy_version": "2026.12",
+  "source": "demo fixture (not a real merchant)",
+  "returns_window_days": 30,
+  "refund_processing_days": 5,
+  "policy": "Returns are accepted within 30 days of delivery. Items must be unused and in their original packaging. Refunds are issued to the original payment method within 5 business days after the returned item is inspected. Damaged or incorrect items are covered, including return shipping. Final sale items, gift cards, and personalized items are not returnable.",
+  "exclusions": ["final sale items", "gift cards", "personalized items"],
+  "damaged_items": "Covered. Return shipping is paid by the store.",
+  "contact": "support@struk.example (demo address; the app sends no email)"
+}

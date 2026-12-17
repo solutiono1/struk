@@ -1,16 +1,18 @@
-"""Small SQLite store for accounts, chats, ledger rows and receipts.
+"""Small SQLite store for accounts, chats, ledger rows, receipts and approvals.
 
-Deliberately separate from OpenMinion's own state DB. Every write is scoped by
-account id; the API never queries another account's rows.
+Deliberately separate from OpenMinion's own state DB. Every read and write is
+scoped by account id; the API never queries another account's rows.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
+import re
 import sqlite3
 import uuid
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -79,12 +81,39 @@ CREATE TABLE IF NOT EXISTS approvals (
     args_json TEXT NOT NULL,
     status TEXT NOT NULL,
     created_at TEXT NOT NULL,
-    decided_at TEXT
+    decided_at TEXT,
+    sdk_approval_id TEXT,
+    expires_at TEXT,
+    result_receipt_id TEXT,
+    result_json TEXT
+);
+CREATE TABLE IF NOT EXISTS refunds (
+    id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL,
+    tenant TEXT NOT NULL,
+    approval_id TEXT,
+    order_id TEXT NOT NULL,
+    amount TEXT NOT NULL,
+    reason TEXT,
+    idempotency_key TEXT NOT NULL UNIQUE,
+    result_json TEXT NOT NULL,
+    created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_messages_account ON messages(account_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_ledger_account ON ledger(account_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_receipts_account ON receipts(account_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_approvals_account ON approvals(account_id, status, created_at);
+CREATE INDEX IF NOT EXISTS idx_refunds_account ON refunds(account_id, created_at);
 """
+
+_COLUMN_MIGRATIONS = {
+    "approvals": {
+        "sdk_approval_id": "TEXT",
+        "expires_at": "TEXT",
+        "result_receipt_id": "TEXT",
+        "result_json": "TEXT",
+    },
+}
 
 
 def now_iso() -> str:
@@ -104,10 +133,22 @@ def connect(db_path: Path) -> sqlite3.Connection:
     return conn
 
 
+def _ensure_columns(conn: sqlite3.Connection) -> None:
+    for table, columns in _COLUMN_MIGRATIONS.items():
+        existing = {
+            str(row["name"])
+            for row in conn.execute(f"PRAGMA table_info({table})").fetchall()
+        }
+        for name, kind in columns.items():
+            if name not in existing:
+                conn.execute(f"ALTER TABLE {table} ADD COLUMN {name} {kind}")
+
+
 def init_db(db_path: Path) -> None:
     conn = connect(db_path)
     try:
         conn.executescript(SCHEMA)
+        _ensure_columns(conn)
         conn.commit()
     finally:
         conn.close()
@@ -176,6 +217,18 @@ def get_account(db_path: Path, account_id: str) -> dict[str, Any] | None:
     try:
         row = conn.execute(
             "SELECT * FROM accounts WHERE id = ? AND deleted_at IS NULL", (account_id,)
+        ).fetchone()
+        return dict(row) if row else None
+    finally:
+        conn.close()
+
+
+def get_account_by_google_sub(db_path: Path, google_sub: str) -> dict[str, Any] | None:
+    conn = connect(db_path)
+    try:
+        row = conn.execute(
+            "SELECT * FROM accounts WHERE google_sub = ? AND deleted_at IS NULL",
+            (google_sub,),
         ).fetchone()
         return dict(row) if row else None
     finally:
@@ -294,6 +347,8 @@ def usage_for_account(db_path: Path, account_id: str) -> dict[str, Any]:
     try:
         row = conn.execute(
             """SELECT COUNT(*) AS request_count,
+                      COALESCE(SUM(CASE WHEN status IN ('ROUTED','ESCALATED') THEN 1 ELSE 0 END), 0) AS success_count,
+                      COALESCE(SUM(CASE WHEN status IN ('HELD','APPROVAL_REQUIRED') THEN 1 ELSE 0 END), 0) AS held_count,
                       COALESCE(SUM(cost), 0) AS total_cost,
                       COALESCE(SUM(input_tokens), 0) AS input_tokens,
                       COALESCE(SUM(output_tokens), 0) AS output_tokens,
@@ -306,12 +361,295 @@ def usage_for_account(db_path: Path, account_id: str) -> dict[str, Any]:
         conn.close()
 
 
+def normalize_question(text: str) -> str:
+    return re.sub(r"\s+", " ", text.strip().lower())
+
+
+def question_hash(text: str) -> str:
+    return hashlib.sha256(normalize_question(text).encode("utf-8")).hexdigest()
+
+
+def get_cache_entry(
+    db_path: Path, *, account_id: str, tenant: str, question: str
+) -> dict[str, Any] | None:
+    conn = connect(db_path)
+    try:
+        row = conn.execute(
+            """SELECT * FROM cache
+               WHERE account_id = ? AND tenant = ? AND question_hash = ?""",
+            (account_id, tenant, question_hash(question)),
+        ).fetchone()
+        return dict(row) if row else None
+    finally:
+        conn.close()
+
+
+def put_cache_entry(
+    db_path: Path,
+    *,
+    account_id: str,
+    tenant: str,
+    question: str,
+    reply: str,
+    status: str,
+    model: str | None,
+    original_receipt_id: str,
+) -> None:
+    conn = connect(db_path)
+    try:
+        conn.execute(
+            """INSERT OR REPLACE INTO cache
+               (account_id, tenant, question_hash, reply, status, model, original_receipt_id, created_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+            (
+                account_id,
+                tenant,
+                question_hash(question),
+                reply,
+                status,
+                model,
+                original_receipt_id,
+                now_iso(),
+            ),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def add_approval(
+    db_path: Path,
+    *,
+    account_id: str,
+    tenant: str,
+    run_id: str | None,
+    tool_name: str,
+    invocation_hash: str,
+    args: dict[str, Any],
+    sdk_approval_id: str | None,
+    ttl_seconds: int,
+) -> dict[str, Any]:
+    approval_id = "apr_" + uuid.uuid4().hex
+    created = datetime.now(UTC)
+    expires = created + timedelta(seconds=ttl_seconds)
+    conn = connect(db_path)
+    try:
+        conn.execute(
+            """INSERT INTO approvals
+               (id, account_id, tenant, run_id, tool_name, invocation_hash, args_json, status,
+                created_at, decided_at, sdk_approval_id, expires_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?, NULL, ?, ?)""",
+            (
+                approval_id,
+                account_id,
+                tenant,
+                run_id,
+                tool_name,
+                invocation_hash,
+                json.dumps(args, sort_keys=True),
+                created.isoformat(),
+                sdk_approval_id,
+                expires.isoformat(),
+            ),
+        )
+        conn.commit()
+        row = conn.execute("SELECT * FROM approvals WHERE id = ?", (approval_id,)).fetchone()
+        return dict(row)
+    finally:
+        conn.close()
+
+
+def get_approval(
+    db_path: Path, *, account_id: str, approval_id: str
+) -> dict[str, Any] | None:
+    conn = connect(db_path)
+    try:
+        row = conn.execute(
+            "SELECT * FROM approvals WHERE id = ? AND account_id = ?",
+            (approval_id, account_id),
+        ).fetchone()
+        return dict(row) if row else None
+    finally:
+        conn.close()
+
+
+def list_pending_approvals(db_path: Path, account_id: str) -> list[dict[str, Any]]:
+    conn = connect(db_path)
+    try:
+        rows = conn.execute(
+            """SELECT * FROM approvals
+               WHERE account_id = ? AND status = 'pending'
+               ORDER BY created_at DESC""",
+            (account_id,),
+        ).fetchall()
+        return [dict(row) for row in rows]
+    finally:
+        conn.close()
+
+
+def decide_approval(
+    db_path: Path, *, account_id: str, approval_id: str, decision: str
+) -> dict[str, Any] | None:
+    """Atomically move one approval from pending to approved/denied.
+
+    Repeating the same decision returns the stored row (idempotent). An expired
+    pending approval becomes ``expired`` and cannot be executed.
+    """
+
+    if decision not in {"approved", "denied"}:
+        raise ValueError("decision must be 'approved' or 'denied'")
+    conn = connect(db_path)
+    try:
+        conn.execute("BEGIN IMMEDIATE")
+        row = conn.execute(
+            "SELECT * FROM approvals WHERE id = ? AND account_id = ?",
+            (approval_id, account_id),
+        ).fetchone()
+        if row is None:
+            conn.rollback()
+            return None
+        current = str(row["status"])
+        if current == decision:
+            conn.commit()
+            return dict(row)
+        if current != "pending":
+            conn.commit()
+            return dict(row)
+        expires_at = row["expires_at"]
+        if expires_at:
+            try:
+                expires = datetime.fromisoformat(str(expires_at))
+            except ValueError:
+                expires = None
+            if expires is not None and expires <= datetime.now(UTC):
+                conn.execute(
+                    "UPDATE approvals SET status = 'expired', decided_at = ? WHERE id = ?",
+                    (now_iso(), approval_id),
+                )
+                conn.commit()
+                updated = conn.execute(
+                    "SELECT * FROM approvals WHERE id = ?", (approval_id,)
+                ).fetchone()
+                return dict(updated)
+        conn.execute(
+            "UPDATE approvals SET status = ?, decided_at = ? WHERE id = ?",
+            (decision, now_iso(), approval_id),
+        )
+        conn.commit()
+        updated = conn.execute(
+            "SELECT * FROM approvals WHERE id = ?", (approval_id,)
+        ).fetchone()
+        return dict(updated)
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+
+
+def set_approval_result(
+    db_path: Path,
+    *,
+    account_id: str,
+    approval_id: str,
+    result_receipt_id: str | None,
+    result: dict[str, Any],
+) -> None:
+    conn = connect(db_path)
+    try:
+        conn.execute(
+            """UPDATE approvals SET result_receipt_id = ?, result_json = ?
+               WHERE id = ? AND account_id = ?""",
+            (
+                result_receipt_id,
+                json.dumps(result, sort_keys=True),
+                approval_id,
+                account_id,
+            ),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def set_approval_status(
+    db_path: Path, *, account_id: str, approval_id: str, status: str
+) -> None:
+    conn = connect(db_path)
+    try:
+        conn.execute(
+            "UPDATE approvals SET status = ?, decided_at = COALESCE(decided_at, ?) WHERE id = ? AND account_id = ?",
+            (status, now_iso(), approval_id, account_id),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def get_refund_by_key(db_path: Path, *, account_id: str, key: str) -> dict[str, Any] | None:
+    conn = connect(db_path)
+    try:
+        row = conn.execute(
+            "SELECT * FROM refunds WHERE account_id = ? AND idempotency_key = ?",
+            (account_id, key),
+        ).fetchone()
+        return dict(row) if row else None
+    finally:
+        conn.close()
+
+
+def add_refund(
+    db_path: Path,
+    *,
+    account_id: str,
+    tenant: str,
+    approval_id: str,
+    order_id: str,
+    amount: str,
+    reason: str,
+    idempotency_key: str,
+    result: dict[str, Any],
+) -> dict[str, Any]:
+    refund_id = "rf_" + uuid.uuid4().hex
+    conn = connect(db_path)
+    try:
+        conn.execute(
+            """INSERT INTO refunds
+               (id, account_id, tenant, approval_id, order_id, amount, reason,
+                idempotency_key, result_json, created_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (
+                refund_id,
+                account_id,
+                tenant,
+                approval_id,
+                order_id,
+                amount,
+                reason,
+                idempotency_key,
+                json.dumps(result, sort_keys=True),
+                now_iso(),
+            ),
+        )
+        conn.commit()
+        row = conn.execute("SELECT * FROM refunds WHERE id = ?", (refund_id,)).fetchone()
+        return dict(row)
+    finally:
+        conn.close()
+
+
 def delete_account_data(db_path: Path, account_id: str) -> None:
     conn = connect(db_path)
     try:
-        for table in ("messages", "ledger", "receipts", "cache", "approvals"):
+        for table in ("messages", "ledger", "receipts", "cache", "approvals", "refunds"):
             conn.execute(f"DELETE FROM {table} WHERE account_id = ?", (account_id,))
-        conn.execute("UPDATE accounts SET deleted_at = ? WHERE id = ?", (now_iso(), account_id))
+        conn.execute(
+            """UPDATE accounts
+               SET deleted_at = ?, google_sub = ?, email = 'deleted',
+                   name = NULL, picture = NULL
+               WHERE id = ?""",
+            (now_iso(), f"deleted:{account_id}", account_id),
+        )
         conn.commit()
     finally:
         conn.close()
