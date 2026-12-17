@@ -125,3 +125,12 @@ Last consolidated: 2026-12-15 (Day 1 start). Anything marked "as measured" was o
 - **Upstream:** issue https://github.com/openminion/openminion/issues/1227 and PR https://github.com/openminion/openminion/pull/1228 (base `dev`, commit `cfa708cb6`, 18 freshness-routing tests pass / 32 with contract tests); evidence in `docs/evidence/upstream/`. Both OPEN.
 - **Demo video:** `docs/demo/struk_demo.mp4`, 2:59 (179.2s), 1440×900, 25 fps, H.264+AAC, ~7 MB; real Playwright recording of live app with real Gemini/OpenMinion calls; narration synthesized via Google Translate public TTS (disclosed); browser session operator-minted cookie (no app bypass, disclosed); first-visit cookie banner remains visible. Run log `docs/demo/raw/walkthrough.json` (marks 0–156.5s, replies/chips recorded). Intermediate raw `.webm` 33.8 MB and audio are gitignored.
 - **Staged audit:** no actual `GEMINI_API_KEY` value in staged files; no `.env`/private keys/`data/`/raw media staged; commits authored/committed only by `Solution <solutionkanu206128@gmail.com>`; no AI co-author trailers; UI/Privacy 13+ consistent; only external browser script is Google Identity Services.
+
+## 11. Clean-clone reproducibility (2026-12-17)
+
+- Cloned `https://github.com/solutiono1/struk.git` branch `phase-2-day2-tools` commit `0c67030` into `/tmp/opencode/struk-clean`; `uv venv --python 3.12 .venv` (Python 3.12.16), `uv pip install -e ".[dev]"` resolved PyPI **openminion 0.1.27**, fastapi 0.168.1, uvicorn 0.58.0.
+- `.venv/bin/python -m pytest` → **41 passed, 1 warning in 13.26s** (Starlette/httpx TestClient deprecation warning).
+- `python -m struk.cli verify docs/evidence/day2/receipt_retail_order.json --manifest keys.json` → exit 0, `ok: true`, computed root == declared root, Ed25519 + ML-DSA-65 verified.
+- `scripts/openssl_crosscheck.py` → exit 0, original verified by stock OpenSSL CLI, tampered rejected.
+- TestClient route smoke with temp dirs: health 200, config 200, usage 401 unauthenticated, privacy 200, font 200, keys.json 200.
+- Limits: clean clone did not rerun live Gemini/Playwright (no API key/OAuth client in clone); recorded evidence used openminion 0.1.26 editable checkout. Log: `docs/REPRODUCIBILITY.md`.

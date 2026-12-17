@@ -26,11 +26,12 @@ Legend: [ ] todo · [~] in progress · [x] done · [!] blocked. Update after eve
 - [x] Live verification of original and tampered receipt; UI smoke 29/29 + screenshots.
 - [x] OpenSSL stock-CLI cross-check recorded (`scripts/openssl_crosscheck.py`, `docs/evidence/day2/openssl_crosscheck.txt`).
 
-## Day 4 — Findings, docs, video, submission — [~] current
+## Day 4 — Findings, docs, video, submission — [~] final commit/PR pending
 - [x] Internal docs refreshed to disk/live evidence.
 - [x] Commit Day 2/3 on `phase-2-day2-tools` (`dbf8061`), pushed.
 - [x] Public docs: README, BUILDING_BLOCKS_TESTED, WHAT_WE_LEARNED (incl. routing-cost table), THREAT_MODEL, THIRD_PARTY.
 - [x] Upstream OpenMinion bug report #1227 + substantive fix PR #1228 with tests (`docs/evidence/upstream/`).
 - [x] Real demo video 2:59 recorded live + captions + disclosures (`docs/demo/`).
-- [ ] Clean-clone reproducibility check + `docs/REPRODUCIBILITY.md`.
-- [ ] Compliance final copy audit; secret/author audit; final commit/push/PR; user merges; submit on DoraHacks.
+- [x] Clean-clone reproducibility check + `docs/REPRODUCIBILITY.md` (41 pass on openminion 0.1.27; CLI verify + OpenSSL cross-check exit 0).
+- [x] Compliance final copy audit; secret/author audit passed.
+- [ ] Final docs commit/push/PR; user merges; submit on DoraHacks.

@@ -1,7 +1,7 @@
 # Handoff — current state
 
-**Last updated:** 2026-12-17 (after Day 4 docs/upstream/demo/audit block)
-**Branch:** `phase-2-day2-tools` (committed `dbf8061` + Day 4 follow-up commits; push + PR to `main` pending)
+**Last updated:** 2026-12-17 (after clean-clone reproducibility check)
+**Branch:** `phase-2-day2-tools` (committed `dbf8061`, `0c67030`, final docs commit; pushed; PR to `main` pending)
 **Deadline:** 2026-12-18 07:59 UTC.
 
 ## What exists on disk
@@ -59,9 +59,17 @@ Demo video: recorded live 2026-12-17 against fresh temp DB with real Gemini/Open
 - Local UI/demo auth: operator seeds temp DB + mints cookie via `create_session_token` (no app bypass). Never commit `.env`, `data/`, private keys.
 - Never merge PR without explicit user go; only author/committer `Solution <solutionkanu206128@gmail.com>`, no AI trailers.
 
+## Clean-clone check (2026-12-17)
+
+Fresh clone of `https://github.com/solutiono1/struk.git` at `phase-2-day2-tools` `0c67030` → `/tmp/opencode/struk-clean`; `uv venv --python 3.12`, `uv pip install -e ".[dev]"` resolved PyPI `openminion 0.1.27` (recorded evidence used 0.1.26), fastapi 0.168.1, uvicorn 0.58.0.
+- `pytest`: **41 passed, 1 warning in 13.26s**
+- `struk verify` on committed receipt: exit 0, root match, Ed25519 + ML-DSA-65 verified
+- `scripts/openssl_crosscheck.py`: exit 0, original verified, tampered rejected
+- TestClient route smoke: `/api/health` 200, `/api/config` 200, `/api/usage` 401 unauth, `/legal/privacy` 200, font 200, `/keys.json` 200
+Log + limits: `docs/REPRODUCIBILITY.md`.
+
 ## Exact next steps
 
-1. Run clean-clone reproducibility check (clone `solutiono1/struk` or copy committed tree to `/tmp/opencode/struk-clean`, fresh venv, `pip install -e ".[dev]"`, `pytest -q`, `struk verify`, `openssl_crosscheck.py`); write `docs/REPRODUCIBILITY.md`.
-2. Repeat secret/author/compliance audit on final staged tree; commit docs.
-3. Push `phase-2-day2-tools` and `gh pr create -R solutiono1/struk --base main --head phase-2-day2-tools` (PR includes Day 1 + Day 2/3/4); report PR link to user; do not merge.
-4. User merges and submits on DoraHacks before 2026-12-18 07:59 UTC.
+1. Commit `docs/REPRODUCIBILITY.md` + README/internal updates; push `phase-2-day2-tools`.
+2. `gh pr create -R solutiono1/struk --base main --head phase-2-day2-tools` (PR includes Day 1 + Day 2/3/4); report PR link to user; **do not merge**.
+3. User reviews/merges and submits on DoraHacks before 2026-12-18 07:59 UTC.

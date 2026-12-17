@@ -25,7 +25,7 @@ git clone https://github.com/solutiono1/struk.git
 cd struk
 python3.12 -m venv .venv
 .venv/bin/pip install -e ".[dev]"        # or: uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -e ".[dev]"
-.venv/bin/python -m pytest -q             # 41 offline tests
+.venv/bin/python -m pytest -q             # 41 offline tests (clean-clone log: docs/REPRODUCIBILITY.md)
 cp .env.example .env                      # fill GEMINI_API_KEY, SESSION_SECRET, GOOGLE_CLIENT_ID
 .venv/bin/uvicorn app.main:app --port 8000
 ```
@@ -68,7 +68,7 @@ PY
 | `STRUK_KEYS_DIR` | receipt private-key dir (default `./data/keys`; must match repo `keys.json` for signing) |
 | `STRUK_INPUT_USD_PER_MTOK`, `STRUK_OUTPUT_USD_PER_MTOK` | optional price table; if unset costs show as unknown/unpriced, never invented |
 
-Secrets are never committed; `.env`, `data/`, `.openminion/`, `.venv/`, and private keys are gitignored. `keys.json` contains only public keys.
+Secrets are never committed; `.env`, `data/`, `.openminion/`, `.venv/`, and private keys are gitignored. `keys.json` contains only public keys. Recorded evidence runs used OpenMinion **0.1.26**; a fresh clone on 2026-12-17 resolved **0.1.27** from PyPI and all 41 offline tests still passed (see [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md)).
 
 ## What works
 

@@ -23,9 +23,9 @@
 - [x] Public docs: `README.md`, `BUILDING_BLOCKS_TESTED.md`, `WHAT_WE_LEARNED.md` (routing-cost table), `THREAT_MODEL.md`, `THIRD_PARTY.md`.
 - [x] Upstream OpenMinion bug report + tested fix PR: issue **#1227**, PR **#1228** (`fix(freshness): accept dated evidence inside JSON-string tool results`, 18 tests pass); evidence in `docs/evidence/upstream/`.
 - [x] Real model-backed demo video: `docs/demo/struk_demo.mp4` (2:59, live browser run, TTS narration disclosed, captions, `docs/demo/README.md`).
-- [ ] Clean-clone reproducibility check → `docs/REPRODUCIBILITY.md` (fresh venv, 41 tests, CLI verify, OpenSSL cross-check).
-- [ ] Final compliance copy audit; confirm no secrets/private keys tracked; author/committer check (staged audit passed 2026-12-17; repeat after final commit).
-- [ ] Commit final docs, push `phase-2-day2-tools`, open PR to `main`; user merges (explicit go); submit on DoraHacks before deadline.
+- [x] Clean-clone reproducibility check → `docs/REPRODUCIBILITY.md` (GitHub clone of `phase-2-day2-tools` at `0c67030`; uv venv Python 3.12.16; PyPI resolved `openminion 0.1.27`; **41 passed** in 13.26s; CLI verify exit 0; OpenSSL cross-check exit 0; route smoke 200/401 as expected).
+- [x] Compliance final copy audit; secret/private-key/author audit passed on staged tree 2026-12-17 (repeated on final commit before PR).
+- [ ] Commit `docs/REPRODUCIBILITY.md` + doc note, push `phase-2-day2-tools`, open PR to `main`; user merges (explicit go); submit on DoraHacks before deadline.
 
 ## Blocked / watch
 - Live Google sign-in browser flow unverified (needs valid `GOOGLE_CLIENT_ID` + authorized JS origin); app-side verification + UI gate + consent modal tested; local UI/demo use operator-minted session cookie, no app bypass.
@@ -36,4 +36,5 @@
 - 2026-12-15: research + decisions consolidated; Phase 0 commit `b889350`.
 - 2026-12-16: Day 1 runtime, API, UI, tests, live evidence; commit `4093c2e`.
 - 2026-12-17: Day 2/3 tools, approvals, grounding, hybrid-signed receipts, both tenants, live 19/19 + UI 29/29 evidence, commit `dbf8061` (40 tests then).
-- 2026-12-17: CLI + 41 tests, public docs, upstream issue #1227/PR #1228, OpenSSL cross-check, demo video, UI smoke rerun 29/29 after fonts; phase-2 final commit.
+- 2026-12-17: CLI + 41 tests, public docs, upstream issue #1227/PR #1228, OpenSSL cross-check, demo video, UI smoke rerun 29/29 after fonts; commit `0c67030` pushed.
+- 2026-12-17: clean-clone check passed (`docs/REPRODUCIBILITY.md`; 41 pass on openminion 0.1.27); final docs commit + PR next.
