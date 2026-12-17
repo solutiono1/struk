@@ -34,4 +34,5 @@ Legend: [ ] todo · [~] in progress · [x] done · [!] blocked. Update after eve
 - [x] Real demo video 2:59 recorded live + captions + disclosures (`docs/demo/`).
 - [x] Clean-clone reproducibility check + `docs/REPRODUCIBILITY.md` (41 pass on openminion 0.1.27; CLI verify + OpenSSL cross-check exit 0).
 - [x] Compliance final copy audit; secret/author audit passed.
-- [ ] Final docs commit/push/PR; user merges; submit on DoraHacks.
+- [x] Final docs commit `6fd76a7` + push; **PR #1 open** (https://github.com/solutiono1/struk/pull/1).
+- [ ] User merges PR #1 (explicit go) and submits on DoraHacks.

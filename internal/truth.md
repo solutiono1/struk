@@ -134,3 +134,8 @@ Last consolidated: 2026-12-15 (Day 1 start). Anything marked "as measured" was o
 - `scripts/openssl_crosscheck.py` → exit 0, original verified by stock OpenSSL CLI, tampered rejected.
 - TestClient route smoke with temp dirs: health 200, config 200, usage 401 unauthenticated, privacy 200, font 200, keys.json 200.
 - Limits: clean clone did not rerun live Gemini/Playwright (no API key/OAuth client in clone); recorded evidence used openminion 0.1.26 editable checkout. Log: `docs/REPRODUCIBILITY.md`.
+
+## 12. PR state (2026-12-17)
+
+- Struk **PR #1** opened: https://github.com/solutiono1/struk/pull/1 (base `main`, head `phase-2-day2-tools`, commits `4093c2e`, `dbf8061`, `0c67030`, `6fd76a7`). OPEN, not merged.
+- Upstream OpenMinion issue #1227 and PR #1228: OPEN, awaiting maintainers.

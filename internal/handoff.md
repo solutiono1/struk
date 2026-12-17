@@ -1,7 +1,7 @@
 # Handoff — current state
 
 **Last updated:** 2026-12-17 (after clean-clone reproducibility check)
-**Branch:** `phase-2-day2-tools` (committed `dbf8061`, `0c67030`, final docs commit; pushed; PR to `main` pending)
+**Branch:** `phase-2-day2-tools` (committed `dbf8061`, `0c67030`, `6fd76a7`; pushed). **PR #1 OPEN** to `main`: https://github.com/solutiono1/struk/pull/1 — do NOT merge without explicit user go.
 **Deadline:** 2026-12-18 07:59 UTC.
 
 ## What exists on disk
@@ -68,8 +68,13 @@ Fresh clone of `https://github.com/solutiono1/struk.git` at `phase-2-day2-tools`
 - TestClient route smoke: `/api/health` 200, `/api/config` 200, `/api/usage` 401 unauth, `/legal/privacy` 200, font 200, `/keys.json` 200
 Log + limits: `docs/REPRODUCIBILITY.md`.
 
-## Exact next steps
+## PR status
 
-1. Commit `docs/REPRODUCIBILITY.md` + README/internal updates; push `phase-2-day2-tools`.
-2. `gh pr create -R solutiono1/struk --base main --head phase-2-day2-tools` (PR includes Day 1 + Day 2/3/4); report PR link to user; **do not merge**.
-3. User reviews/merges and submits on DoraHacks before 2026-12-18 07:59 UTC.
+- **PR #1:** https://github.com/solutiono1/struk/pull/1 — base `main`, head `phase-2-day2-tools`, includes commits `4093c2e` (Day 1), `dbf8061` (Day 2/3), `0c67030` (Day 4), `6fd76a7` (reproducibility). OPEN; not merged.
+- Upstream OpenMinion issue #1227 / PR #1228: both OPEN.
+
+## Exact next steps (user-side)
+
+1. Review PR #1; **user** merges when ready (agent must not merge).
+2. User submits on DoraHacks before 2026-12-18 07:59 UTC using README, demo video `docs/demo/struk_demo.mp4`, and PR/repo links.
+3. If a real Google OAuth client becomes available, test live browser sign-in (only untested external step).
