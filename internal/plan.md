@@ -42,7 +42,7 @@ Deadline: **2026-12-19 07:59 UTC**. Today: 2026-12-15. Each day/phase ends with:
 
 ## Day 4 — Proof, findings, video, submission
 1. Findings: consolidate reproduced issues (#719, #1074, #618, #603) with commands + outputs and dates; publish measured routing-cost table; file upstream issue for identity/signing gap; open substantive fix PR upstream (signed-artifact helper); link both in docs.
-2. Public docs: README (pitch, quickstart, architecture, demo, credits, license), `docs/BUILDING_BLOCKS_TESTED.md`, `docs/WHAT_WE_LEARNED.md`, `docs/THREAT_MODEL.md`, third-party/license audit.
+2. Public docs: README (pitch, quickstart, architecture, demo, credits, license), `internal/BUILDING_BLOCKS_TESTED.md`, `internal/WHAT_WE_LEARNED.md`, `internal/THREAT_MODEL.md`, third-party/license audit.
 3. Demo video (3 min, real model-backed): retail flow, approval, cache, receipt verify/tamper, Cortensor tenant; no cuts faking functionality.
 4. Final compliance copy audit (no unsupported claims) + `.env.example` reproducibility check from clean clone (echo tests offline + live instructions).
 5. Submission checklist: repo public, README current, video link, DoraHacks fields, PR merged on user go.

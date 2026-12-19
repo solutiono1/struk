@@ -88,5 +88,5 @@
 
 - Demo shows, uninterrupted: real model answer → tool-grounded claims → approval-gated refund → cache hit after restart → signed receipt → tamper fails → OpenSSL verifies → both tenants.
 - `internal/findings.md` has at least 2 reproduced issues + 1 new measured finding + 1 upstream issue/PR link.
-- README + `docs/BUILDING_BLOCKS_TESTED.md` + `docs/WHAT_WE_LEARNED.md` complete and truthful.
+- README + `internal/BUILDING_BLOCKS_TESTED.md` + `internal/WHAT_WE_LEARNED.md` complete and truthful.
 - No claim in README/UI/video that is not backed by a file, test, or measurement.

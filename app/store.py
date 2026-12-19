@@ -95,9 +95,10 @@ CREATE TABLE IF NOT EXISTS refunds (
     order_id TEXT NOT NULL,
     amount TEXT NOT NULL,
     reason TEXT,
-    idempotency_key TEXT NOT NULL UNIQUE,
+    idempotency_key TEXT NOT NULL,
     result_json TEXT NOT NULL,
-    created_at TEXT NOT NULL
+    created_at TEXT NOT NULL,
+    UNIQUE(account_id, idempotency_key)
 );
 CREATE INDEX IF NOT EXISTS idx_messages_account ON messages(account_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_ledger_account ON ledger(account_id, created_at);
@@ -144,11 +145,58 @@ def _ensure_columns(conn: sqlite3.Connection) -> None:
                 conn.execute(f"ALTER TABLE {table} ADD COLUMN {name} {kind}")
 
 
+def _migrate_refunds_idempotency(conn: sqlite3.Connection) -> None:
+    """Scope refund idempotency per account.
+
+    Early databases had a global UNIQUE(idempotency_key), so a second account
+    approving the same refund arguments hit UNIQUE constraint failed. Rebuild
+    the table with UNIQUE(account_id, idempotency_key) when needed.
+    """
+
+    row = conn.execute(
+        "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'refunds'"
+    ).fetchone()
+    if row is None:
+        return
+    sql = str(row["sql"] or "")
+    if "UNIQUE(account_id, idempotency_key)" in sql.replace(" ", " "):
+        return
+    if "UNIQUE (account_id, idempotency_key)" in sql:
+        return
+    conn.executescript(
+        """
+        ALTER TABLE refunds RENAME TO refunds_old;
+        CREATE TABLE refunds (
+            id TEXT PRIMARY KEY,
+            account_id TEXT NOT NULL,
+            tenant TEXT NOT NULL,
+            approval_id TEXT,
+            order_id TEXT NOT NULL,
+            amount TEXT NOT NULL,
+            reason TEXT,
+            idempotency_key TEXT NOT NULL,
+            result_json TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            UNIQUE(account_id, idempotency_key)
+        );
+        INSERT INTO refunds
+            (id, account_id, tenant, approval_id, order_id, amount, reason,
+             idempotency_key, result_json, created_at)
+            SELECT id, account_id, tenant, approval_id, order_id, amount, reason,
+                   idempotency_key, result_json, created_at
+            FROM refunds_old;
+        DROP TABLE refunds_old;
+        CREATE INDEX IF NOT EXISTS idx_refunds_account ON refunds(account_id, created_at);
+        """
+    )
+
+
 def init_db(db_path: Path) -> None:
     conn = connect(db_path)
     try:
         conn.executescript(SCHEMA)
         _ensure_columns(conn)
+        _migrate_refunds_idempotency(conn)
         conn.commit()
     finally:
         conn.close()
@@ -617,7 +665,8 @@ def add_refund(
             """INSERT INTO refunds
                (id, account_id, tenant, approval_id, order_id, amount, reason,
                 idempotency_key, result_json, created_at)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+               ON CONFLICT(account_id, idempotency_key) DO NOTHING""",
             (
                 refund_id,
                 account_id,
@@ -632,7 +681,10 @@ def add_refund(
             ),
         )
         conn.commit()
-        row = conn.execute("SELECT * FROM refunds WHERE id = ?", (refund_id,)).fetchone()
+        row = conn.execute(
+            "SELECT * FROM refunds WHERE account_id = ? AND idempotency_key = ?",
+            (account_id, idempotency_key),
+        ).fetchone()
         return dict(row)
     finally:
         conn.close()

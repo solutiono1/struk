@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import sqlite3
 from dataclasses import replace
 from pathlib import Path
 
@@ -81,6 +82,99 @@ def test_issue_refund_impl_is_validated_and_idempotent(tmp_path: Path) -> None:
     for order_id, amount in (("9999", 10.0), ("1042", 90.0), ("3300", 5.0)):
         with pytest.raises(tools.RefundError):
             tools.issue_refund_impl(**{**kwargs, "order_id": order_id, "amount": amount, "idempotency_key": f"k-{order_id}-{amount}"})
+
+
+def test_two_accounts_can_refund_same_order_and_args(tmp_path: Path) -> None:
+    settings = _settings(tmp_path)
+    from app import store
+
+    store.init_db(settings.db_path)
+    accounts = [
+        store.upsert_account(
+            settings.db_path,
+            google_sub=f"g-{i}",
+            email=f"a{i}@example.com",
+            name=f"A{i}",
+            picture=None,
+        )
+        for i in range(2)
+    ]
+    results = []
+    for index, account in enumerate(accounts):
+        results.append(
+            tools.issue_refund_impl(
+                db_path=settings.db_path,
+                account_id=account["id"],
+                tenant="retail",
+                approval_id=f"apr_{index}",
+                order_id="1042",
+                amount=84.5,
+                reason="arrived damaged",
+                idempotency_key="same-invocation-hash",
+            )
+        )
+    assert results[0]["refund_id"] != results[1]["refund_id"]
+    assert results[0]["ok"] and results[1]["ok"]
+
+    replay = tools.issue_refund_impl(
+        db_path=settings.db_path,
+        account_id=accounts[1]["id"],
+        tenant="retail",
+        approval_id="apr_retry",
+        order_id="1042",
+        amount=84.5,
+        reason="arrived damaged",
+        idempotency_key="same-invocation-hash",
+    )
+    assert replay["refund_id"] == results[1]["refund_id"]
+    assert replay["idempotent_replay"] is True
+
+
+def test_old_refunds_schema_is_migrated_per_account(tmp_path: Path) -> None:
+    settings = _settings(tmp_path)
+    from app import store
+
+    db_path = settings.db_path
+    conn = sqlite3.connect(db_path)
+    conn.executescript(
+        """
+        CREATE TABLE refunds (
+            id TEXT PRIMARY KEY,
+            account_id TEXT NOT NULL,
+            tenant TEXT NOT NULL,
+            approval_id TEXT,
+            order_id TEXT NOT NULL,
+            amount TEXT NOT NULL,
+            reason TEXT,
+            idempotency_key TEXT NOT NULL UNIQUE,
+            result_json TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        );
+        """
+    )
+    conn.close()
+    store.init_db(db_path)
+    conn = sqlite3.connect(db_path)
+    sql = conn.execute(
+        "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'refunds'"
+    ).fetchone()[0]
+    conn.close()
+    assert "UNIQUE(account_id, idempotency_key)" in sql
+
+    a1 = store.upsert_account(db_path, google_sub="g1", email="a1@e.com", name="A1", picture=None)
+    a2 = store.upsert_account(db_path, google_sub="g2", email="a2@e.com", name="A2", picture=None)
+    for account in (a1, a2):
+        result = tools.issue_refund_impl(
+            db_path=db_path,
+            account_id=account["id"],
+            tenant="retail",
+            approval_id="apr",
+            order_id="1042",
+            amount=84.5,
+            reason="damaged",
+            idempotency_key="same-key",
+        )
+        assert result["ok"] is True
 
 
 def test_cortensor_tools_fall_back_to_bundled_snapshot(tmp_path: Path, monkeypatch) -> None:

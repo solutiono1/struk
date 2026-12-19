@@ -181,7 +181,7 @@ def issue_refund_impl(
         "source": "demo_fixture_ledger",
         "mode": os.environ.get("STRUK_REFUND_MODE", "fixture"),
     }
-    store.add_refund(
+    stored = store.add_refund(
         db_path,
         account_id=account_id,
         tenant=tenant,
@@ -192,4 +192,7 @@ def issue_refund_impl(
         idempotency_key=idempotency_key,
         result=result,
     )
-    return result
+    stored_result = json.loads(stored["result_json"])
+    if stored_result.get("refund_id") != result["refund_id"]:
+        stored_result["idempotent_replay"] = True
+    return stored_result
