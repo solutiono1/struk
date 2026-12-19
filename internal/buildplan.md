@@ -44,3 +44,9 @@ Legend: [ ] todo · [~] in progress · [x] done · [!] blocked. Update after eve
 - [x] Per-account refund idempotency + existing-DB migration + 2 regression tests (46 total).
 - [x] Root docs moved to `internal/`; README rewritten in reference style with real hosted screenshots.
 - [ ] User merges PR #1 and submits on DoraHacks.
+
+## 2026-12-19 mobile pass - [x]
+- [x] Rework phone layout (<=640px), MENU sheet, drawer stack, evidence chip split, scroll-edge fade, touch targets.
+- [x] Fix grid min-width overflow and post-render chat auto-scroll.
+- [x] Deploy and capture hosted mobile shot (`docs/screenshots/raw/11_mobile.png`).
+- [x] Copy user backdrop composites into `docs/screenshots/backdrop/` and README image slots.

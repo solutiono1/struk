@@ -102,7 +102,7 @@ Live Cortensor data is point-in-time. The hosted smoke on 2026-12-19 returned so
 | Costs in the ledger | **List-price estimates** marked `est.`: `$0.25`/1M input and `$1.50`/1M output for the demo model. Not provider billing data; env vars override the table |
 | Cortensor health and stats | **Real public endpoints**, point-in-time; bundled fallback is explicitly labelled |
 | "Quantum-safe AI" | **Not claimed.** ML-DSA-65 is a receipt seal only: no PQ transport, no PQ chain, no Quest/on-chain anchoring |
-| Screenshots in this README | Captured from the hosted site on 2026-12-19 (`scripts/capture_screenshots.js`) |
+| Screenshots in this README | Captured from the hosted site on 2026-12-19 (`scripts/capture_screenshots.js`); desktop shots composited on a painted backdrop by the author (`docs/screenshots/backdrop/`) |
 
 ## Why the receipt is signed twice
 

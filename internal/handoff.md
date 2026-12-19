@@ -88,6 +88,12 @@ Log + limits: `docs/REPRODUCIBILITY.md`.
 - Root research docs moved to `internal/`; README rewritten in reference style; screenshots captured from hosted site in `docs/screenshots/` (user may supply backdrop versions).
 - PR #1 still open (not merged). Upstream PR #1228 still open.
 
+## 2026-12-19 mobile pass
+
+- Phone UI reworked and deployed (compact topbar + MENU, fade edge, two-line evidence chip, swipeable prompts, stacked receipt drawer). Verified hosted 390x844 with fresh question, no overflow, no console errors. Raw new mobile shot `docs/screenshots/raw/11_mobile.png`; awaiting optional backdrop composite from user if they want it styled like the desktop set.
+- Desktop screenshots replaced with the user's backdrop composites in `docs/screenshots/backdrop/` (same filenames at `docs/screenshots/`).
+- PR #1 still open (not merged); upstream PR #1228 still open.
+
 ## PR status
 
 - **PR #1:** https://github.com/solutiono1/struk/pull/1 — base `main`, head `phase-2-day2-tools`, includes commits `4093c2e` (Day 1), `dbf8061` (Day 2/3), `0c67030` (Day 4), `6fd76a7` (reproducibility). OPEN; not merged.

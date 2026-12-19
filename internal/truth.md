@@ -166,3 +166,10 @@ Last consolidated: 2026-12-15 (Day 1 start). Anything marked "as measured" was o
 - Real screenshots captured from the hosted site into `docs/screenshots/raw/` and copied to `docs/screenshots/*.png` (`scripts/capture_screenshots.js`): sign-in, retail order, ledger, receipt verified/tampered, approval pending/approved, action receipt, Cortensor live, mobile.
 - Hosted bug fixed: refund idempotency is now per account (`UNIQUE(account_id, idempotency_key)`) with automatic migration for existing DBs; the hosted volume migrated in place. Two new regression tests; suite is now **46 passed**.
 - Hosted verify of action receipt `rcpt_5cd90207aedb4fb0a5ec2dee7af2b09a`: Ed25519 + ML-DSA-65 both valid.
+
+## 16. Mobile layout rework (2026-12-19)
+
+- Phone layout was jam-packed: wrapped brand tagline + 4-line motto, all topbar buttons on screen, long mono desk note, three stacked prompt rows, and a 2-column receipt drawer. Reworked at `<=640px`: motto/note/scope hidden, desk select + MENU sheet, compact chat bubbles with larger panel height, fade at chat scroll edge, two-line evidence chip (`tool · source` + `seen ...`), swipeable quick prompts, full-width stacked receipt drawer with sticky 2x2 actions and stacked key/value rows; tables scroll horizontally. Added `main > section{min-width:0}` to stop grid min-content overflow.
+- Fixed chat auto-scroll after metadata chips render (`scrollChatToEnd`).
+- Verified locally (390x844) and live hosted deployment (`scripts/capture_mobile_screenshots.js`, order 2201): no horizontal overflow, no console errors. New raw mobile shot in `docs/screenshots/raw/11_mobile.png`.
+- User-supplied backdrop composites (9 desktop shots) copied to `docs/screenshots/backdrop/` and used at the top-level `docs/screenshots/*.png` names referenced by README.
