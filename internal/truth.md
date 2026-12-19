@@ -4,7 +4,7 @@ Last consolidated: 2026-12-15 (Day 1 start). Anything marked "as measured" was o
 
 ## 1. Hackathon (Cortensor Hackathon #5)
 
-- DoraHacks 2418; kickoff 2026-10-16; **deadline 2026-12-18 07:59 UTC**; prize pool **$1,150** (vs $3,000 for #4); 50% paid as one-month-locked staking; 393 hackers; evaluation/winner announcement TBD; Portal and Gemma4 access coordination TBD.
+- DoraHacks 2418; kickoff 2026-10-16; **deadline 2026-12-19 07:59 UTC** (corrected 2026-12-19 03:25 UTC from the live DoraHacks page: https://dorahacks.io/hackathon/2418 — the earlier internal `2026-12-18` date was wrong by one day); prize pool **$1,150** (vs $3,000 for #4); 50% paid as one-month-locked staking; ~489 hackers listed; evaluation/winner announcement TBD; Portal and Gemma4 access coordination TBD.
 - Submission must use **OpenMinion 0.1 Python SDK** as a meaningful part of the runtime; require README, **Building Blocks Tested**, **What We Learned**, demo video (1–5 min, real model-backed run); bonus for bug report + substantive fix PR.
 - Scoring: working functionality 25% · SDK usage 20% · reproducibility/demo 20% · **building-block findings 25%** · Cortensor relevance 10%.
 - Screening rejects: prompt-only apps, scripted execution, insufficient evidence, workflows that bypass the required runtime. Historically 115 submissions / ~19% passed screening.

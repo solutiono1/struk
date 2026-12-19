@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-17 (after clean-clone reproducibility check)
 **Branch:** `phase-2-day2-tools` (committed `dbf8061`, `0c67030`, `6fd76a7`; pushed). **PR #1 OPEN** to `main`: https://github.com/solutiono1/struk/pull/1 — do NOT merge without explicit user go.
-**Deadline:** 2026-12-18 07:59 UTC.
+**Deadline:** 2026-12-19 07:59 UTC.
 
 ## What exists on disk
 
@@ -76,5 +76,5 @@ Log + limits: `docs/REPRODUCIBILITY.md`.
 ## Exact next steps (user-side)
 
 1. Review PR #1; **user** merges when ready (agent must not merge).
-2. User submits on DoraHacks before 2026-12-18 07:59 UTC using README, demo video `docs/demo/struk_demo.mp4`, and PR/repo links.
+2. User submits on DoraHacks before 2026-12-19 07:59 UTC using README, demo video `docs/demo/struk_demo.mp4`, and PR/repo links.
 3. If a real Google OAuth client becomes available, test live browser sign-in (only untested external step).

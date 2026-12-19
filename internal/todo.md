@@ -1,6 +1,6 @@
 # Todo (live checklist)
 
-**Current focus:** Branch pushed; **PR #1 open** at https://github.com/solutiono1/struk/pull/1. Remaining: user review/merge (explicit go), DoraHacks submission by **2026-12-18 07:59 UTC**.
+**Current focus:** Branch pushed; **PR #1 open** at https://github.com/solutiono1/struk/pull/1. Remaining: user review/merge (explicit go), DoraHacks submission by **2026-12-19 07:59 UTC** (confirmed live 2026-12-19 03:25 UTC; ~4.5h left).
 
 ## Phase 0 — docs brain (done, `b889350`)
 - [x] Internal docs, git init, Apache-2.0 repo `solutiono1/struk` (public, reachable via `gh`), author identity `Solution`.
