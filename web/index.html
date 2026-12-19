@@ -178,6 +178,8 @@
     main{grid-template-columns:1fr;}
   }
 
+  main > section{min-width:0;}
+
   .panel-label{
     font-family:'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
     font-size:11px;
@@ -688,6 +690,125 @@
     margin:0 auto;
     box-shadow:0 8px 24px rgba(27,27,24,0.28);
   }
+
+  /* ---------- mobile menu trigger + drawer header (base) ---------- */
+  .mobile-menu-btn{display:none;}
+  .drawer-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:10px;
+  }
+  .drawer-actions{
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+  }
+  .table-wrap{width:100%;}
+
+  /* ---------- mobile (phone) ---------- */
+  @media (max-width:640px){
+    body{-webkit-text-size-adjust:100%;}
+    .brand-bar{padding:14px 16px;}
+    .brand-bar > .mono{display:none;}
+    .brand-lockup{gap:8px;}
+    .logo-mark{width:17px; height:21px;}
+    .wordmark{font-size:17px;}
+    .brand-bar .tagline{font-size:10px; margin-top:0;}
+
+    .gate{min-height:calc(100dvh - 58px); padding:20px 16px;}
+    .gate-card{padding:24px 18px;}
+
+    .app-topbar{padding:12px 16px 0; gap:8px; flex-wrap:nowrap; align-items:center; position:relative;}
+    .topbar-left{flex:1; min-width:0; flex-wrap:nowrap; gap:8px;}
+    .topbar-left > label{display:none;}
+    .tenant-select{flex:1; min-width:0; max-width:220px; height:40px; padding:0 10px; font-size:12px;}
+    #tenantMode{display:none;}
+    .mobile-menu-btn{display:inline-flex; align-items:center; justify-content:center; height:40px; padding:0 14px; font-size:11px; flex-shrink:0;}
+    .topbar-right{
+      display:none;
+      position:absolute;
+      top:calc(100% + 8px);
+      left:16px;
+      right:16px;
+      z-index:45;
+      flex-direction:column;
+      align-items:stretch;
+      gap:8px;
+      background:var(--cream);
+      border:1px solid var(--ink);
+      border-radius:var(--radius-btn);
+      padding:12px;
+      box-shadow:0 12px 30px rgba(27,27,24,0.18);
+    }
+    .topbar-right.open{display:flex;}
+    .topbar-right #clock{display:none;}
+    .topbar-right .user-chip{padding:2px 2px 6px; font-size:12px;}
+    .topbar-right .icon-btn{width:100%; min-height:42px; font-size:11px; text-align:center;}
+
+    .note{display:none;}
+
+    main{padding:14px 16px 28px; gap:16px;}
+
+    .panel-label{font-size:10px; letter-spacing:1.1px; gap:8px; margin-bottom:8px;}
+    #chatScope{display:none;}
+
+    .chat-col{height:60vh; height:min(60dvh, 540px); min-height:380px; padding:14px; border:1px solid var(--line);}
+    .chat-body{gap:12px; padding-right:0;}
+    .msg{max-width:92%; font-size:13.5px; line-height:1.48; padding:9px 11px;}
+    .msg.bot{gap:8px;}
+    .msg-meta{gap:5px; margin-top:8px;}
+    .chip{font-size:9.5px; line-height:1.45; padding:3px 6px;}
+    .receipt-link{font-size:10px;}
+
+    .chat-input-row{gap:8px; padding-top:12px; margin-top:12px;}
+    .chat-input-row input{min-height:44px; font-size:16px; padding:8px 11px;}
+    button.stamp-btn{min-height:44px; padding:0 16px; font-size:11px;}
+
+    .quick-row{flex-wrap:nowrap; overflow-x:auto; max-width:100%; gap:6px; margin-top:10px; padding-bottom:2px; scrollbar-width:none; -webkit-overflow-scrolling:touch;}
+    .quick-row::-webkit-scrollbar{display:none;}
+    .quick{white-space:nowrap; flex-shrink:0; font-size:11px; padding:9px 11px; min-height:38px;}
+
+    .approval-card{padding:10px; font-size:11.5px;}
+    .approval-args{font-size:10px; padding:7px;}
+
+    .ledger-col{height:auto; padding:14px;}
+    .ledger-scroll{max-height:340px;}
+    .entry{font-size:11px; padding:9px 0;}
+    .entry-micro{font-size:10px;}
+    .ledger-total{margin-top:10px; padding-top:12px;}
+    .ledger-total .amount{font-size:24px;}
+    .usage-stats{font-size:10.5px; gap:5px 12px;}
+
+    .cookie-banner{left:10px; right:10px; bottom:10px; padding:10px 12px; gap:10px; align-items:flex-end;}
+    .cookie-banner .mono{font-size:10.5px; line-height:1.5;}
+    .cookie-banner .icon-btn{min-height:36px;}
+
+    .drawer{width:100%; border-left:none; padding:0 16px 40px; box-shadow:none;}
+    .drawer-head{
+      position:sticky;
+      top:0;
+      z-index:5;
+      background:var(--cream);
+      flex-direction:column;
+      gap:10px;
+      padding:14px 0 10px;
+      border-bottom:1px dashed var(--line-strong);
+    }
+    .drawer-actions{display:grid; grid-template-columns:1fr 1fr; gap:6px; width:100%;}
+    .drawer-actions .icon-btn{width:100%; min-height:40px; font-size:10.5px;}
+    .drawer h3{font-size:10px; margin:16px 0 6px; padding-top:10px;}
+    .drawer pre,.receipt-section pre{font-size:10px;}
+    .integrity-box{font-size:10.5px; padding:10px;}
+    .kv{grid-template-columns:1fr; gap:0; font-size:10.5px;}
+    .kv .k{color:var(--ink-soft); font-size:9.5px; letter-spacing:0.4px; margin-top:8px;}
+    .kv .v{padding:1px 0 7px; border-bottom:1px dashed var(--line); overflow-wrap:anywhere;}
+    .table-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch;}
+    .table{font-size:10px; min-width:520px;}
+
+    footer{padding:0 16px 28px; font-size:10px; line-height:1.7;}
+  }
 </style>
 </head>
 <body>
@@ -732,7 +853,8 @@
       <select id="tenantSelect" class="tenant-select" aria-label="Select desk"></select>
       <span id="tenantMode" class="chip" style="margin-top:0"></span>
     </div>
-    <div class="topbar-right">
+    <button class="icon-btn mobile-menu-btn" id="menuBtn" aria-expanded="false" aria-controls="topbarActions">MENU</button>
+    <div class="topbar-right" id="topbarActions">
       <span class="tagline mono" id="clock"></span>
       <button class="icon-btn" id="muteBtn">SOUND: ON</button>
       <div class="user-chip" id="userChip"></div>
@@ -805,12 +927,12 @@
 <!-- ============ RECEIPT DRAWER ============ -->
 <div id="drawerOverlay" class="drawer-overlay hidden">
   <aside class="drawer" role="dialog" aria-modal="true" aria-label="Receipt inspector">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+    <div class="drawer-head">
       <div>
         <div class="panel-label" style="margin-bottom:2px">RECEIPT</div>
         <div id="drawerId" class="mono" style="font-size:13px;font-weight:600;overflow-wrap:anywhere"></div>
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+      <div class="drawer-actions">
         <button class="icon-btn" id="drawerVerify">VERIFY</button>
         <button class="icon-btn" id="drawerTamper">TAMPER + VERIFY</button>
         <button class="icon-btn" id="drawerDownload">DOWNLOAD</button>
@@ -999,6 +1121,18 @@
     return tenants.find(t => t.id === id) || { id, label: id, quick_prompts: [] };
   }
 
+  const phoneQuery = window.matchMedia ? window.matchMedia('(max-width:640px)') : null;
+  function inputPlaceholderFor(tenant){
+    const phone = !!(phoneQuery && phoneQuery.matches);
+    if(tenant === 'cortensor') return phone ? 'ask about network health' : 'ask about network status or model capacity';
+    return phone ? 'ask about an order' : 'ask about order 1042, returns, or a refund';
+  }
+  if(phoneQuery){
+    const syncPlaceholder = () => { chatInput.placeholder = inputPlaceholderFor(currentTenant); };
+    if(phoneQuery.addEventListener) phoneQuery.addEventListener('change', syncPlaceholder);
+    else if(phoneQuery.addListener) phoneQuery.addListener(syncPlaceholder);
+  }
+
   function applyTenant(announce){
     const info = tenantInfo(currentTenant);
     const select = $('tenantSelect');
@@ -1009,13 +1143,13 @@
       mode.textContent = 'READ-ONLY · LIVE + SNAPSHOT';
       mode.className = 'chip';
       $('chatScope').textContent = 'public network endpoints only';
-      chatInput.placeholder = 'ask about network status or model capacity';
+      chatInput.placeholder = inputPlaceholderFor('cortensor');
       $('tenantNote').innerHTML = '<b>Cortensor desk (read-only).</b> answers read the public gateway <span class="mono">/health</span> and <span class="mono">/public/stats/summary</span> with a short timeout and fall back to a timestamped bundled snapshot. the source and observed time are always shown. nothing on the network can be changed from here.';
     } else {
       mode.textContent = 'DEMO LEDGER · APPROVAL-GATED';
       mode.className = 'chip';
       $('chatScope').textContent = 'fixture data, not a real merchant';
-      chatInput.placeholder = 'ask about order 1042, returns, or a refund';
+      chatInput.placeholder = inputPlaceholderFor('retail');
       $('tenantNote').innerHTML = '<b>Retail desk (demo fixtures).</b> reads a fictional order ledger and return policy. <span class="mono">issue_refund</span> never runs inside the model loop: it is held as an approval card and the exact invocation runs only after a human approves.';
     }
     const quickRow = $('quickRow');
@@ -1044,6 +1178,27 @@
   function tick(){ clockEl.textContent = new Date().toTimeString().slice(0,8); }
   tick();
   setInterval(tick, 1000);
+
+  const menuBtn = $('menuBtn');
+  const topbarActions = $('topbarActions');
+  function setMenu(open){
+    topbarActions.classList.toggle('open', !!open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.textContent = open ? 'CLOSE' : 'MENU';
+  }
+  menuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setMenu(!topbarActions.classList.contains('open'));
+  });
+  document.addEventListener('click', (e) => {
+    if(!topbarActions.classList.contains('open')) return;
+    if(topbarActions.contains(e.target) || menuBtn.contains(e.target)) return;
+    if(e.target.closest && e.target.closest('.icon-btn')) { setMenu(false); return; }
+    setMenu(false);
+  });
+  window.addEventListener('resize', () => {
+    if(window.innerWidth > 640 && topbarActions.classList.contains('open')) setMenu(false);
+  });
 
   let audioCtx;
   let muted = false;
@@ -1084,6 +1239,11 @@
     return '';
   }
 
+  function scrollChatToEnd(){
+    chatBody.scrollTop = chatBody.scrollHeight;
+    requestAnimationFrame(() => { chatBody.scrollTop = chatBody.scrollHeight; });
+  }
+
   function createBotMessage(text, mascotState){
     const div = document.createElement('div');
     div.className = 'msg bot';
@@ -1098,7 +1258,7 @@
     div.appendChild(reci);
     div.appendChild(span);
     chatBody.appendChild(div);
-    chatBody.scrollTop = chatBody.scrollHeight;
+    scrollChatToEnd();
     return span;
   }
 
@@ -1108,7 +1268,7 @@
     div.className = 'msg ' + role;
     div.textContent = text;
     chatBody.appendChild(div);
-    chatBody.scrollTop = chatBody.scrollHeight;
+    scrollChatToEnd();
   }
 
   function mascotForStatus(status){
@@ -1187,6 +1347,7 @@
     if(data.approval){
       renderApprovalCard(data.approval, span);
     }
+    scrollChatToEnd();
   }
 
   /* =========================================================
@@ -1211,7 +1372,7 @@
       <div class="approval-status entry-micro" style="margin-top:6px">${esc(resolvedNote || '')}</div>
     `;
     container.appendChild(card);
-    chatBody.scrollTop = chatBody.scrollHeight;
+    scrollChatToEnd();
     if(resolvedNote) return card;
 
     card.querySelectorAll('button[data-act]').forEach(btn => {
@@ -1428,7 +1589,7 @@
     typing.className = 'msg bot';
     typing.innerHTML = '<div class="reci"><div class="mouth"></div><div class="stamp"></div></div><div class="bot-text"><span class="typing"><span></span><span></span><span></span></span></div>';
     chatBody.appendChild(typing);
-    chatBody.scrollTop = chatBody.scrollHeight;
+    scrollChatToEnd();
 
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 180000);
@@ -1585,10 +1746,10 @@
         ['call counts by purpose', JSON.stringify(r.llm_call_counts_by_purpose || {})],
       ])}
       <h3>Phases</h3>
-      <table class="table"><thead><tr><th>phase</th><th>model</th><th>in / out</th><th>calls</th><th>cost</th></tr></thead><tbody>${phaseRows || '<tr><td colspan="5">none</td></tr>'}</tbody></table>
+      <div class="table-wrap"><table class="table"><thead><tr><th>phase</th><th>model</th><th>in / out</th><th>calls</th><th>cost</th></tr></thead><tbody>${phaseRows || '<tr><td colspan="5">none</td></tr>'}</tbody></table></div>
       <h3>Grounding</h3>
       ${kvRows([['status', grounding.status], ['evidence count', grounding.evidence_count], ['reason', grounding.reason]])}
-      ${claimRows ? `<table class="table" style="margin-top:6px"><thead><tr><th>kind</th><th>claim</th><th>result</th><th>refs</th></tr></thead><tbody>${claimRows}</tbody></table>` : ''}
+      ${claimRows ? `<div class="table-wrap" style="margin-top:6px"><table class="table"><thead><tr><th>kind</th><th>claim</th><th>result</th><th>refs</th></tr></thead><tbody>${claimRows}</tbody></table></div>` : ''}
       <h3>Tool evidence</h3>
       ${evidenceHtml}
       ${approvalHtml}
