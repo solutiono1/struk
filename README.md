@@ -211,6 +211,4 @@ rm -rf /tmp/struk-live
 
 ## Credits and license
 
-- Built for **Cortensor Hackathon #5** by **Solution** ([github.com/solutiono1](https://github.com/solutiono1), `solutionkanu206128@gmail.com`). No AI co-authors.
-- Ledger UI adapted from our earlier BTL Runtime Hackathon build (`solutiono1/receipts`, July 2026); backend, tools, receipts, and verification rebuilt in Python on OpenMinion.
 - OpenMinion 0.1.26 (Apache-2.0). This project is Apache-2.0 — see [`LICENSE`](LICENSE). Third-party components listed in [`THIRD_PARTY.md`](THIRD_PARTY.md).
