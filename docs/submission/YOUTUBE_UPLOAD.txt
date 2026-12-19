@@ -1,0 +1,98 @@
+STRUK - YOUTUBE UPLOAD PACK
+Copy each block into YouTube Studio. Upload the video file, then paste title, description and tags, then upload the thumbnail.
+
+============================================================
+1. VIDEO FILE TO UPLOAD
+============================================================
+File:        docs/demo/struk_demo.mp4
+In repo:     /home/solution/struk/docs/demo/struk_demo.mp4
+Duration:    2:59 (179 seconds)
+Size:        6,978,029 bytes (about 7 MB)
+Resolution:  1440 x 900, 25 fps, H.264 video + AAC audio
+
+============================================================
+2. THUMBNAIL TO UPLOAD
+============================================================
+File:        docs/submission/youtube_thumbnail.png
+In repo:     /home/solution/struk/docs/submission/struk_logo.png is the square logo (use it if YouTube asks for a channel/profile icon)
+Thumbnail text on image: "Answers. Acts. Holds. Proves." + "Ed25519 + ML-DSA-65 / RFC 8785 JCS / OpenMinion 0.1"
+Alternative poster frame (same run): docs/demo/poster.png
+
+============================================================
+3. TITLE (paste exactly, 92 characters)
+============================================================
+Struk: AI Support Agent on OpenMinion 0.1 - Grounded Answers, Approval Gate, Signed Receipts
+
+============================================================
+4. DESCRIPTION (paste exactly, then replace YOUTUBE_LINK_HERE if needed)
+============================================================
+Struk is a two-desk AI support agent built on the OpenMinion 0.1 Python SDK for Cortensor Hackathon #5. It answers from dated tool evidence, holds risky write actions at a human approval gate, and seals every turn into a receipt (RFC 8785 JCS, SHA-256 Merkle root, Ed25519 + ML-DSA-65) that anyone can verify offline.
+
+Answers are claims. Tool results are evidence. Receipts are memory.
+
+In this real recorded run:
+- Retail desk: "Where is order 1042?" is routed by structured triage, answered by an OpenMinion agent with lookup_order, and grounded against tool evidence.
+- Receipt drawer: the Merkle root is recomputed and both signatures verify. Tampering with one field makes the root mismatch and both signatures fail.
+- Refund: issue_refund is held for human approval. Nothing executes until Approve and run is clicked, then a signed action receipt is issued.
+- Cache: the same normalized question returns CACHE_HIT with zero model calls and zero tokens.
+- Out of scope: unsupported requests are held at triage. No tool is called and no answer is invented.
+- Cortensor desk (read-only): live network health and 24h stats with observation time, labelled snapshot fallback, and config-change requests held.
+
+LINKS
+Live app: https://struk-production.up.railway.app
+GitHub repo: https://github.com/solutiono1/struk
+Pull requests: https://github.com/solutiono1/struk/pull/1 and https://github.com/solutiono1/struk/pull/2
+Upstream OpenMinion issue: https://github.com/openminion/openminion/issues/1227
+Upstream fix PR: https://github.com/openminion/openminion/pull/1228
+Building blocks tested: https://github.com/solutiono1/struk/blob/main/internal/BUILDING_BLOCKS_TESTED.md
+What we learned: https://github.com/solutiono1/struk/blob/main/internal/WHAT_WE_LEARNED.md
+Demo notes and disclosures: https://github.com/solutiono1/struk/blob/main/docs/demo/README.md
+
+CHAPTERS
+00:00 Title - answers, acts, holds, proves
+00:12 Retail desk: order 1042, grounded answer with evidence
+00:40 Receipt drawer: both signatures verify
+00:47 Tamper + verify: root mismatch, both signatures fail
+00:58 Refund request held for human approval
+01:20 Approve and run: signed action receipt
+01:36 Cache hit: zero tokens, zero model calls
+01:42 Out-of-scope request held at triage
+01:55 Cortensor desk: live read-only network status
+02:32 Write request held on the read-only desk
+02:39 Repo, evidence, upstream issue/PR links
+
+HONEST DISCLOSURES
+- Narration is synthesized text-to-speech, not a human voice. The screen capture, model calls, tool calls, approval flow, Cortensor fetch and receipt signing/verification are the recorded real run.
+- Retail orders, policy and refunds are labelled demo fixtures. No real orders, payments or money movement.
+- Costs shown are list-price estimates marked est., not provider billing data.
+- ML-DSA-65 is used only as a receipt seal in this project. No quantum-safe AI, PQ transport or PQ-chain claim is made.
+- Built by Solution for Cortensor Hackathon #5 (DoraHacks 2418). License: Apache-2.0.
+
+#OpenMinion #Cortensor #AIagents #Hackathon #Python #Gemini #VerifiableAI
+
+============================================================
+5. TAGS (paste into Tags field, comma separated)
+============================================================
+Struk, OpenMinion, Cortensor Hackathon 5, Cortensor, AI support agent, AI agent, Python SDK, FastAPI, Gemini, gemini-3.1-flash-lite-preview, verifiable AI, signed receipts, Ed25519, ML-DSA-65, RFC 8785, JCS, Merkle root, human in the loop, approval gate, grounding, tool calling, hackathon demo
+
+============================================================
+6. YOUTUBE STUDIO SETTINGS
+============================================================
+Visibility:        Public (recommended for the hackathon submission link)
+Audience:          Not made for kids
+Category:          Science and Technology
+Language:          English
+Licence:           Standard YouTube licence (repo code itself is Apache-2.0, see description)
+Allow embedding:   Yes
+Publish to feeds:  Yes
+Comments:          On
+Altered content:   Answer honestly in the upload flow. Narration is TTS/synthesized voice over a real screen recording; say so in the description as above.
+Captions:          Optional upload: docs/demo/subtitles.srt (captions are also burned into the video)
+End screen / cards: Optional. Suggested end link: https://github.com/solutiono1/struk
+
+============================================================
+7. AFTER UPLOAD
+============================================================
+1. Copy the YouTube video URL.
+2. Paste it into DoraHacks in the Demo Video field (see DORAHACKS_SUBMISSION.txt).
+3. Keep the video Public or Unlisted (do not set Private) so judges can open it without an account.

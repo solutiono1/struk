@@ -1,0 +1,141 @@
+STRUK - DORAHACKS SUBMISSION PACK (Cortensor Hackathon #5, DoraHacks 2418)
+Paste each block into the matching field on the DoraHacks submission page.
+Deadline: 2026-12-19 07:59 UTC
+
+============================================================
+PROJECT NAME
+============================================================
+Struk
+
+============================================================
+ONE-LINE TAGLINE / SHORT DESCRIPTION
+============================================================
+An AI support agent on OpenMinion 0.1 that answers from evidence, holds risky actions for a human, and seals every turn into an offline-verifiable receipt.
+
+============================================================
+WHAT IT DOES (short version, if the form asks for a summary)
+============================================================
+Struk is a two-desk support agent: a retail desk (order lookup, return policy, approval-gated refund) and a read-only Cortensor desk (live network health and stats). Every turn is triaged, grounded against dated tool evidence, and recorded in a ledger with a hybrid-signed receipt (Ed25519 + ML-DSA-65 over an RFC 8785 JCS SHA-256 Merkle root) that anyone can verify offline.
+
+============================================================
+FULL DESCRIPTION (paste into Description / Project details)
+============================================================
+A chat window forgets. A ledger testifies.
+
+Struk treats every conversation as a ledger entry. A question becomes a row. A tool result becomes evidence. A refund becomes a held invocation that only a human can release. An answer becomes a receipt: what the runtime ran, which tools returned what, which claims were checked, which human approved, and signatures over all of it.
+
+HOW A TURN WORKS
+1. Ask. Pick a desk and type a question. The browser sends it with a Google-verified session cookie.
+2. Triage. A structured verdict picks the route. Low confidence, unknown intents, or a broken triage transport fail toward a hold, never toward a guess.
+3. Ground. OpenMinion runs an Agent with an explicit tool list. A deterministic grounding pass extracts factual claims from the answer and checks them against tool evidence. An ungrounded answer is held, not shipped.
+4. Hold. issue_refund is a write-safe tool. The approval callback stores the exact invocation and denies the in-loop call. The approval card shows the stored arguments; only a human click executes them, exactly once per account.
+5. Prove. A receipt is built from runtime facts, canonicalized with RFC 8785 JCS, reduced to a SHA-256 Merkle root, and sealed with Ed25519 and ML-DSA-65. Both must verify.
+6. Remember. An exact normalized repeat is a CACHE_HIT: zero model calls, zero tokens, zero cost, and a cache receipt that points at the original.
+
+TWO DESKS, ONE SPINE
+- Retail (default): lookup_order and get_return_policy against a bundled demo fixture ledger (replaceable via STRUK_FIXTURES_DIR). It can propose issue_refund, which only executes after human approval.
+- Cortensor: check_network_status and lookup_model_catalog. Live public health/stats first, with a clearly labelled bundled snapshot fallback including its capture time. Read-only: config-change requests are held as out of scope.
+
+WHY THE RECEIPT IS SIGNED TWICE
+One seal is a promise. Two are a proof. The receipt payload is canonicalized with RFC 8785 JSON Canonicalization Scheme, reduced to a SHA-256 Merkle root, then signed with Ed25519 and ML-DSA-65 (FIPS 204). The offline verifier (struk verify CLI) recomputes the root and checks both signatures. Editing any field, or tampering with one field in the demo, fails verification. ML-DSA-65 verification is also cross-checked with an independent PQClean/liboqs build and with stock OpenSSL outside the Struk verifier. Signing remains OpenSSL-only and is stated as such.
+
+WHAT IS REAL AND WHAT IS NOT
+- Real: OpenMinion 0.1 runtime, tool loop, approval callback, triage gate, grounding, holds, cache, receipts, tamper detection, Google sign-in (GIS ID token verified server-side against Google JWKS with audience check), hosted SQLite persistence on a Railway volume.
+- Demo fixtures: retail orders, policies and refunds. No real orders, payments or money movement. The fixture path is pluggable for a real export.
+- Estimates: ledger costs are list-price estimates marked est., not provider billing data.
+- Cortensor live data is point-in-time public data; the fallback snapshot is explicitly labelled with its capture time.
+- Not claimed: quantum-safe AI, PQ transport, PQ chain, or on-chain anchoring. ML-DSA-65 is a receipt seal only in this project.
+
+UPSTREAM CONTRIBUTION
+Building on OpenMinion 0.1 surfaced a reproducible freshness-verifier issue: dated evidence inside JSON-string tool results was ignored. We filed OpenMinion issue #1227 and submitted tested fix PR #1228. We also documented a profile-name mismatch, a prompt-overhead measurement (89,821 input tokens for "hello" with the default tool surface vs 4,628 with an explicit empty tool list), and a leaked tool-call prose guard.
+
+TESTS AND EVIDENCE
+- 46 offline tests, no network or API key required.
+- 19/19 live smoke and 29/29 Playwright UI smoke in the recorded evidence.
+- Hosted evidence (health, chat, cache hit, receipt verification) under docs/evidence/hosted/.
+- Clean-clone reproducibility log under docs/REPRODUCIBILITY.md.
+- A real hosted bug was found and fixed during the build: refund idempotency is now per account (UNIQUE(account_id, idempotency_key)) with an automatic SQLite migration and two regression tests.
+
+COMPLIANCE AND PRIVACY
+No passwords stored. One Google account maps to one isolated Struk account. First sign-in requires Terms/Privacy consent and an age 13+ confirmation, stored server-side. One strictly necessary HttpOnly session cookie, no analytics, no tracking pixels, no emails sent. Account and data deletion is built in (DELETE /api/account plus UI button, covered by tests). Terms, Privacy and Cookie Policy are served at /legal/terms, /legal/privacy and /legal/cookies.
+
+BUILT WITH
+OpenMinion 0.1 (Python SDK), FastAPI, Python 3.12, OpenSSL 3.5.5 (ML-DSA-65), Gemini via OpenMinion's openai provider (gemini-3.1-flash-lite-preview), SQLite, Google Identity Services, Railway hosting (Docker image in repo), IBM Plex fonts (self-hosted, OFL).
+
+============================================================
+LINKS (paste into the matching link fields)
+============================================================
+GitHub repository:   https://github.com/solutiono1/struk
+Live demo:           https://struk-production.up.railway.app
+Demo video (YouTube): PASTE_YOUTUBE_URL_HERE_AFTER_UPLOAD
+Demo video file:     https://github.com/solutiono1/struk/blob/main/docs/demo/struk_demo.mp4
+README:              https://github.com/solutiono1/struk#readme
+Building blocks:     https://github.com/solutiono1/struk/blob/main/internal/BUILDING_BLOCKS_TESTED.md
+What we learned:     https://github.com/solutiono1/struk/blob/main/internal/WHAT_WE_LEARNED.md
+Threat model:        https://github.com/solutiono1/struk/blob/main/internal/THREAT_MODEL.md
+PR #1 (merged):      https://github.com/solutiono1/struk/pull/1
+PR #2 (merged):      https://github.com/solutiono1/struk/pull/2
+Upstream issue #1227: https://github.com/openminion/openminion/issues/1227
+Upstream PR #1228:   https://github.com/openminion/openminion/pull/1228
+Public keys (hosted): https://struk-production.up.railway.app/keys.json
+
+============================================================
+SCREENSHOTS / IMAGES (upload or link these)
+============================================================
+Use the backdrop composites in docs/screenshots/ (same files in docs/screenshots/backdrop/):
+- docs/screenshots/hero.png - retail desk, grounded order 1042 answer + ledger
+- docs/screenshots/receipt.png - receipt verified, both signatures valid
+- docs/screenshots/receipt-tampered.png - tampered receipt fails
+- docs/screenshots/approval.png - refund approval card waiting for a human
+- docs/screenshots/approval-approved.png - approved, action receipt issued
+- docs/screenshots/action-receipt.png - action receipt verified
+- docs/screenshots/cortensor.png - Cortensor desk, live status
+- docs/screenshots/signin.png - Google sign-in gate
+- docs/screenshots/cookie-banner.png - first-visit cookie banner
+- docs/screenshots/mobile.png - mobile view (390px, reworked layout)
+Logo: docs/submission/struk_logo.png
+YouTube thumbnail / social image: docs/submission/youtube_thumbnail.png
+
+============================================================
+TECH STACK / BUILT WITH (short field version)
+============================================================
+Python 3.12, OpenMinion 0.1, FastAPI, SQLite, OpenSSL 3.5.5, Gemini (openai provider), Google Identity Services, RFC 8785 JCS, SHA-256 Merkle tree, Ed25519, ML-DSA-65, Playwright, Railway, Docker
+
+============================================================
+TRACK / CATEGORY (select the closest match if asked)
+============================================================
+AI Agents / Developer Tools / Applied AI
+If the form only allows the official hackathon tracks, pick the track whose brief is about building with the OpenMinion SDK / agent runtime.
+
+============================================================
+TEAM
+============================================================
+Solo builder: Solution (GitHub solutiono1, solutionkanu206128@gmail.com)
+License: Apache-2.0
+
+============================================================
+TRY IT IN TWO MINUTES (paste if there is a "How to run / try" field)
+============================================================
+1. Open https://struk-production.up.railway.app and click Continue with Google. Accept the consent and 13+ check on first sign-in.
+2. Ask "Where is order 1042?" - grounded answer plus a ledger row with measured tokens and an estimated cost.
+3. Open receipt verify, then press Tamper + verify. The original verifies with both signatures; the tampered copy fails.
+4. Ask "Please refund order 1042 for $84.50 because it arrived damaged." Nothing executes yet. Click Approve and run on the card.
+5. Re-ask the order question exactly. It is a CACHE_HIT: zero tokens, zero cost.
+6. Switch the desk to Cortensor and ask "What is the Cortensor network status right now?" Then try "Change the gateway config for me." It is held as out of scope.
+
+Local run:
+git clone https://github.com/solutiono1/struk.git
+cd struk
+python3.12 -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+.venv/bin/python -m pytest -q
+cp .env.example .env   (fill GEMINI_API_KEY, SESSION_SECRET, GOOGLE_CLIENT_ID)
+.venv/bin/uvicorn app.main:app --port 8000
+
+============================================================
+DISCLOSURES (keep these honest lines in any long description)
+============================================================
+- Demo video narration is synthesized TTS; the screen run itself is real (real model/tool/approval/receipt calls).
+- Retail data is a labelled demo fixture; the data path is pluggable via STRUK_FIXTURES_DIR.
+- Costs are list-price estimates marked est.
+- ML-DSA-65 is a receipt seal only; no quantum-safe AI / PQ transport / PQ-chain claim.
