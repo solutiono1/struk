@@ -1,0 +1,146 @@
+/home/solution/struk/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+/home/solution/struk/.venv/lib/python3.12/site-packages/httpx/_client.py:1144: StarletteDeprecationWarning: You should not use the 'timeout' argument with the TestClient. See https://github.com/Kludex/starlette/issues/1108 for more information.
+  return self.request(
+HTTP 200
+{
+  "reply": "Order 1042 was delivered on 2026-12-10 and was left at the front desk.",
+  "model": "gemini-3.1-flash-lite-preview",
+  "status": "ROUTED",
+  "reason": null,
+  "cost": null,
+  "costIsEstimate": false,
+  "routingCost": null,
+  "generationCost": null,
+  "generationCostIsEstimate": false,
+  "criticCost": 0.0,
+  "receipt_id": "rcpt_0da1f534bb204499900111aa4642471a",
+  "verify_url": "/api/receipts/rcpt_0da1f534bb204499900111aa4642471a/verify",
+  "run_id": "efad98414e364f4891d301f28b2f31ef",
+  "session_id": "struk-36cc853c3c4943a5-retail",
+  "tenant": "retail",
+  "input_tokens": 13034,
+  "output_tokens": 394,
+  "llm_calls": 6,
+  "tool_calls": 1,
+  "phases": [
+    {
+      "name": "triage",
+      "model": "gemini-3.1-flash-lite-preview",
+      "input_tokens": 277,
+      "output_tokens": 50,
+      "calls": 1,
+      "cost_usd": null,
+      "cost_is_estimate": false,
+      "source": "provider.usage",
+      "status": "ok"
+    },
+    {
+      "name": "answer",
+      "model": "gemini-3.1-flash-lite-preview",
+      "input_tokens": 12757,
+      "output_tokens": 344,
+      "calls": 5,
+      "cost_usd": null,
+      "cost_is_estimate": false,
+      "source": "openminion.stats.aggregate"
+    }
+  ],
+  "evidence": [
+    {
+      "tool_name": "lookup_order",
+      "call_id": "call_2889362518369315577",
+      "ok": true,
+      "result": {
+        "fixture_version": "2026-12-16",
+        "found": true,
+        "observed_at": "2026-12-17T00:07:40.421640+00:00",
+        "order": {
+          "currency": "USD",
+          "customer_note": "Delivered to the front desk.",
+          "delivered_on": "2026-12-10",
+          "items": [
+            {
+              "name": "Everyday tee (M)",
+              "qty": 1,
+              "sku": "STRK-TEE-M",
+              "unit_price": "34.00"
+            },
+            {
+              "name": "Stoneware mug",
+              "qty": 1,
+              "sku": "STRK-MUG",
+              "unit_price": "22.00"
+            },
+            {
+              "name": "Standard shipping",
+              "qty": 1,
+              "sku": "STRK-SHIP",
+              "unit_price": "28.50"
+            }
+          ],
+          "order_id": "1042",
+          "placed_on": "2026-12-05",
+          "status": "delivered",
+          "total": "84.50"
+        },
+        "source": "demo_fixture"
+      },
+      "result_sha256": "b281eceff19fe0c498332ee4f23122020e5e498a8713106dfa042ea4cd52a6f1",
+      "source": "demo_fixture",
+      "observed_at": "2026-12-17T00:07:40.421640+00:00",
+      "error": null
+    }
+  ],
+  "grounding": {
+    "status": "passed",
+    "claims": [
+      {
+        "text": "20261210",
+        "kind": "date",
+        "supported": true,
+        "evidence_refs": [
+          "lookup_order"
+        ]
+      },
+      {
+        "text": "1042",
+        "kind": "number",
+        "supported": true,
+        "evidence_refs": [
+          "lookup_order"
+        ]
+      },
+      {
+        "text": "1042",
+        "kind": "order_id",
+        "supported": true,
+        "evidence_refs": [
+          "lookup_order"
+        ]
+      },
+      {
+        "text": "delivered",
+        "kind": "status",
+        "supported": true,
+        "evidence_refs": [
+          "lookup_order"
+        ]
+      }
+    ],
+    "evidence_count": 1,
+    "reason": "every extracted factual claim appears in the tool results"
+  },
+  "decision": {
+    "route": "agent",
+    "intent": "order_status",
+    "confidence": 1.0,
+    "sensitive": false,
+    "triage_status": "ok",
+    "triage_reason": "The user is inquiring about the delivery status of a specific order number.",
+    "triage_degraded": false,
+    "model": "gemini-3.1-flash-lite-preview"
+  },
+  "approval": null,
+  "cache": null
+}

@@ -140,3 +140,15 @@ Tenant id is part of account namespace for cache and conversations; receipts inc
 - No raw Google tokens stored; only verified claims (sub/email/name/picture) for account.
 - Receipts use pseudonymous account reference; deletion removes account-linked rows.
 - Rate/size limits on chat input; timeouts on external fetches; no arbitrary shell execution.
+
+
+## 9. As-built updates (2026-12-17)
+
+- Actual modules: `struk/{settings,routing,grounding,approvals,receipt,jcs,signing,verify,runtime}.py`, `struk/tools/{__init__,retail,cortensor}.py`; persistence all in `app/store.py` (no separate `ledger.py`/`cache.py`/`sign.py`/`tenants.py` files — tenants are fixtures + tool modules).
+- Receipt v1 sections as built: version, receipt_id, created_at, kind, tenant, account_ref (pseudonymous), request hash/meta, status, decision, evidence, grounding, phases/usage, approval/action for action receipts, answer hash/text? (see `struk/receipt.py` and `docs/evidence/day2/receipt_*.json`), integrity (`canonicalization: RFC8785-JCS`, Merkle root, signature list, manifest version). Signing public manifest at repo root `keys.json` (keys `ed25519-2026-12`, `ml-dsa-65-2026-12`); private keys external `data/keys/` via `STRUK_KEYS_DIR`.
+- Signing backend: Ed25519 via `cryptography`; ML-DSA-65 via OpenSSL 3.5 CLI; verifier checks both and recomputes Merkle root. RFC 8785 JCS implemented in `struk/jcs.py`; SHA-256 leaf hashing + pairwise Merkle tree.
+- Triage: direct `httpx` JSON call to Gemini with Pydantic `TriageVerdict` (intent allowlist per tenant, confidence threshold, sensitive intents route to strong profile / hold). If triage transport fails, degrades to agent loop instead of blocking. Triage tokens/cost accounted in phases.
+- Approval: native `@tool(min_scope="WRITE_SAFE", idempotent=True)`; `approval_callback` stores pending invocation and returns False, so OpenMinion stops; `POST /api/approvals/{id}` (approve/deny) executes stored exact args only on approve through `issue_refund_impl`, idempotent by invocation hash/refund lookup; denied/expired never execute. Action receipt records approval record + result hash.
+- Cache: SQLite `cache_entries` keyed by account + tenant + normalized question (lowercased, whitespace collapsed) hash; stores reply/status/model/original receipt id; hit creates receipt referencing original, zero tokens/calls. Account-scoped test confirms isolation.
+- Web: `/fonts/{name}` allowlisted bundled fonts; `/keys.json`; `/legal/{terms,privacy,cookies}`; security headers nosniff/referrer/frame deny. Google Identity Services is the only external script; cookie banner + consent/13+ modal + local storage keys in Cookie Policy.
+- Failure handling: runtime hold/paid failure receipts; provider error → HELD honest reason; Cortensor live fetch timeout → `source: bundled_snapshot` with capture timestamp; verify reports missing backend/reasons, never silently passes.

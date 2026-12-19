@@ -1,0 +1,7 @@
+order {"text":"Order 1042 was delivered on 2026-12-10 to the front desk.","chips":["ROUTED · ANSWERED","grounded · 4 claims checked","evidence: lookup_order · demo_fixture · seen 2026-12-17 01:01:49Z","receipt ▸ verify"]}
+refund {"text":"Refund of $84.50 for order 1042 requires approval before it can be issued. I have held the exact action for a human; no refund has been issued.","chips":["APPROVAL REQUIRED","grounded · 2 claims checked","receipt ▸ verify"]}
+cache {"text":"Order 1042 was delivered on 2026-12-10 to the front desk.","chips":["CACHE HIT · FREE","cache hit · original rcpt_7e4b82b6b…","grounding · cached","receipt ▸ verify"]}
+tax {"text":"I could not classify this request confidently as an in-scope support request, so I am holding it for a human. No action was taken.","chips":["HELD · HUMAN REVIEW","receipt ▸ verify"]}
+cortensor {"text":"As observed at 2026-12-17T01:03:38.715584+00:00 (live source), the inference gateway is currently reporting a status of \"ok\". The p95 latency for the last 24 hours is 436.643 seconds. Note that the 24-hour performance metrics currently indicate a partial service disruption with an incident state.","chips":["ROUTED · ANSWERED","grounded · 7 claims checked","evidence: check_network_status
+fix {"text":"I could not classify this request confidently as an in-scope support request, so I am holding it for a human. No action was taken.","chips":["HELD · HUMAN REVIEW","receipt ▸ verify"]}
+video /home/solution/struk/docs/demo/raw/page@2628cc0059533adeb248769031ffb020.webm

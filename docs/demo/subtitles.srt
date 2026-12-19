@@ -1,0 +1,35 @@
+1
+00:00:00,500 --> 00:00:11,882
+Struk is an AI support agent that answers, acts, holds, and proves. Built on OpenMinion 0.1 with Gemini, every turn produces a verifiable receipt.
+
+2
+00:00:12,370 --> 00:00:33,514
+I ask where order 1042 is. Structured triage routes the turn to an OpenMinion agent, which calls lookup order. The reply is grounded against tool evidence, and the receipt records tokens and calls.
+
+3
+00:00:40,836 --> 00:00:58,180
+The receipt drawer recomputes the SHA-256 Merkle root and verifies both an Ed25519 and an ML-DSA-65 signature. Both pass. Tampering with one field breaks the Merkle root and both signatures.
+
+4
+00:00:58,793 --> 00:01:21,065
+Refunds are write-safe tools. OpenMinion's approval callback captures the exact invocation and holds the turn, so nothing executes yet. When I approve, the stored arguments run once and produce a signed action receipt.
+
+5
+00:01:36,579 --> 00:01:48,827
+The same question with different spacing hits the SQLite cache: zero tokens, zero model calls, and it points to the original receipt.
+
+6
+00:01:49,337 --> 00:01:58,625
+Out-of-scope requests are held at triage. No tool is called and no answer is invented.
+
+7
+00:02:00,154 --> 00:02:23,362
+The second desk covers the Cortensor network. It reads public health and twenty-four hour stats live, grounded by seven claim checks, and labels the observation time. If an endpoint fails, it falls back to a clearly labelled snapshot.
+
+8
+00:02:32,679 --> 00:02:38,103
+Write requests are held: this desk is read-only.
+
+9
+00:02:39,861 --> 00:02:57,822
+All code, raw evidence, the threat model, and our OpenMinion issue 1227 and fix pull request 1228 are in the repository. Built by Solution for Cortensor Hackathon number five.

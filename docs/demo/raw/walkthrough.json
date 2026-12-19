@@ -1,0 +1,80 @@
+{
+  "marks": {
+    "start": 0,
+    "order_ask": 3.97,
+    "order_answer": 26.139,
+    "receipt_open": 32.159,
+    "receipt_verified": 32.636,
+    "tamper_click": 39.137,
+    "tamper_shown": 39.631,
+    "refund_ask": 50.193,
+    "refund_answer": 67.317,
+    "approval_card": 67.338,
+    "approve_click": 72.844,
+    "approval_resolved": 73.755,
+    "action_receipt_open": 78.255,
+    "action_receipt_verified": 79.415,
+    "cache_ask": 88.279,
+    "cache_answer": 89.367,
+    "tax_ask": 94.825,
+    "tax_answer": 102.337,
+    "switch_cortensor": 107.426,
+    "cortensor_ask": 111.554,
+    "cortensor_answer": 136.013,
+    "fix_ask": 144.479,
+    "fix_answer": 146.453,
+    "switch_retail": 151.461,
+    "end": 156.509
+  },
+  "results": {
+    "order": {
+      "text": "Order 1042 was delivered on 2026-12-10 to the front desk.",
+      "chips": [
+        "ROUTED · ANSWERED",
+        "grounded · 4 claims checked",
+        "evidence: lookup_order · demo_fixture · seen 2026-12-17 01:01:49Z",
+        "receipt ▸ verify"
+      ]
+    },
+    "refund": {
+      "text": "Refund of $84.50 for order 1042 requires approval before it can be issued. I have held the exact action for a human; no refund has been issued.",
+      "chips": [
+        "APPROVAL REQUIRED",
+        "grounded · 2 claims checked",
+        "receipt ▸ verify"
+      ]
+    },
+    "cache": {
+      "text": "Order 1042 was delivered on 2026-12-10 to the front desk.",
+      "chips": [
+        "CACHE HIT · FREE",
+        "cache hit · original rcpt_7e4b82b6b…",
+        "grounding · cached",
+        "receipt ▸ verify"
+      ]
+    },
+    "tax": {
+      "text": "I could not classify this request confidently as an in-scope support request, so I am holding it for a human. No action was taken.",
+      "chips": [
+        "HELD · HUMAN REVIEW",
+        "receipt ▸ verify"
+      ]
+    },
+    "cort": {
+      "text": "As observed at 2026-12-17T01:03:38.715584+00:00 (live source), the inference gateway is currently reporting a status of \"ok\". The p95 latency for the last 24 hours is 436.643 seconds. Note that the 24-hour performance metrics currently indicate a partial service disruption with an incident state.",
+      "chips": [
+        "ROUTED · ANSWERED",
+        "grounded · 7 claims checked",
+        "evidence: check_network_status · live · seen 2026-12-17 01:03:38Z",
+        "receipt ▸ verify"
+      ]
+    },
+    "fix": {
+      "text": "I could not classify this request confidently as an in-scope support request, so I am holding it for a human. No action was taken.",
+      "chips": [
+        "HELD · HUMAN REVIEW",
+        "receipt ▸ verify"
+      ]
+    }
+  }
+}

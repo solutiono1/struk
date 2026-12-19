@@ -1,0 +1,36 @@
+{
+  "captured_at": "2026-12-16T23:57:40Z",
+  "source": "bundled snapshot of public Cortensor endpoints",
+  "source_urls": [
+    "https://api.cortensor.app/health",
+    "https://api.cortensor.app/public/stats/summary"
+  ],
+  "health": {
+    "service": "cortensor-api-gateway",
+    "environment": "prod",
+    "status": "ok",
+    "maintenance_mode": "off",
+    "tracked_session_count": 11,
+    "router_pools": ["gemma4", "oss-120b", "oss-20b", "qwen"],
+    "models": [
+      {"alias": "gemma4", "session_count": 4, "capacity_state": "active_capacity"},
+      {"alias": "oss-120b", "session_count": 0, "capacity_state": "no_pinned_capacity"},
+      {"alias": "oss-20b", "session_count": 5, "capacity_state": "active_capacity"},
+      {"alias": "qwen", "session_count": 2, "capacity_state": "active_capacity"}
+    ],
+    "upstream_timeout_seconds": 420
+  },
+  "stats": {
+    "window_hours": 24,
+    "window_label": "Last 24 hours",
+    "requests_total": 638,
+    "requests_completed": 299,
+    "requests_failed": 339,
+    "success_rate_pct": 46.87,
+    "p50_latency_s": 23.516,
+    "p95_latency_s": 436.66,
+    "state": "incident",
+    "headline": "Partial service disruption",
+    "generated_at": "2026-12-16T23:57:40Z"
+  }
+}

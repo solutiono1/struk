@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Notice — Struk</title>
+<style>
+  :root{--ink:#1B1B18;--cream:#F7F3EA;--soft:#6B665C;--line:#CFC8B8;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6}
+  main{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+  h1{font-size:34px;letter-spacing:-.5px;margin:0 0 6px}
+  h2{font-size:19px;margin-top:32px}
+  .meta{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;color:var(--soft);margin-bottom:28px}
+  .lede{font-size:18px}
+  a{color:var(--ink)}
+  nav{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;margin-bottom:24px}
+  footer{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:var(--soft);margin-top:48px;border-top:1px solid var(--line);padding-top:16px}
+  table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:rgba(0,0,0,.04)}
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="/">← back to Struk</a></nav>
+  <h1>Privacy Notice</h1>
+  <div class="meta">demo service · last updated 2026-12-17 · plain-language description of data practices, not legal advice</div>
+  <p class="lede">Struk is a hackathon demo. This notice explains exactly what the app stores, why, where it goes, and how to delete it. Every claim below maps to the source code in this repository.</p>
+
+  <h2>1. What we collect</h2>
+  <table>
+    <tr><th>Data</th><th>Source</th><th>Why</th></tr>
+    <tr><td>Google subject id, email, name, picture URL</td><td>Google ID token, verified server-side</td><td>To create your single account and show who is signed in</td></tr>
+    <tr><td>Consent and age-confirmation timestamps</td><td>You, at first sign-in</td><td>To record that you accepted these terms</td></tr>
+    <tr><td>Chat messages and replies</td><td>You and the assistant</td><td>To run the conversation and show your history</td></tr>
+    <tr><td>Ledger rows, token counts, model names, receipts and approvals</td><td>Derived from each turn</td><td>To show cost, hold risky actions, and let you verify receipts</td></tr>
+    <tr><td>Session cookie</td><td>Set by this server</td><td>HMAC-signed account reference; no third-party analytics cookies</td></tr>
+  </table>
+
+  <h2>2. Where data goes</h2>
+  <p>Chat messages and tool results are sent to the model provider configured for OpenMinion (by default Google's Gemini endpoint) to generate the triage verdict and the answer. If you use the Cortensor tenant, the app reads two public Cortensor endpoints (<code>/health</code> and <code>/public/stats/summary</code>); it sends them no personal data. We do not sell data, run ads, or include third-party analytics scripts. The only third-party browser script is Google Identity Services, loaded to sign you in.</p>
+
+  <h2>3. What we do <em>not</em> collect or do</h2>
+  <p>We send no email (no addresses are collected for marketing or support mail). We run no reviews or testimonials feature. We do not store card numbers, passwords or real refund details—the retail tenant uses a fictional fixture ledger. Raw chat text is not embedded in receipts; receipts contain hashes, token counts, tool evidence and signatures.</p>
+
+  <h2>4. Retention</h2>
+  <p>Data stays in the local SQLite database on the server until you delete your account. In this demo deployment, that database is a local file with restrictive permissions; it is not replicated to a separate warehouse.</p>
+
+  <h2>5. Account deletion</h2>
+  <p>The “delete account &amp; data” button in the account menu deletes your account row and your messages, ledger rows, receipts, cache entries, approvals and demo refund rows, and clears your session cookie. Signing in again creates a fresh account with no prior history.</p>
+
+  <h2>6. Security</h2>
+  <p>Google ID tokens are verified against Google's JWKS with an audience check. Session cookies are HMAC-signed, HttpOnly and SameSite=Lax. Tool actions that change state are approval-gated. Receipts are sealed with hybrid Ed25519 + ML-DSA-65 signatures. No system is perfectly secure; please report issues responsibly via the repository.</p>
+
+  <h2>7. Children</h2>
+  <p>The demo is not directed to children under 13. The sign-in flow asks you to confirm you are 13 or older before an account is created.</p>
+
+  <h2>8. Contact</h2>
+  <p>Maintained by Solution (<a href="https://github.com/solutiono1">github.com/solutiono1</a>). Open an issue in the repository for privacy questions or deletion help.</p>
+
+  <footer>Struk · an AI agent that answers, acts, holds, and proves. · <a href="/legal/terms">Terms</a> · <a href="/legal/cookies">Cookies</a></footer>
+</main>
+</body>
+</html>

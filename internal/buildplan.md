@@ -1,68 +1,38 @@
-# Build plan (current phase = Day 1)
+# Build plan
 
 Legend: [ ] todo · [~] in progress · [x] done · [!] blocked. Update after every work block.
 
-## Phase 0 — Docs brain — [x] done locally (commit pending)
-- [x] Create project dir + internal docs (all files)
-- [x] Git init, repo-local identity `Solution <solutionkanu206128@gmail.com>`, branch `main`
-- [ ] Commit Phase 0 docs
-- [!] Remote `solutiono1/struk` not created yet by user (push/PR blocked until then)
+## Phase 0 — Docs brain — [x] done (`b889350`)
+- [x] Internal docs, git init, identity `Solution`, branch `main`.
+- [x] Remote `solutiono1/struk` created and reachable (Day 4 verified via `gh`).
 
-## Day 1 — Working slice behind real UI — [~] in progress
+## Day 1 — Working slice — [x] done (`4093c2e` on `phase-1-day1-runtime`)
+- [x] Venv, OpenMinion 0.1.26, config; real Gemini smoke; runtime wrapper + receipt v0.
+- [x] FastAPI + SQLite + Google auth; reused ledger UI; 16 tests; live evidence.
 
-### D1.1 Environment + scaffold
-- [ ] Create `.venv` (Python 3.12) and install OpenMinion (local `/home/solution/openminion` or `openminion==0.1.26`), fastapi, uvicorn, httpx, google-auth, pytest, python-dotenv
-- [ ] `pyproject.toml`, `.gitignore`, `.env.example`, `config/openminion/agents.json` (no secrets)
-- [ ] Verify import + OpenMinion version; record in handoff
+## Day 2 — Tools, approvals, grounding, cache, both tenants — [x] done (`dbf8061`)
+- [x] Tenant fixtures + `struk/tools/{retail,cortensor}.py`.
+- [x] Structured triage (`TriageVerdict`, confidence, allowlist, hold, degrade); strong model for sensitive.
+- [x] Approval hold flow + API + UI card; exact invocation hash, idempotent refund, deny/expire no-execute.
+- [x] Claim grounding vs tool evidence; ISO timestamp matching fix; held on failure.
+- [x] Persistent SQLite cache with normalized question hash + original receipt reference.
+- [x] Consent/13+ modal, cookie banner, legal pages, delete account, self-hosted fonts.
+- [x] Live full-flow smoke 19/19 (`docs/evidence/day2/`), retained run1 failures documented.
 
-### D1.2 OpenMinion runtime + real Gemini run
-- [ ] Confirm working model id + base URL with a tiny real run; record latency/tokens
-- [ ] Inspect `AgentRunResult.raw/stats/metadata` shape on real run and a tool call; record exact keys in architecture/handoff
-- [ ] Project-local OpenMinion state dirs, permissions 0700/0600
-- [ ] `struk/runtime.py`: run one turn, capture facts (run_id, session, stats, model, tool events)
-- [ ] Script `scripts/smoke_live.py` for reproducible live smoke evidence
+## Day 3 — Receipts + PQC seal + verify — [x] done (`dbf8061` + Day 4 follow-up)
+- [x] RFC 8785 JCS + SHA-256 Merkle root + receipt v1 schema.
+- [x] Hybrid Ed25519 + ML-DSA-65 signing; public `keys.json`; private keys gitignored; rotation-aware manifest loader.
+- [x] Offline verify library/CLI + API + receipt drawer verify/tamper/download.
+- [x] Live verification of original and tampered receipt; UI smoke 29/29 + screenshots.
+- [x] OpenSSL stock-CLI cross-check recorded (`scripts/openssl_crosscheck.py`, `docs/evidence/day2/openssl_crosscheck.txt`).
 
-### D1.3 FastAPI + storage + auth
-- [ ] `app/store.py`: SQLite tables accounts, sessions, messages, ledger, receipts (+ cache stub)
-- [ ] `app/auth.py`: Google ID token verification (`google-auth`), HMAC session cookie, `/api/auth/verify`, `/api/auth/me`, logout, account isolation
-- [ ] `app/main.py`: routes `/api/health`, `/api/chat`, `/api/usage`, `/api/auth/verify`; static `web/`; `/api/chat` calls runtime, stores ledger + receipt v0
-- [ ] Tests mock Google verifier; account isolation test
-
-### D1.4 Reuse UI
-- [ ] Copy `/tmp/receipts/public/index.html` + favicon → `web/` (keep original untouched in /tmp)
-- [ ] Adapt copy/branding: Struk wordmark, remove BTL mentions, OpenMinion wording, footer credit; credentials note
-- [ ] Wire response fields incl. `receipt_id`; render `receipt #` line per ledger entry; update usage panel mapping to our `/api/usage`
-- [ ] Verify sign-in gate route works with mocked/test session (and real Google config instructions)
-
-### D1.5 Tests + evidence + docs + commit
-- [ ] pytest offline suite (echo/fake provider, auth mocked, contract tests)
-- [ ] One live Gemini chat through FastAPI; capture evidence (command/output, summary in handoff)
-- [ ] Update `truth.md`/`architecture.md` if stats/API findings differ; update todo/handoff/buildplan
-- [ ] Commit on branch `phase-1-day1-runtime`; push + PR if remote exists
-
-## Day 2 — Tools, approvals, grounding, cache, both tenants — [ ] not started
-(hightlights; expand when starting)
-- Tenants loader + retail/cortensor configs + fixtures
-- Tools (READ_ONLY × 2, WRITE_SAFE approval-gated refund w/ idempotency; Cortensor status + catalog read-only)
-- Structured triage with confidence, fail-safe hold; no keyword lists
-- Approval hold flow + UI card
-- Grounding verifier + evidence chips
-- Persistent SQLite cache across restarts + cache badge/original receipt ref
-- Consent/age modal, cookie banner, legal pages, delete account
-- Tests + live runs + routing-cost measurements
-
-## Day 3 — Receipts + PQC seal + verify — [ ] not started
-- JCS canonicalization + SHA-256 Merkle root + Pydantic schema
-- Hybrid Ed25519 + ML-DSA-65 signing (OpenSSL CLI / dilithium-py), `keys.json` manifest
-- Offline `verify` CLI, tamper tests, cross-impl OpenSSL check
-- Receipt drawer UI (verify/tamper/manifest/cost breakdown); UI freeze
-- Policy pages finalized; compliance audit
-- Tests + docs + commit/PR
-
-## Day 4 — Findings, docs, video, submission — [ ] not started
-- Findings consolidated with dated evidence; routing-cost table
-- Upstream issue + substantive fix PR (identity/signing gap)
-- README, BUILDING_BLOCKS_TESTED, WHAT_WE_LEARNED, THREAT_MODEL, THIRD_PARTY
-- Demo video (real model run, 3 min)
-- Final compliance copy audit + clean-clone reproducibility check
-- Final commit/PR; user merges; submit
+## Day 4 — Findings, docs, video, submission — [~] final commit/PR pending
+- [x] Internal docs refreshed to disk/live evidence.
+- [x] Commit Day 2/3 on `phase-2-day2-tools` (`dbf8061`), pushed.
+- [x] Public docs: README, BUILDING_BLOCKS_TESTED, WHAT_WE_LEARNED (incl. routing-cost table), THREAT_MODEL, THIRD_PARTY.
+- [x] Upstream OpenMinion bug report #1227 + substantive fix PR #1228 with tests (`docs/evidence/upstream/`).
+- [x] Real demo video 2:59 recorded live + captions + disclosures (`docs/demo/`).
+- [x] Clean-clone reproducibility check + `docs/REPRODUCIBILITY.md` (41 pass on openminion 0.1.27; CLI verify + OpenSSL cross-check exit 0).
+- [x] Compliance final copy audit; secret/author audit passed.
+- [x] Final docs commit `6fd76a7` + push; **PR #1 open** (https://github.com/solutiono1/struk/pull/1).
+- [ ] User merges PR #1 (explicit go) and submits on DoraHacks.

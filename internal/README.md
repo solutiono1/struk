@@ -1,9 +1,9 @@
 # Struk — internal docs index
 
 **Product:** Struk — an AI support agent that answers, acts, holds, and proves.
-**Hackathon:** Cortensor Hackathon #5 (DoraHacks 2418). Deadline **2026-12-18 07:59 UTC**.
+**Hackathon:** Cortensor Hackathon #5 (DoraHacks 2418). Deadline **2026-12-19 07:59 UTC**.
 **Repo:** `solutiono1/struk` (user creates the GitHub repo; local working dir `/home/solution/struk`).
-**Runtime:** OpenMinion 0.1.x Python SDK. **Status:** Day 1 in progress.
+**Runtime:** OpenMinion 0.1.x Python SDK. **Status:** Day 4 follow-up (docs/video/upstream done; clean-clone + PR pending).
 
 ## Read order before doing anything
 

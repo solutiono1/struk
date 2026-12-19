@@ -1,0 +1,13 @@
+[original] computed root 64d6d8893ea84e369c85c43b73e8bb2d77498112e919b81a51edbd88928386ee (20 leaves)
+[original] declared root 64d6d8893ea84e369c85c43b73e8bb2d77498112e919b81a51edbd88928386ee match=True
+[original] Ed25519 (recomputed root): VERIFIED (openssl exit 0) Signature Verified Successfully
+[original] ML-DSA-65 (recomputed root): VERIFIED (openssl exit 0) Signature Verified Successfully
+[tampered-status] computed root ad898153d0e030c45b794bc006440f31118832ff1998b4cd50921004ee97ea08 (20 leaves)
+[tampered-status] declared root 64d6d8893ea84e369c85c43b73e8bb2d77498112e919b81a51edbd88928386ee match=False
+[tampered-status] Ed25519 (recomputed root): FAILED (openssl exit 1) Signature Verification Failure | 40F7E143697C0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:../crypto/evp/m_sigver.c:779:ED25519 digest_verify:
+[tampered-status] ML-DSA-65 (recomputed root): FAILED (openssl exit 1) Signature Verification Failure | 40E70CE1647A0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:../crypto/evp/m_sigver.c:779:ML-DSA-65 digest_verify:
+{
+  "original_verified": true,
+  "tampered_rejected": true,
+  "ok": true
+}

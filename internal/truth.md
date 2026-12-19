@@ -4,7 +4,7 @@ Last consolidated: 2026-12-15 (Day 1 start). Anything marked "as measured" was o
 
 ## 1. Hackathon (Cortensor Hackathon #5)
 
-- DoraHacks 2418; kickoff 2026-10-16; **deadline 2026-12-18 07:59 UTC**; prize pool **$1,150** (vs $3,000 for #4); 50% paid as one-month-locked staking; 393 hackers; evaluation/winner announcement TBD; Portal and Gemma4 access coordination TBD.
+- DoraHacks 2418; kickoff 2026-10-16; **deadline 2026-12-19 07:59 UTC** (corrected 2026-12-19 03:25 UTC from the live DoraHacks page: https://dorahacks.io/hackathon/2418 — the earlier internal `2026-12-18` date was wrong by one day); prize pool **$1,150** (vs $3,000 for #4); 50% paid as one-month-locked staking; ~489 hackers listed; evaluation/winner announcement TBD; Portal and Gemma4 access coordination TBD.
 - Submission must use **OpenMinion 0.1 Python SDK** as a meaningful part of the runtime; require README, **Building Blocks Tested**, **What We Learned**, demo video (1–5 min, real model-backed run); bonus for bug report + substantive fix PR.
 - Scoring: working functionality 25% · SDK usage 20% · reproducibility/demo 20% · **building-block findings 25%** · Cortensor relevance 10%.
 - Screening rejects: prompt-only apps, scripted execution, insufficient evidence, workflows that bypass the required runtime. Historically 115 submissions / ~19% passed screening.
@@ -17,7 +17,7 @@ Last consolidated: 2026-12-15 (Day 1 start). Anything marked "as measured" was o
 - **Pitch:** *Struk — an AI support agent that answers, acts, holds, and proves.* Cortensor sells cheap inference; businesses won't buy it without receipts. We built the receipt layer and the reference app.
 - **Merged product (Path A + Path B):** routing ledger UX + verification engine. Differentiation from Cortensor Guard / Router Sentinel / consensus verifiers: claim-level grounding to specific tool results; receipt derived from runtime stats, hashed and hybrid-signed, verifiable offline by a third party; approval-gated write with idempotency; per-phase cost attribution that exposes the real cost of "cheap" routing.
 - **Runtime:** OpenMinion 0.1.x Python SDK. Backend: **FastAPI**, same routes as the old Express app (`/api/chat`, `/api/usage`, `/api/health`, `/api/auth/verify`) so `public/index.html` is largely reused. Node/Express dropped. BTL gateway dropped (keep design, not vendor).
-- **Model path:** Gemini via OpenMinion `openai` provider pointed at `https://generativelanguage.googleapis.com/v1beta/openai`, model `gemini-3.5-flash-lite` (tool calling verified; ~10 s/turn). `gemini-3.5-flash` times out (>90 s). Provider must remain switchable by env/config (Cortensor Portal as a one-env-var switch if key exists).
+- **Model path:** Gemini via OpenMinion `openai` provider pointed at `https://generativelanguage.googleapis.com/v1beta/openai`, model **`gemini-3.1-flash-lite-preview`** (verified with tool calling; ~10–25 s/turn). Earlier `gemini-3.5-flash-lite` note was superseded; `gemini-3.5-flash` timed out (>90 s) in research. Provider must remain switchable by env/config (Cortensor Portal as a one-env-var switch if key exists).
 - **Tenants:** `retail` (tools: `lookup_order` READ_ONLY, `get_return_policy` READ_ONLY, `issue_refund` WRITE_SAFE approval-gated with idempotency key) and `cortensor` (read-only: `check_network_status` from `api.cortensor.app/health` + `/public/stats/summary` with timeout and timestamped bundled snapshot fallback; `lookup_model_catalog` static snapshot). Out-of-scope asks → hold/escalate, never a fabricated action. No fake write tool for Cortensor tenant.
 - **Auth:** Google sign-in only, one Google account = one isolated user account (conversations, ledger, cache namespace, receipts). No bypass flag in app code; tests mock the Google verifier. Consent on first sign-in.
 - **PQC scope (honest terms only):** canonicalize receipt (RFC 8785 JCS) → SHA-256 Merkle root over evidence items → hybrid **Ed25519 + ML-DSA-65** signatures (both must verify) → key manifest with IDs/rotation → offline `verify` CLI → OpenSSL cross-check. No on-chain anchor required (stretch only and never called PQC); no PQ transport/chain/“quantum-safe AI” claims.
@@ -47,6 +47,15 @@ Last consolidated: 2026-12-15 (Day 1 start). Anything marked "as measured" was o
 - Architecture gap (issue/PR target): `src/openminion/modules/identity/` has **no signing primitives**; approvals bind via plain `stable_invocation_hash` (`policy/runtime/service.py`); artifacts are unsigned → locally sound, externally unverifiable.
 - New finding candidate: fixed ~11k-token brain prompt means “cheap routing” (classifier + answer + verifier calls) can cost **more** than a single strong call on OpenMinion. Publish measured table from our own runs.
 - Repo scale facts: ~2,378 of ~2,700 commits by `wireindevice`; 256 open issues at research time; releases ~2×/week (0.1.12→0.1.26 in six weeks).
+
+### 4.1 Day 1 measurements (2026-12-15, OpenMinion 0.1.26, Python 3.12.16)
+
+- Working model id in the committed config: **`gemini-3.1-flash-lite-preview`** via provider `openai` → `https://generativelanguage.googleapis.com/v1beta/openai`. A real API turn through `TestClient` returned HTTP 200, status ROUTED, reply `Hello, how can I help you today?`, **4,628 input tokens / 123 output tokens / 3 llm calls / 0 tool calls**, receipt issued. Raw evidence: `docs/evidence/day1/live_chat.txt`.
+- Earlier direct `"hello"` run with no explicit tool list: **11,051 input tokens / 104 output / 1 call / 27.5 s** (matches #1074's ~11k scale). Token counts vary with tool schema/context; do not present one number as universal. A separate attempt with the default tool surface enabled produced **89,821 input tokens / 12 llm calls / 10 tool calls** and the runtime's "exceed the remaining token budget" message. With `tools=[]` explicitly, tool calls stop and the envelope becomes `respond(answer="...")` or `{task_update, respond: {answer}}`; our runtime unwraps it.
+- **Profile-name gotcha (new, observed):** setting `agents.struk.name = "Struk"` and calling `Agent(agent_id="struk")` fails with `UnknownProfileError: Unknown agent profile 'Struk'. Valid profiles: 'struk'`. Code path: `services/runtime/ingress/requests.py` resolves `agent_profile.name` and passes it back as `agent_id`. Workaround: keep profile `name` identical to the config key (`struk`), display brand separately. Candidate upstream bug/finding F7.
+- **Freshness guard blocks valid tool answers (new, observed):** a read-only `lookup_order` tool returned `{"order_id":"1042","status":"delivered","delivered_on":"2026-12-10"}`; the runtime still refused with "Missing exact-date evidence for an exact-date freshness answer." The guard only accepts date keys `current_datetime, date, evidence_date, observed_at, published_at, query_time, retrieved_at, utc` (see `modules/brain/runtime/verification/policy.py`). Fix for tools: include `observed_at` (ISO timestamp) in every tool result. This is #478-adjacent and a real demo reliability finding. Candidate F8.
+- **Leaked tool-call text:** with tools disabled, a session with prior tool/plan context returned `file.list(path=".")` as the "answer" with 0 tool calls. We now detect known tool-call shapes and hold the turn rather than displaying it. General lesson: a 0-tool-call reply is not automatically a valid answer. Candidate F9.
+- **Session history matters:** the same stable session id accumulates context and can push a follow-up turn from ~4.6k to ~9k tokens (and much higher if tools were previously involved). For deterministic demos/tests use a fresh account/session or explicit reset; cost measurements must state which session state they used.
 
 ## 5. Cortensor ecosystem (measured 2026-12-14 unless noted)
 
@@ -86,3 +95,47 @@ Last consolidated: 2026-12-15 (Day 1 start). Anything marked "as measured" was o
 - No claim that all OpenMinion findings are novel; distinguish reproduced upstream issues from our new findings.
 - No legal over-claim: compliance files are product hygiene, not legal advice.
 - Market/on-chain numbers are point-in-time snapshots and must be labelled with dates.
+
+
+## 9. Day 2/3 verified facts (2026-12-17, OpenMinion 0.1.26)
+
+- **Tools must return dicts with top-level `observed_at` + `source`.** Original tools returned JSON strings; OpenMinion's freshness verifier did not parse the string payload, causing intermittent "Missing exact-date evidence for an exact-date freshness answer" (`live_day2_summary_run1.json`). Returning dicts puts keys top-level in `tool_results` and fixed it. Evidence extraction in `struk/grounding.py` handles both dict and legacy nested JSON-string shapes.
+- **Grounding timestamp normalization:** deterministic claim check extracts dates/times from ISO timestamps; claims like `00:21:36` match `observed_at` fractional timestamps after `_TIMESTAMP`/`_with_timestamp_parts` (test `test_grounding_matches_iso_timestamp_date_and_time_parts`).
+- **Live full-flow result (`docs/evidence/day2/live_day2_summary.json`, ok true, 19 checks):**
+  - retail order 1042 → ROUTED, answer "Order 1042 was delivered on 2026-12-10 to the front desk.", 13,226 in / 418 out, 6 LLM calls, `lookup_order` evidence `demo_fixture`, grounding passed.
+  - normalized cache repeat → CACHE_HIT, 0 tokens/calls/cost, references original receipt.
+  - refund propose → APPROVAL_REQUIRED ($84.50, order 1042), 6,606 in / 318 out, 4 calls; approve executes exactly once (`rf_9d65e54e927f4d6cb9e21407d81f1991`), replay same result, one DB row; mode `fixture`; action receipt verifies.
+  - taxes → HELD at triage (`out_of_scope`), no tool.
+  - Cortensor status → ROUTED, evidence `check_network_status · live`, observed `2026-12-17T00:24:32.703337+00:00`, 12,966 in / 815 out, 6 calls. Live at that moment: gateway status ok, headline "Partial service disruption", state incident; 24h 638 total / 299 completed / 339 failed = 46.87% success; p50 23.516s, p95 436.66s; 11 tracked sessions (gemma4 4, oss-20b 5, qwen 2, oss-120b 0); env prod; maintenance off. Point-in-time only.
+  - verify original ok (Ed25519 + ML-DSA-65); tampered receipt (`status`→`ESCALATED`) fails Merkle root + both signatures.
+- **UI smoke (`docs/evidence/day2/ui/ui_smoke_summary.json`):** ok true, 29/29 checks, 0 page/console errors; screenshots 01–10. Covers tenant selector, order chips, receipt verify/tamper, approval card approve-once, action receipt verify, ledger/usage, Cortensor switch, signed-out gate, cookie banner, consent modal both-checkbox guard.
+- **UI session note:** local UI smoke uses operator-minted session cookie (test-only seed via script, no app bypass); real Google OAuth browser flow still unverified in this environment.
+- **Fonts self-hosted:** IBM Plex Mono 400/500/600 + Sans variable under `web/fonts/`, served by `/fonts/{name}`; no Google Fonts request at runtime. Only external browser script remains Google Identity Services.
+- **Compliance alignment:** age confirmation is **13+** in UI/Privacy/compliance (was stale 18+ in early docs); privacy deletion wording updated to hard delete of account + linked rows (matches code/test).
+- **Costs:** provider returns no currency cost; ledger labels unpriced / `$0.0000` computed from zero price table — never claim provider is free.
+
+
+## 10. Day 4 verified facts (2026-12-17, follow-up block)
+
+- **Offline test suite:** `41 passed` (`.venv/bin/python -m pytest -q`), including `struk verify` CLI tests (valid exit 0, tampered exit 1, missing manifest exit 2).
+- **CLI verify:** `.venv/bin/python -m struk.cli verify docs/evidence/day2/receipt_retail_order.json --manifest keys.json` → `ok: true`, recomputed root matches, exit 0.
+- **OpenSSL stock-CLI cross-check:** `scripts/openssl_crosscheck.py` recomputes root (20 leaves, `64d6d889…86ee`) and verifies raw signature bytes with `openssl pkeyutl -verify` outside `struk.verify`: original Ed25519 + ML-DSA-65 both "Signature Verified Successfully"; tampered `status→ESCALATED` root mismatch + both fail. Output: `docs/evidence/day2/openssl_crosscheck.txt`. Still same OpenSSL backend for ML-DSA; not a second implementation.
+- **UI smoke rerun after fonts route:** `ok: true`, 29/29 checks, 0 page/console errors, screenshots refreshed in `docs/evidence/day2/ui/`; `/fonts/ibm-plex-mono-400.woff2` HTTP 200.
+- **Public docs written:** root `README.md`, `BUILDING_BLOCKS_TESTED.md`, `WHAT_WE_LEARNED.md`, `THREAT_MODEL.md`, `THIRD_PARTY.md`.
+- **Upstream:** issue https://github.com/openminion/openminion/issues/1227 and PR https://github.com/openminion/openminion/pull/1228 (base `dev`, commit `cfa708cb6`, 18 freshness-routing tests pass / 32 with contract tests); evidence in `docs/evidence/upstream/`. Both OPEN.
+- **Demo video:** `docs/demo/struk_demo.mp4`, 2:59 (179.2s), 1440×900, 25 fps, H.264+AAC, ~7 MB; real Playwright recording of live app with real Gemini/OpenMinion calls; narration synthesized via Google Translate public TTS (disclosed); browser session operator-minted cookie (no app bypass, disclosed); first-visit cookie banner remains visible. Run log `docs/demo/raw/walkthrough.json` (marks 0–156.5s, replies/chips recorded). Intermediate raw `.webm` 33.8 MB and audio are gitignored.
+- **Staged audit:** no actual `GEMINI_API_KEY` value in staged files; no `.env`/private keys/`data/`/raw media staged; commits authored/committed only by `Solution <solutionkanu206128@gmail.com>`; no AI co-author trailers; UI/Privacy 13+ consistent; only external browser script is Google Identity Services.
+
+## 11. Clean-clone reproducibility (2026-12-17)
+
+- Cloned `https://github.com/solutiono1/struk.git` branch `phase-2-day2-tools` commit `0c67030` into `/tmp/opencode/struk-clean`; `uv venv --python 3.12 .venv` (Python 3.12.16), `uv pip install -e ".[dev]"` resolved PyPI **openminion 0.1.27**, fastapi 0.168.1, uvicorn 0.58.0.
+- `.venv/bin/python -m pytest` → **41 passed, 1 warning in 13.26s** (Starlette/httpx TestClient deprecation warning).
+- `python -m struk.cli verify docs/evidence/day2/receipt_retail_order.json --manifest keys.json` → exit 0, `ok: true`, computed root == declared root, Ed25519 + ML-DSA-65 verified.
+- `scripts/openssl_crosscheck.py` → exit 0, original verified by stock OpenSSL CLI, tampered rejected.
+- TestClient route smoke with temp dirs: health 200, config 200, usage 401 unauthenticated, privacy 200, font 200, keys.json 200.
+- Limits: clean clone did not rerun live Gemini/Playwright (no API key/OAuth client in clone); recorded evidence used openminion 0.1.26 editable checkout. Log: `docs/REPRODUCIBILITY.md`.
+
+## 12. PR state (2026-12-17)
+
+- Struk **PR #1** opened: https://github.com/solutiono1/struk/pull/1 (base `main`, head `phase-2-day2-tools`, commits `4093c2e`, `dbf8061`, `0c67030`, `6fd76a7`). OPEN, not merged.
+- Upstream OpenMinion issue #1227 and PR #1228: OPEN, awaiting maintainers.

@@ -33,7 +33,7 @@ Newest entries at the bottom. Format: date — decision — why — alternatives
 - Struk = Indonesian for a (paper) receipt slip; matches UI metaphor, short, product-like. Runner-up Sanad (trust/document connotation). Brand spelled `Struk` (title case), package `struk`, repo lowercase.
 
 ## 2026-12-15 — D9: Google sign-in only; no bypass flag in app code
-- One Google account = one isolated account (conversation, ledger, cache namespace, receipts). Tests mock the Google verifier; no DEMO_MODE backdoor in production app. First sign-in requires consent + 18+ confirmation.
+- One Google account = one isolated account (conversation, ledger, cache namespace, receipts). Tests mock the Google verifier; no DEMO_MODE backdoor in production app. First sign-in requires consent + 13+ confirmation (age threshold aligned to 13+ in later note).
 
 ## 2026-12-15 — D10: 10 compliance/professionalism items in scope
 - See `compliance.md`. Two are N/A (no emails sent, no reviews exist) and are documented rather than faked.
@@ -46,3 +46,16 @@ Newest entries at the bottom. Format: date — decision — why — alternatives
 
 ## 2026-12-15 — D13: License = Apache-2.0 (planned)
 - Consistent with OpenMinion's license; add `LICENSE` and NOTICE-style attribution in README before public push.
+
+
+## 2026-12-17 — D14: Tools return plain dicts, not JSON strings
+- OpenMinion freshness verifier reads top-level `observed_at` in tool result data; JSON-string payloads triggered intermittent missing-evidence holds. Dict returns with top-level `observed_at`/`source` fixed it. Grounding extractor still accepts legacy nested JSON strings. Evidence: `live_day2_summary_run1.json` vs final summary.
+
+## 2026-12-17 — D15: Age confirmation = 13+
+- Align UI consent modal, Privacy §7, and compliance checklist on 13+ (COPPA-style threshold). Earlier 18+ wording in compliance was stale; no under-13 accounts.
+
+## 2026-12-17 — D16: Self-host IBM Plex fonts
+- Bundle WOFF2 files under `web/fonts/` + allowlisted `/fonts/{name}` route to avoid external font requests and keep Privacy claim ("only third-party browser script is Google Identity Services") true.
+
+## 2026-12-17 — D17: Upstream fix target = freshness verifier JSON-string parsing
+- File issue + substantive fix PR on OpenMinion 0.1.26: parse JSON-string tool payloads in `_contains_dated_evidence` so valid dated evidence is not rejected; add regression tests. Keep profile-name mismatch (F7) and missing signing primitives (F6) as documented findings/secondary fix candidates.

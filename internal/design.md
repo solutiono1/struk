@@ -6,7 +6,7 @@
 
 ## 2. Screen map
 
-- **Gate:** Google sign-in button + short line on what Struk does; first sign-in consent modal (what data stored, 18+ confirm, Terms/privacy/cookie links, no pre-ticked boxes). Links in footer.
+- **Gate:** Google sign-in button + short line on what Struk does; first sign-in consent modal (what data stored, 13+ confirm, Terms/privacy/cookie links, no pre-ticked boxes). Links in footer.
 - **Topbar:** wordmark `struk`, tenant switcher (`Retail desk` / `Cortensor`), account chip (Google avatar/name + menu: Privacy, Delete my data, Sign out), mute.
 - **Chat column:** messages, quick prompts per tenant, input row. Bot messages can carry:
   - **Evidence chips** under the answer: claim → tool ref e.g. `order 1042 · delivered · tool:lookup_order` with supported/unsupported state.

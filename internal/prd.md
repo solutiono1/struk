@@ -40,7 +40,7 @@
 
 ### 6.1 Auth and accounts
 - Google Sign-In gate (Google Identity Services) → `POST /api/auth/verify` verifies token → signed httpOnly session cookie → one account per Google email.
-- First login records consent (Terms/privacy, 18+, cookie notice) — no pre-ticked boxes.
+- First login records consent (Terms/privacy, 13+, cookie notice) — no pre-ticked boxes.
 - Account deletion endpoint/UI removes user's chats, ledger, cache and receipts.
 - All user data scoped by account id (SQLite).
 

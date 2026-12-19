@@ -1,6 +1,6 @@
 # Plan — 4-day sequence and phases
 
-Deadline: **2026-12-18 07:59 UTC**. Today: 2026-12-15. Each day/phase ends with: tests/evidence, docs updated, commit on a phase branch, push + PR, wait for user merge.
+Deadline: **2026-12-19 07:59 UTC**. Today: 2026-12-15. Each day/phase ends with: tests/evidence, docs updated, commit on a phase branch, push + PR, wait for user merge.
 
 ## Phase 0 — Docs brain (2026-12-15 morning)
 - Create `/home/solution/struk`, `internal/` docs (truth, decisions, PRD, architecture, design, plan, roadmap, buildplan, todo, handoff, findings, compliance, demo script, agent rules).

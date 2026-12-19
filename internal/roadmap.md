@@ -1,6 +1,6 @@
 # Roadmap
 
-## Now (Hackathon #5 — to 2026-12-18)
+## Now (Hackathon #5 — to 2026-12-19)
 
 - Ship Struk v0.1: two tenants, OpenMinion runtime, approval-gated refund, claim grounding, persistent cache, runtime-derived hybrid-signed receipts, offline verifier, cost ledger, compliant auth + policies.
 - Publish measured OpenMinion findings and upstream identity/signing issue + small PR.

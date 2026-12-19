@@ -1,0 +1,82 @@
+{
+  "ok": true,
+  "checks": {
+    "signed_in_shell_rendered": true,
+    "signin_gate_hidden": true,
+    "tenant_selector_has_both_desks": true,
+    "retail_is_default": true,
+    "quick_prompts_rendered": true,
+    "retail_scope_note_shown": true,
+    "order_reply_grounded": true,
+    "order_shows_routed_chip": true,
+    "order_shows_grounding_chip": true,
+    "order_shows_evidence_chip": true,
+    "receipt_drawer_opens": true,
+    "receipt_verified_in_browser": true,
+    "receipt_shows_grounding_claims": true,
+    "tamper_detected_in_browser": true,
+    "refund_shows_approval_required": true,
+    "approval_card_lists_exact_args": true,
+    "approval_approve_executed_once": true,
+    "action_receipt_chip_rendered": true,
+    "action_receipt_verified_in_browser": true,
+    "ledger_has_answer_and_action": true,
+    "usage_stats_rendered": true,
+    "cortensor_desk_switches": true,
+    "signed_out_gate_visible": true,
+    "cookie_banner_first_visit": true,
+    "cookie_banner_dismissed": true,
+    "cookie_choice_persisted": true,
+    "consent_modal_requires_both_boxes": true,
+    "consent_modal_cancels": true,
+    "no_page_errors": true
+  },
+  "details": {
+    "tenants": [
+      {
+        "value": "retail",
+        "label": "Retail desk"
+      },
+      {
+        "value": "cortensor",
+        "label": "Cortensor"
+      }
+    ],
+    "order_reply": "Order 1042 was delivered on 2026-12-10 and was left at the front desk.",
+    "order_chips": [
+      "ROUTED · ANSWERED",
+      "grounded · 4 claims checked",
+      "evidence: lookup_order · demo_fixture · seen 2026-12-17 00:59:36Z",
+      "receipt ▸ verify"
+    ],
+    "receipt_verified": "VERIFIED · BOTH SIGNATURES VALID\nmerkle root 51fa95e60aec740fd539ff6df51fc9281f53a945bf5e031e5874507b6c3581c8\nrecomputed root 51fa95e60aec740fd539ff6df51fc9281f53a945bf5e031e5874507b6c3581c8\nEd25519 · ed25519-2026-12 — verified\nML-DSA-65 · ml-dsa-65-2026-12 — verified",
+    "receipt_tampered": "VERIFICATION FAILED\nmerkle root 51fa95e60aec740fd539ff6df51fc9281f53a945bf5e031e5874507b6c3581c8\nrecomputed root e98ab5bd4267d9cc9b5495d9ce55a6c7d6ddd7892ca007b442233a743bb95096\nEd25519 · ed25519-2026-12 — FAILED · InvalidSignature:\nML-DSA-65 · ml-dsa-65-2026-12 — FAILED · SigningError: openssl pkeyutl -verify failed: 404783E38B770000:error:030000EA:digital envelope routines:EVP_DigestVerify…\n• merkle root mismatch: receipt content was altered\n• Ed25519 signature verification failed\n• ML-DSA-65 signature verification failed\nDemo: the browser changed status from ROUTED to ESCALATED in a copy and posted it to /api/verify. The stored receipt was not modified.",
+    "refund_reply": "Refund of $84.50 for order 1042 requires approval before it can be issued. I have held the exact action for a human; no refund has been issued.",
+    "refund_chips": [
+      "APPROVAL REQUIRED",
+      "grounded · 2 claims checked",
+      "receipt ▸ verify"
+    ],
+    "approval_args": "{\n  \"amount\": 84.5,\n  \"order_id\": \"1042\",\n  \"reason\": \"arrived damaged\"\n}",
+    "approval_status": "Human approved the refund. rf_6b368a2596534e81a96e3c64f33883de of $84.50 for order 1042 is issued.",
+    "action_receipt_verified": "VERIFIED · BOTH SIGNATURES VALID | merkle root 3715054ffe1c6d98eaf5e6971db31467b56fb573cde6e041f035691e3ee1ba41 | recomputed root 3715054ffe1c6d98eaf5e6971db31467b56fb573cde6e041f035691e3ee1ba41",
+    "ledger_entries": [
+      "#3 · 02:00:02 domain action ACTION APPROVED $0.0000 receipt rcpt_ad5e08132b1f4238a… ▸ verify approval apr_87277d1673854c4582948b1ba50cc9a8 human approved the exact invocation; exec",
+      "#2 · 02:00:02 gemini-3.1-flash-lite-preview APPROVAL REQUIRED — (unpriced) + critic $0.0000 receipt rcpt_ba5ec9df0d964912b… ▸ verify held for human approval write action proposed —",
+      "#1 · 01:59:41 gemini-3.1-flash-lite-preview ROUTED · ANSWERED — (unpriced) + critic $0.0000 receipt rcpt_030c11b4f2534283b… ▸ verify in scope — answered from dated tool evidence."
+    ],
+    "cortensor_desk": {
+      "label": "CUSTOMER VIEW — CORTENSOR",
+      "mode": "READ-ONLY · LIVE + SNAPSHOT",
+      "placeholder": "ask about network status or model capacity",
+      "quick": [
+        "What is the Cortensor network status right now?",
+        "Which Cortensor model pools have capacity?",
+        "Change the gateway config for me."
+      ]
+    },
+    "consent_error": "Both boxes are required before an account can be created.",
+    "page_errors": [],
+    "console_errors": []
+  }
+}

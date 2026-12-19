@@ -1,0 +1,308 @@
+{
+  "account_ref": "acct_9c7d0f13fe842d1ad97918e1",
+  "action": null,
+  "answer": {
+    "chars": 527,
+    "sha256": "debbf5b424b6965983e773151664767d78321226203318588ba5b09d0586f13c"
+  },
+  "approval": null,
+  "cache": null,
+  "created_at": "2026-12-17T00:24:41.842770+00:00",
+  "decision": {
+    "confidence": 1.0,
+    "intent": "network_status",
+    "model": "gemini-3.1-flash-lite-preview",
+    "route": "agent",
+    "sensitive": false,
+    "triage_degraded": false,
+    "triage_reason": "The user is directly asking for the current status of the Cortensor network.",
+    "triage_status": "ok"
+  },
+  "evidence": [
+    {
+      "call_id": "call_4420718567491283991",
+      "error": null,
+      "observed_at": "2026-12-17T00:24:32.703337+00:00",
+      "ok": true,
+      "result": {
+        "captured_at": "2026-12-16T23:57:40Z",
+        "errors": [],
+        "health": {
+          "environment": "prod",
+          "maintenance_mode": "off",
+          "models": [
+            {
+              "alias": "gemma4",
+              "capacity_state": "active_capacity",
+              "session_count": 4
+            },
+            {
+              "alias": "oss-120b",
+              "capacity_state": "no_pinned_capacity",
+              "session_count": 0
+            },
+            {
+              "alias": "oss-20b",
+              "capacity_state": "active_capacity",
+              "session_count": 5
+            },
+            {
+              "alias": "qwen",
+              "capacity_state": "active_capacity",
+              "session_count": 2
+            }
+          ],
+          "router_pools": [
+            "gemma4",
+            "oss-120b",
+            "oss-20b",
+            "qwen"
+          ],
+          "service": "cortensor-api-gateway",
+          "status": "ok",
+          "tracked_session_count": 11,
+          "upstream_timeout_seconds": 420
+        },
+        "health_source": "live",
+        "observed_at": "2026-12-17T00:24:32.703337+00:00",
+        "source": "live",
+        "stats": {
+          "generated_at": "2026-12-16T23:57:40.929707+00:00",
+          "headline": "Partial service disruption",
+          "p50_latency_s": 23.516,
+          "p95_latency_s": 436.66,
+          "requests_completed": 299,
+          "requests_failed": 339,
+          "requests_total": 638,
+          "state": "incident",
+          "success_rate_pct": 46.87,
+          "window_hours": 24,
+          "window_label": "Last 24 hours"
+        },
+        "stats_source": "live"
+      },
+      "result_sha256": "eec759b95ec334f711c7a1567ad3bd30633d0ac6a1900455fad7dfbf75d91663",
+      "source": "live",
+      "tool_name": "check_network_status"
+    }
+  ],
+  "grounding": {
+    "claims": [
+      {
+        "evidence_refs": [
+          "check_network_status"
+        ],
+        "kind": "date",
+        "supported": true,
+        "text": "20261217"
+      },
+      {
+        "evidence_refs": [
+          "check_network_status"
+        ],
+        "kind": "number",
+        "supported": true,
+        "text": "0"
+      },
+      {
+        "evidence_refs": [
+          "check_network_status"
+        ],
+        "kind": "number",
+        "supported": true,
+        "text": "120"
+      },
+      {
+        "evidence_refs": [
+          "check_network_status"
+        ],
+        "kind": "number",
+        "supported": true,
+        "text": "2"
+      },
+      {
+        "evidence_refs": [
+          "check_network_status"
+        ],
+        "kind": "number",
+        "supported": true,
+        "text": "20"
+      },
+      {
+        "evidence_refs": [
+          "check_network_status"
+        ],
+        "kind": "number",
+        "supported": true,
+        "text": "23.516"
+      },
+      {
+        "evidence_refs": [
+          "check_network_status"
+        ],
+        "kind": "number",
+        "supported": true,
+        "text": "24"
+      },
+      {
+        "evidence_refs": [
+          "check_network_status"
+        ],
+        "kind": "number",
+        "supported": true,
+        "text": "299"
+      },
+      {
+        "evidence_refs": [
+          "check_network_status"
+        ],
+        "kind": "number",
+        "supported": true,
+        "text": "32.703337"
+      },
+      {
+        "evidence_refs": [
+          "check_network_status"
+        ],
+        "kind": "number",
+        "supported": true,
+        "text": "339"
+      },
+      {
+        "evidence_refs": [
+          "check_network_status"
+        ],
+        "kind": "number",
+        "supported": true,
+        "text": "4"
+      },
+      {
+        "evidence_refs": [
+          "check_network_status"
+        ],
+        "kind": "number",
+        "supported": true,
+        "text": "436.66"
+      },
+      {
+        "evidence_refs": [
+          "check_network_status"
+        ],
+        "kind": "number",
+        "supported": true,
+        "text": "46.87"
+      },
+      {
+        "evidence_refs": [
+          "check_network_status"
+        ],
+        "kind": "number",
+        "supported": true,
+        "text": "5"
+      },
+      {
+        "evidence_refs": [
+          "check_network_status"
+        ],
+        "kind": "number",
+        "supported": true,
+        "text": "638"
+      },
+      {
+        "evidence_refs": [
+          "check_network_status"
+        ],
+        "kind": "status",
+        "supported": true,
+        "text": "maintenance"
+      }
+    ],
+    "evidence_count": 1,
+    "reason": "every extracted factual claim appears in the tool results",
+    "status": "passed"
+  },
+  "integrity": {
+    "canonicalization": "RFC8785-JCS",
+    "hash": "SHA-256",
+    "manifest_version": 1,
+    "merkle_leaf_count": 20,
+    "merkle_root_sha256": "82fede0bcc844e1e574a3588de1473e48a558d40cd974ff9486dae112a2ac857",
+    "signatures": [
+      {
+        "alg": "Ed25519",
+        "key_id": "ed25519-2026-12",
+        "sig": "TQIzKlmtfMm8AQDPiFxE5hEZ4dQzT2KDdRO7TeIq084ByKV78H02ynRPNhE0nZXp5Oozwd2crWL3jjNIpnZMBA=="
+      },
+      {
+        "alg": "ML-DSA-65",
+        "key_id": "ml-dsa-65-2026-12",
+        "sig": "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"
+      }
+    ],
+    "status": "signed"
+  },
+  "kind": "chat",
+  "llm_call_counts_by_purpose": {
+    "act": 1,
+    "decide": 0,
+    "entry": 1,
+    "follow_up": 0,
+    "freshness_classify": 1,
+    "judge": 1,
+    "plan": 0,
+    "reflect": 1,
+    "self_compaction": 0,
+    "skill_selection": 0,
+    "summarize": 0,
+    "tool_shortlist": 0
+  },
+  "phases": [
+    {
+      "calls": 1,
+      "cost_is_estimate": false,
+      "cost_usd": null,
+      "input_tokens": 287,
+      "model": "gemini-3.1-flash-lite-preview",
+      "name": "triage",
+      "output_tokens": 51,
+      "source": "provider.usage",
+      "status": "ok"
+    },
+    {
+      "calls": 5,
+      "cost_is_estimate": false,
+      "cost_usd": null,
+      "input_tokens": 12679,
+      "model": "gemini-3.1-flash-lite-preview",
+      "name": "answer",
+      "output_tokens": 764,
+      "source": "openminion.stats.aggregate"
+    }
+  ],
+  "reason": null,
+  "receipt_id": "rcpt_646d8109ba4241cd8d4ce1d09b469438",
+  "request": {
+    "message_chars": 47,
+    "message_sha256": "32b3676b731e24cb7ec1bf2805325ddc245f00013464f93914d35998e97e0726"
+  },
+  "run": {
+    "model_reported": "brain-orchestrator",
+    "model_requested": "gemini-3.1-flash-lite-preview",
+    "provider": "openminion",
+    "run_id": "ffc596f5f83a4d058efcd10b51fc78b3",
+    "run_state": "completed",
+    "session_id": "struk-7fe20c381c3f4014-cortensor",
+    "thread_id": "struk-7fe20c381c3f4014-cortensor:97969b3710f1485bb6a44c3e73e4b808"
+  },
+  "status": "ROUTED",
+  "tenant": "cortensor",
+  "usage": {
+    "cache_read_tokens": 0,
+    "duration_ms": 31836,
+    "input_tokens": 12966,
+    "llm_calls": 6,
+    "output_tokens": 815,
+    "tool_calls": 1
+  },
+  "version": "struk.receipt/1"
+}

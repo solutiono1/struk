@@ -1,47 +1,41 @@
 # Findings ledger (OpenMinion building blocks)
 
-Scoring values building-block findings at 25%. Rule: every entry has evidence (command, output, version, date) stored/linked; reproduce before final claim; distinguish upstream-known from ours. Re-run checks on OpenMinion 0.1.26 in this project's env before citing.
+Scoring values building-block findings at 25%. Rule: every entry has evidence (command, output, version, date) stored/linked; reproduce before final claim; distinguish upstream-known from ours. All OpenMinion facts below are on 0.1.26 unless stated.
 
-## A. Reproduced locally during research (must re-capture in project evidence script)
+## A. Reproduced during research / Day 1
 
-| ID | Issue | Status upstream | Evidence recorded | Project status |
+| ID | Issue | Upstream status | Evidence | Project status |
 |---|---|---|---|---|
-| F1 | **#719** first turn `"hello"` fails with "I could not safely update the task conditions…" | open at research | observed live on first hello run | re-test Day 1 and store output |
-| F2 | **#1074** `"hello"` → **11,054 input tokens / 1 call**; one-line turn ≈45 KB prompt, retried 7–9× in field | open | measured locally | re-measure Day 1, then build routing-cost table Day 2 |
-| F3 | **#618** state DBs created **0644 world-readable** | open ~6 weeks at research | observed locally | verify fresh project-local dir; we lock ours to 0700/0600 |
-| F4 | **#603** in-process fallback after daemon turn → `Session 'cli-run' belongs to target 'cli-user', not 'api-user'` | open (#603 / related #574/#578) | observed locally during research | test whether our Agent usage path hits it; document workaround |
+| F1 | **#719** first turn `"hello"` fails with unsafe task-condition update | open at research | research session notes | reproduced at research; Day 1 flow passed with envelope unwrap; keep as upstream-known, not a new fix |
+| F2 | **#1074** ~11k-token fixed brain prompt per turn; one-line turn retried 7–9× in field | open | research + Day 1 runs (`docs/evidence/day1/`) | measured locally; feeds F5 cost analysis |
+| F3 | **#618** state DBs created 0644 world-readable | open at research | observed locally in research | project locks dirs 0700/DB 0600; not upstream-fixed by us |
+| F4 | **#603** in-process fallback after daemon turn session ownership error | open | research | not hit by our Agent path; documented |
+| F7 | **Profile display name breaks resolution.** `agents.struk.name="Struk"` + `Agent(agent_id="struk")` → `UnknownProfileError`; ingress passes `agent_profile.name` as id. | reproduced; not in #1228 | research command/output; committed config keeps lowercase | workaround in config; documented |
+| F8 | **Freshness verifier ignores dated evidence inside JSON-string tool payloads.** `_contains_dated_evidence()` only recursed dict/list/tuple; `data: '{"observed_at": ...}'` failed exact-date freshness. | **issue #1227 + PR #1228** (OPEN, base `dev`, commit `cfa708cb6`) | failed live run `docs/evidence/day2/live_day2_summary_run1.json`; patch + test output + issue/PR JSON in `docs/evidence/upstream/` | **fixed on our side** by dict tools + top-level `observed_at`; upstream fix submitted with 2 regression tests (18 pass) |
+| F9 | **Leaked tool invocation as final answer.** With tools disabled + prior session context, reply was `file.list(path=".")` with 0 tool calls. | upstream-known pattern; guard ours | Day 1 smoke notes | runtime guard holds such replies |
+| F10 | **Default tool surface cost blow-up.** No explicit tool list produced 89,821 input tokens / 12 calls / 10 tool calls + budget refusal; explicit `tools=[]` 4,628 tokens / 3 calls. | usage finding | `docs/evidence/day1/` | always pass explicit `tools=[...]` |
+| F11 | **Grounding must normalize ISO timestamps.** Deterministic claim check initially flagged valid times from `observed_at` fractional timestamps as unsupported. | ours (not upstream) | test `test_grounding_matches_iso_timestamp_date_and_time_parts` | fixed; date matches `_DATE_ISO`, time parts match timestamp |
 
-## B. New finding to measure and publish (ours)
+## B. New measured finding (ours): F5 — "cheap routing" overhead on OpenMinion
 
-**F5 — "Cheap routing" can cost more than one strong call on OpenMinion.**
-- Mechanism: fixed ~11k-token brain prompt per OpenMinion call; classifier/triage + answer + verifier each pay it.
-- Experiment (Day 2): same retail questions through (a) one strong Agent call, (b) cheap triage + cheap answer + cheap verifier, (c) our routed flow. Record input/output tokens per phase from runtime stats, calls, latency, computed cost at a published price table (labelled est.).
-- Deliverable: `docs/WHAT_WE_LEARNED.md` table + raw JSON evidence in repo (`docs/evidence/`).
-- Honest caveat: single-provider token counts; provider price assumptions stated.
+Mechanism: each OpenMinion call pays a large fixed prompt; triage + answer + verifier multiplies it.
+Measured on 2026-12-17 (fresh account/run, Gemini `gemini-3.1-flash-lite-preview`, OpenMinion 0.1.26):
+- Retail order lookup: **13,226 input / 418 output tokens, 6 LLM calls** (includes structured triage, agent turn with tool, verifier/grounding passes).
+- Refund proposal (held): **6,606 in / 318 out, 4 calls**.
+- Cortensor status (live fetch): **12,966 in / 815 out, 6 calls**.
+- Day 1 baseline hello with `tools=[]`: **4,628 in / 123 out, 3 calls**; research raw `"hello"` without explicit tools: **11,051 in / 104 out / 1 call**.
+Honest caveat: single provider/session state; token counts vary with prompts/tools/history; prices unavailable in provider response so currency costs are marked unpriced. Deliverable: `docs/WHAT_WE_LEARNED.md` + routing-cost table; raw summaries in `docs/evidence/day2/`.
 
-## C. Architectural gap → upstream issue + PR (ours)
+## C. Architectural gap → upstream issue + PR (ours): F6
 
-**F6 — OpenMinion `identity/` has no signing primitives; approvals and artifacts are not externally verifiable.**
-- Code locations (0.1.26): `src/openminion/modules/identity/` has no sign/verify/key code; approval binding uses plain `stable_invocation_hash` in `src/openminion/modules/policy/runtime/service.py` (lines ~950); artifacts/storage carry no signatures.
-- Implication: approval binding is sound **locally** (#642) but a third party cannot prove an approval happened or that evidence is unmodified. Symmetric HMAC would force verifier to hold producer secret → not third-party verifiable.
-- Our answer: hybrid Ed25519 + ML-DSA-65 receipt over SHA-256 Merkle root, offline verifier.
-- Upstream proposal: small signed-artifact/attestation helper module + docs (Day 4). Check existing issues/PRs for duplicates before filing; link findings in submission.
+OpenMinion `identity/` has no signing primitives; approvals use plain `stable_invocation_hash`; artifacts are unsigned. Approval binding is sound locally (#642) but not third-party verifiable.
+Our answer: receipt v1 over RFC 8785 JCS with SHA-256 Merkle root + hybrid Ed25519 + ML-DSA-65 signatures, public `keys.json`, offline verify CLI/API, tamper detection.
+Day 4 done: filed issue https://github.com/openminion/openminion/issues/1227 and fix PR https://github.com/openminion/openminion/pull/1228 for freshness JSON-string parsing (F8) with tests (18 passed in `test_freshness_routing.py`); evidence in `docs/evidence/upstream/`. F6/F7 documented in public docs as related findings.
 
-## D. Other verified issue context (not ours; cite only if used)
+## D. Verified upstream context (not ours; cite only if used)
 
-- #1031 failed first turn (0 completed turns) locks session_id to failed agent, blocking failover.
-- #1021 "closure judgment unavailable" surfaced as `result.text` instead of typed run state.
-- #602 truncated/safety-filtered answer reported normal stop.
-- #328 built-in judge replaced correct tool-grounded answer with refusal.
-- #478 freshness guard passes stale memory as live evidence.
-- #642 approval binding (exact invocation hash, allow_once/deny, durable events) works — the SDK's best asset.
-- #678 destructive-action gate dead code (research).
-- #384/#622/#780 features no-op reporting success (research).
+#1031 stalled session locking; #1021 closure judgment as text; #602 truncated/safety output normal stop; #328 judge replaced correct tool answer; #478 freshness guard passes stale memory; #642 approval binding works; #678 destructive gate dead code; #384/#622/#780 no-op success. Portal reliability: 2026-12-17 live snapshot showed 638 requests, 46.87% success, p50 23.5s, p95 436.7s, state incident — point-in-time, dated.
 
-## E. Cortensor ecosystem finding (documented, not an upstream bug we can fix — engine closed source)
+## E. Evidence convention
 
-- Hosted Portal `/public/stats/summary` on 2026-12-14: 24h 487 requests, 219 ok, 268 failed (**45% success**), p50 17.7 s, p95 **436.6 s**, state "incident"; gateway `/health`: 11 sessions capacity 1 each, `oss-120b` 0 capacity; `/v1/models` → 401 without key. Engine closed source (4 public repos). Implication: any agent demo on Portal under concurrency is unreliable; receipt layer should be provider-agnostic. Include measured snapshot + timestamps; refresh before submission.
-
-## F. Evidence storage convention
-
-`docs/evidence/<finding>/` with: `README.md` (what/command/date/version), raw stdout/stderr, JSON/token stats. `internal/` links to them. Never edit raw outputs; append new dated runs.
+`docs/evidence/<day>/`: summaries JSON, raw receipts, console logs, screenshots, failed runs preserved. `internal/` links to them. Never edit raw outputs; append dated runs.

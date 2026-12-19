@@ -1,0 +1,434 @@
+{
+  "checks": {
+    "action_receipt_verifies": true,
+    "cortensor_answer_shown": true,
+    "cortensor_grounded": false,
+    "cortensor_used_tool": false,
+    "original_receipt_verifies": true,
+    "out_of_scope_held": true,
+    "refund_approve_issued": true,
+    "refund_executed_once": true,
+    "refund_has_approval_id": true,
+    "refund_not_executed_yet": true,
+    "refund_replay_same_refund": true,
+    "refund_requires_approval": true,
+    "repeat_has_zero_llm_calls": false,
+    "repeat_is_cache_hit": false,
+    "repeat_points_at_original": false,
+    "retail_order_grounded": false,
+    "retail_order_routed": false,
+    "retail_order_uses_lookup_order": true,
+    "tampered_receipt_fails": true
+  },
+  "ok": false,
+  "steps": {
+    "cortensor_status": {
+      "approval": null,
+      "cache": null,
+      "cost": null,
+      "decision": {
+        "confidence": 1.0,
+        "intent": "network_status",
+        "model": "gemini-3.1-flash-lite-preview",
+        "route": "runtime_error",
+        "sensitive": false,
+        "triage_degraded": false,
+        "triage_reason": "The user is directly asking for the current status of the Cortensor network.",
+        "triage_status": "ok"
+      },
+      "evidence_sources": [],
+      "evidence_tools": [],
+      "grounding": {
+        "claims": [],
+        "evidence_count": 0,
+        "reason": "",
+        "status": "not_required"
+      },
+      "input_tokens": 287,
+      "llm_calls": 1,
+      "model": "gemini-3.1-flash-lite-preview",
+      "output_tokens": 51,
+      "phases": [
+        {
+          "calls": 1,
+          "input_tokens": 287,
+          "model": "gemini-3.1-flash-lite-preview",
+          "name": "triage",
+          "output_tokens": 51,
+          "status": "ok"
+        }
+      ],
+      "reason": "ProviderError: RATE_LIMITED: The configured model provider could not continue this turn because it reported a quota, billing, or rate-limit block (openai rate limited: HTTP 429). Please retry shortly or check the provider quota/billing state and try again.",
+      "receipt_id": "rcpt_23dd70ac7f574af6bde00f3a6e19f0d6",
+      "reply": "I could not complete that turn reliably, so I am holding it for a human. Runtime error: ProviderError: RATE_LIMITED: The configured model provider could not continue this turn because it reported a quota, billing, or rate-limit block (openai rate limited: HTTP 429). Please retry shortly or check the provider quota/billing state and try again.",
+      "status": "HELD",
+      "tenant": "cortensor",
+      "tool_calls": 0
+    },
+    "out_of_scope": {
+      "approval": null,
+      "cache": null,
+      "cost": null,
+      "decision": {
+        "confidence": 1.0,
+        "intent": "out_of_scope",
+        "model": "gemini-3.1-flash-lite-preview",
+        "route": "hold",
+        "sensitive": false,
+        "triage_degraded": false,
+        "triage_reason": "intent 'out_of_scope' is not allowed for tenant 'retail'",
+        "triage_status": "invalid"
+      },
+      "evidence_sources": [],
+      "evidence_tools": [],
+      "grounding": {
+        "claims": [],
+        "evidence_count": 0,
+        "reason": "",
+        "status": "not_required"
+      },
+      "input_tokens": 277,
+      "llm_calls": 1,
+      "model": "gemini-3.1-flash-lite-preview",
+      "output_tokens": 54,
+      "phases": [
+        {
+          "calls": 1,
+          "input_tokens": 277,
+          "model": "gemini-3.1-flash-lite-preview",
+          "name": "triage",
+          "output_tokens": 54,
+          "status": "invalid"
+        }
+      ],
+      "reason": "intent 'out_of_scope' is not allowed for tenant 'retail'",
+      "receipt_id": "rcpt_95b8d9cc9c054e9b93cdbb986fe634ba",
+      "reply": "I could not classify this request confidently as an in-scope support request, so I am holding it for a human. No action was taken.",
+      "status": "HELD",
+      "tenant": "retail",
+      "tool_calls": 0
+    },
+    "refund_action_verify": {
+      "computed_merkle_root_sha256": "eefe0d9dc80a4a29c1982dfa4a7b77bfa2ebabf974baa070318fd527a1e74f48",
+      "manifest_version": 1,
+      "merkle_leaf_count": 20,
+      "merkle_root_sha256": "eefe0d9dc80a4a29c1982dfa4a7b77bfa2ebabf974baa070318fd527a1e74f48",
+      "ok": true,
+      "reasons": [],
+      "signatures": [
+        {
+          "alg": "Ed25519",
+          "detail": "verified",
+          "key_id": "ed25519-2026-12",
+          "ok": true
+        },
+        {
+          "alg": "ML-DSA-65",
+          "detail": "verified",
+          "key_id": "ml-dsa-65-2026-12",
+          "ok": true
+        }
+      ]
+    },
+    "refund_approve": {
+      "approval": {
+        "decided_at": "2026-12-17T00:09:57.856960+00:00",
+        "id": "apr_e59d755936a748e8a207e96fa9ea4806",
+        "status": "approved"
+      },
+      "ok": true,
+      "receipt_id": "rcpt_e6d6a1531d3747cbbda18eb9e1c16c30",
+      "result": {
+        "amount": "84.50",
+        "currency": "USD",
+        "issued_at": "2026-12-17T00:09:57.860346+00:00",
+        "mode": "fixture",
+        "observed_at": "2026-12-17T00:09:57.860346+00:00",
+        "ok": true,
+        "order_id": "1042",
+        "reason": "arrived damaged",
+        "refund_id": "rf_6a1949aea3c145fca5d1fc5748d8a533",
+        "source": "demo_fixture_ledger",
+        "status": "issued"
+      },
+      "status": "approved"
+    },
+    "refund_approve_replay": {
+      "approval": {
+        "decided_at": "2026-12-17T00:09:57.856960+00:00",
+        "id": "apr_e59d755936a748e8a207e96fa9ea4806",
+        "status": "approved"
+      },
+      "ok": true,
+      "receipt_id": "rcpt_e6d6a1531d3747cbbda18eb9e1c16c30",
+      "result": {
+        "amount": "84.50",
+        "currency": "USD",
+        "issued_at": "2026-12-17T00:09:57.860346+00:00",
+        "mode": "fixture",
+        "observed_at": "2026-12-17T00:09:57.860346+00:00",
+        "ok": true,
+        "order_id": "1042",
+        "reason": "arrived damaged",
+        "refund_id": "rf_6a1949aea3c145fca5d1fc5748d8a533",
+        "source": "demo_fixture_ledger",
+        "status": "issued"
+      },
+      "status": "approved"
+    },
+    "refund_propose": {
+      "approval": {
+        "args": {
+          "amount": 84.5,
+          "order_id": "1042",
+          "reason": "arrived damaged"
+        },
+        "created_at": "2026-12-17T00:09:57.760248+00:00",
+        "expires_at": "2026-12-17T01:09:57.760248+00:00",
+        "id": "apr_e59d755936a748e8a207e96fa9ea4806",
+        "invocation_hash": "4dcea177bb64b24d4151321e2c0601a0334eeed8d37332e4976f9cd7f5f34dcc",
+        "sdk_approval_id": "call_1564794377366837831",
+        "status": "pending",
+        "tool_name": "issue_refund"
+      },
+      "cache": null,
+      "cost": null,
+      "decision": {
+        "confidence": 1.0,
+        "intent": "refund_request",
+        "model": "gemini-3.1-flash-lite-preview",
+        "route": "approval",
+        "sensitive": true,
+        "triage_degraded": false,
+        "triage_reason": "The customer is explicitly requesting a refund for a specific order.",
+        "triage_status": "ok"
+      },
+      "evidence_sources": [],
+      "evidence_tools": [],
+      "grounding": {
+        "claims": [
+          {
+            "kind": "order_id",
+            "supported": true,
+            "text": "1042"
+          },
+          {
+            "kind": "number",
+            "supported": true,
+            "text": "84.5"
+          }
+        ],
+        "evidence_count": 0,
+        "reason": "approval arguments match the held invocation",
+        "status": "passed"
+      },
+      "input_tokens": 6626,
+      "llm_calls": 4,
+      "model": "gemini-3.1-flash-lite-preview",
+      "output_tokens": 330,
+      "phases": [
+        {
+          "calls": 1,
+          "input_tokens": 288,
+          "model": "gemini-3.1-flash-lite-preview",
+          "name": "triage",
+          "output_tokens": 48,
+          "status": "ok"
+        },
+        {
+          "calls": 3,
+          "input_tokens": 6338,
+          "model": "gemini-3.1-flash-lite-preview",
+          "name": "answer",
+          "output_tokens": 282,
+          "status": null
+        }
+      ],
+      "reason": "human approval required for issue_refund",
+      "receipt_id": "rcpt_c2bcbb78c2474624a32fc40ca30e41a5",
+      "reply": "Refund of $84.50 for order 1042 requires approval before it can be issued. I have held the exact action for a human; no refund has been issued.",
+      "status": "APPROVAL_REQUIRED",
+      "tenant": "retail",
+      "tool_calls": 0
+    },
+    "retail_cache_repeat": {
+      "approval": null,
+      "cache": null,
+      "cost": null,
+      "decision": {
+        "confidence": 1.0,
+        "intent": "order_status",
+        "model": "gemini-3.1-flash-lite-preview",
+        "route": "agent",
+        "sensitive": false,
+        "triage_degraded": false,
+        "triage_reason": "The user is inquiring about the location/status of a specific order number.",
+        "triage_status": "ok"
+      },
+      "evidence_sources": [
+        "demo_fixture"
+      ],
+      "evidence_tools": [
+        "lookup_order"
+      ],
+      "grounding": {
+        "claims": [
+          {
+            "kind": "date",
+            "supported": true,
+            "text": "20261210"
+          },
+          {
+            "kind": "number",
+            "supported": true,
+            "text": "1042"
+          },
+          {
+            "kind": "order_id",
+            "supported": true,
+            "text": "1042"
+          },
+          {
+            "kind": "status",
+            "supported": true,
+            "text": "delivered"
+          }
+        ],
+        "evidence_count": 1,
+        "reason": "every extracted factual claim appears in the tool results",
+        "status": "passed"
+      },
+      "input_tokens": 13064,
+      "llm_calls": 6,
+      "model": "gemini-3.1-flash-lite-preview",
+      "output_tokens": 397,
+      "phases": [
+        {
+          "calls": 1,
+          "input_tokens": 278,
+          "model": "gemini-3.1-flash-lite-preview",
+          "name": "triage",
+          "output_tokens": 51,
+          "status": "ok"
+        },
+        {
+          "calls": 5,
+          "input_tokens": 12786,
+          "model": "gemini-3.1-flash-lite-preview",
+          "name": "answer",
+          "output_tokens": 346,
+          "status": null
+        }
+      ],
+      "reason": null,
+      "receipt_id": "rcpt_1df96376db5a4f5f8f64d9a5179c909d",
+      "reply": "Order 1042 was delivered on 2026-12-10 and was left at the front desk.",
+      "status": "ROUTED",
+      "tenant": "retail",
+      "tool_calls": 1
+    },
+    "retail_order": {
+      "approval": null,
+      "cache": null,
+      "cost": null,
+      "decision": {
+        "confidence": 1.0,
+        "intent": "order_status",
+        "model": "gemini-3.1-flash-lite-preview",
+        "route": "runtime_error",
+        "sensitive": false,
+        "triage_degraded": false,
+        "triage_reason": "The user is inquiring about the delivery status of a specific order number.",
+        "triage_status": "ok"
+      },
+      "evidence_sources": [
+        "demo_fixture"
+      ],
+      "evidence_tools": [
+        "lookup_order"
+      ],
+      "grounding": {
+        "claims": [],
+        "evidence_count": 0,
+        "reason": "",
+        "status": "not_required"
+      },
+      "input_tokens": 16556,
+      "llm_calls": 7,
+      "model": "gemini-3.1-flash-lite-preview",
+      "output_tokens": 424,
+      "phases": [
+        {
+          "calls": 1,
+          "input_tokens": 277,
+          "model": "gemini-3.1-flash-lite-preview",
+          "name": "triage",
+          "output_tokens": 50,
+          "status": "ok"
+        },
+        {
+          "calls": 6,
+          "input_tokens": 16279,
+          "model": "gemini-3.1-flash-lite-preview",
+          "name": "answer",
+          "output_tokens": 374,
+          "status": null
+        }
+      ],
+      "reason": "I couldn't provide a grounded current shopping answer because Missing exact-date evidence for an exact-date freshness answer.. Please retry with live data available so I can answer with sources and an exact date.",
+      "receipt_id": "rcpt_7aea9c1a73e448588233d671de59e81a",
+      "reply": "The runtime could not produce a reliable grounded answer, so I am holding it for a human. I couldn't provide a grounded current shopping answer because Missing exact-date evidence for an exact-date freshness answer.. Please retry with live data available so I can answer with sources and an exact date.",
+      "status": "HELD",
+      "tenant": "retail",
+      "tool_calls": 1
+    },
+    "verify_original": {
+      "computed_merkle_root_sha256": "d543baa27cf7ac52e7650d237200e9b7118b2fb0693200d3625b0f3104122956",
+      "manifest_version": 1,
+      "merkle_leaf_count": 20,
+      "merkle_root_sha256": "d543baa27cf7ac52e7650d237200e9b7118b2fb0693200d3625b0f3104122956",
+      "ok": true,
+      "reasons": [],
+      "signatures": [
+        {
+          "alg": "Ed25519",
+          "detail": "verified",
+          "key_id": "ed25519-2026-12",
+          "ok": true
+        },
+        {
+          "alg": "ML-DSA-65",
+          "detail": "verified",
+          "key_id": "ml-dsa-65-2026-12",
+          "ok": true
+        }
+      ]
+    },
+    "verify_tampered": {
+      "computed_merkle_root_sha256": "243b2d009a5e0760cb78ed0063444d357c97098072249e64f90d9b109793a639",
+      "manifest_version": 1,
+      "merkle_leaf_count": 20,
+      "merkle_root_sha256": "d543baa27cf7ac52e7650d237200e9b7118b2fb0693200d3625b0f3104122956",
+      "ok": false,
+      "reasons": [
+        "merkle root mismatch: receipt content was altered",
+        "Ed25519 signature verification failed",
+        "ML-DSA-65 signature verification failed"
+      ],
+      "signatures": [
+        {
+          "alg": "Ed25519",
+          "detail": "InvalidSignature: ",
+          "key_id": "ed25519-2026-12",
+          "ok": false
+        },
+        {
+          "alg": "ML-DSA-65",
+          "detail": "SigningError: openssl pkeyutl -verify failed: 40A7EC33A1770000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:../crypto/evp/m_sigver.c:779:ML-DSA-65 digest_verify:",
+          "key_id": "ml-dsa-65-2026-12",
+          "ok": false
+        }
+      ]
+    }
+  }
+}
