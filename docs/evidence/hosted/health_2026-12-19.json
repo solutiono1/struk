@@ -1,0 +1,1 @@
+{"ok":true,"service":"struk","runtime":"openminion","runtime_version":"0.1.27","model":"gemini-3.1-flash-lite-preview","triage":{"enabled":true,"model":"gemini-3.1-flash-lite-preview"},"google_auth_configured":false,"signing":{"configured":true,"manifest_keys":["ed25519-2026-12","ml-dsa-65-2026-12"],"algorithms":["Ed25519","ML-DSA-65"],"canonicalization":"RFC8785-JCS"}}

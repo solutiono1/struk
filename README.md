@@ -8,7 +8,7 @@ Struk is a working, two-tenant support desk built on the **OpenMinion 0.1 Python
 - **Cortensor tenant (read-only):** live gateway health / 24h stats with a labelled timestamped snapshot fallback, plus model catalog.
 - **Honest failure handling:** out-of-scope, low-confidence, ungrounded, and unapproved actions are held, never faked.
 
-> Status (2026-12-17): Day 2/3 implementation, live smoke, browser UI smoke, demo video, public docs, and upstream OpenMinion issue/PR are done. Real Google OAuth browser sign-in has not been exercised in this environment (see [Authentication](#authentication-and-account-isolation)); no claim here goes beyond code, tests, or recorded evidence under [`docs/evidence/`](docs/evidence/).
+> Status (2026-12-19): hosted at **https://struk-production.up.railway.app** (Docker image: Python 3.12 + OpenSSL 3.5, persistent volume for SQLite and receipt keys). Hosted live run from 2026-12-19: order 1042 → `ROUTED`, grounded answer, 13,315 in / 392 out tokens, cost estimate `$0.00392`, receipt verified with Ed25519 + ML-DSA-65. Real Google OAuth browser sign-in requires a `GOOGLE_CLIENT_ID` with the hosted origin authorized; see [Authentication](#authentication-and-account-isolation). No claim here goes beyond code, tests, or recorded evidence under [`docs/evidence/`](docs/evidence/).
 
 ## Demo video (2:59, real live run)
 
@@ -31,6 +31,26 @@ cp .env.example .env                      # fill GEMINI_API_KEY, SESSION_SECRET,
 ```
 
 Open <http://localhost:8000>. For **real Google sign-in**, create an OAuth 2.0 Web Client in Google Cloud Console with `http://localhost:8000` as an authorized JavaScript origin, set `GOOGLE_CLIENT_ID`, and keep `SESSION_SECRET` stable.
+
+## Hosted deployment (Railway)
+
+Live URL: **https://struk-production.up.railway.app**
+
+The repo includes a `Dockerfile` (Python 3.12, OpenSSL 3.5.5 built for ML-DSA-65) and `scripts/entrypoint.sh`. The entrypoint derives `STRUK_ORIGIN` from `RAILWAY_PUBLIC_DOMAIN`, generates receipt signing keys on first boot if the manifest is missing, and starts `uvicorn`.
+
+Railway service settings used:
+
+| Setting | Value |
+|---|---|
+| Volume mount | `/data` |
+| `STRUK_DATA_DIR` | `/data` |
+| `OPENMINION_HOME`, `OPENMINION_DATA_ROOT` | `/data/openminion` |
+| `STRUK_KEYS_DIR` | `/data/keys` |
+| `STRUK_KEY_MANIFEST` | `/data/keys.json` |
+| `GEMINI_API_KEY`, `SESSION_SECRET` | service secrets (not in git) |
+| `GOOGLE_CLIENT_ID` | Google OAuth Web Client id whose authorized JavaScript origin includes `https://struk-production.up.railway.app` |
+
+The hosted instance generates its own receipt key pair on the volume; its public manifest is served at **https://struk-production.up.railway.app/keys.json**. Receipts created on the hosted instance verify against that manifest (not the repo's local `keys.json`). Rebuilds reuse the volume, so keys and SQLite state survive deploys.
 
 ### Local demo without a Google OAuth client
 
@@ -66,7 +86,9 @@ PY
 | `STRUK_DATA_DIR` | SQLite state dir (default `./data`; dirs `0700`, DB `0600`) |
 | `OPENMINION_HOME`, `OPENMINION_DATA_ROOT` | project-local OpenMinion state (default `./.openminion`) |
 | `STRUK_KEYS_DIR` | receipt private-key dir (default `./data/keys`; must match repo `keys.json` for signing) |
-| `STRUK_INPUT_USD_PER_MTOK`, `STRUK_OUTPUT_USD_PER_MTOK` | optional price table; if unset costs show as unknown/unpriced, never invented |
+| `STRUK_INPUT_USD_PER_MTOK`, `STRUK_OUTPUT_USD_PER_MTOK` | optional override for the built-in list-price estimates (`gemini-3.1-flash-lite-preview`: $0.25/$1.50 per 1M tokens). Shown as `est.`, not billing data; unknown models stay unpriced |
+| `STRUK_FIXTURES_DIR` | optional directory with real export files using the bundled JSON shape (`retail_orders.json`, `return_policy.json`, `cortensor_snapshot.json`); default `tenants/fixtures` |
+| `STRUK_KEY_MANIFEST` | path to the public key manifest served at `/keys.json` (default repo `keys.json`; deployed `/data/keys.json`) |
 
 Secrets are never committed; `.env`, `data/`, `.openminion/`, `.venv/`, and private keys are gitignored. `keys.json` contains only public keys. Recorded evidence runs used OpenMinion **0.1.26**; a fresh clone on 2026-12-17 resolved **0.1.27** from PyPI and all 44 offline tests still passed (see [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md)).
 
@@ -147,7 +169,7 @@ Design details live in [`internal/architecture.md`](internal/architecture.md); p
 - New accounts must accept Terms/Privacy and confirm age 13+ (`consent_at`, `age_confirmed_at`) before account creation; `/api/auth/verify` enforces this.
 - All queries (messages, ledger, receipts, cache, approvals, refunds) are scoped by account id; tests cover receipt and cache isolation.
 
-**Not live-tested here:** a real browser Google sign-in with a valid OAuth client and authorized origin. The server-side verifier, account gate, consent modal, and signed-out UI are tested.
+**Live status (2026-12-19):** server-side verification, account isolation, hosted live chat, cache, and receipt signing/verification are tested (see [`docs/evidence/hosted/`](docs/evidence/hosted/)). Real browser Google sign-in still requires a `GOOGLE_CLIENT_ID` whose authorized JavaScript origin includes `https://struk-production.up.railway.app`; without it the UI shows a configuration note and refuses sign-in. There is no login bypass in app code.
 
 ## Compliance summary
 
@@ -175,7 +197,7 @@ rm -rf /tmp/struk-live
 ```
 
 - Offline tests cover auth/session, account isolation, API contract, cache persistence, approval gate/idempotency, triage schema/fallback, tools, grounding including ISO timestamps, JCS/Merkle/signing, tamper detection, CLI verify exit codes, legal/font routes.
-- Live evidence and run1 failure: [`docs/evidence/day2/`](docs/evidence/day2/). Upstream patch/issue/PR evidence: [`docs/evidence/upstream/`](docs/evidence/upstream/).
+- Live evidence and run1 failure: [`docs/evidence/day2/`](docs/evidence/day2/). Hosted Railway run evidence: [`docs/evidence/hosted/`](docs/evidence/hosted/). Upstream patch/issue/PR evidence: [`docs/evidence/upstream/`](docs/evidence/upstream/).
 - OpenSSL signature cross-check: [`docs/evidence/day2/openssl_crosscheck.txt`](docs/evidence/day2/openssl_crosscheck.txt) (`scripts/openssl_crosscheck.py`); independent ML-DSA-65 verification with PQClean: [`docs/evidence/day2/mldsa_pqclean_crosscheck.txt`](docs/evidence/day2/mldsa_pqclean_crosscheck.txt) (`scripts/mldsa_crosscheck.py`, optional `pq` extra).
 - Demo video: [`docs/demo/struk_demo.mp4`](docs/demo/struk_demo.mp4) + [`docs/demo/README.md`](docs/demo/README.md) (`scripts/record_demo.js`, `scripts/make_demo_video.py`).
 - UI browser smoke (Playwright, Chromium; on this box Chromium needs libs from Playwright's Firefox dir via `STRUK_UI_LD_LIBRARY_PATH`, or use `STRUK_UI_BROWSER=firefox`): [`scripts/ui_smoke_live.js`](scripts/ui_smoke_live.js), output/screenshots in [`docs/evidence/day2/ui/`](docs/evidence/day2/ui/).

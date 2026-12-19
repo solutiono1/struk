@@ -74,6 +74,13 @@ Log + limits: `docs/REPRODUCIBILITY.md`.
 - Independent ML-DSA-65 **verification** via `pqcrypto` (PQClean/liboqs): `scripts/mldsa_crosscheck.py` → original verified, tampered rejected (`docs/evidence/day2/mldsa_pqclean_crosscheck.txt`); optional `pq` extra.
 - Google OAuth live test pending user-created `GOOGLE_CLIENT_ID`; local server running on :8000. Guide given.
 
+## 2026-12-19 hosted state
+
+- Live: https://struk-production.up.railway.app (Railway project `ciro`, service `struk`, volume `/data`).
+- Hosted live run verified: order 1042 routed + grounded, receipt verified (Ed25519 + ML-DSA-65), Cortensor live routed, cache hit. Evidence in `docs/evidence/hosted/`.
+- Pricing default estimates enabled; `STRUK_FIXTURES_DIR` pluggable; em/en dashes removed from frontend; 44 tests.
+- Pending: user creates Google OAuth Web Client with authorized JS origin `https://struk-production.up.railway.app`; then set `GOOGLE_CLIENT_ID` on Railway (`railway variable set GOOGLE_CLIENT_ID=... --service struk`) and test browser sign-in.
+
 ## PR status
 
 - **PR #1:** https://github.com/solutiono1/struk/pull/1 — base `main`, head `phase-2-day2-tools`, includes commits `4093c2e` (Day 1), `dbf8061` (Day 2/3), `0c67030` (Day 4), `6fd76a7` (reproducibility). OPEN; not merged.

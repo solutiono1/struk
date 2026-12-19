@@ -146,3 +146,14 @@ Last consolidated: 2026-12-15 (Day 1 start). Anything marked "as measured" was o
 - Result on `docs/evidence/day2/receipt_retail_order.json`: original `VERIFIED`; tampered `status→ESCALATED` raises `InvalidSignatureError`. Output: `docs/evidence/day2/mldsa_pqclean_crosscheck.txt`.
 - `tests/test_receipt.py` cross-verifies fresh signed receipts with pqcrypto when the optional `pq` extra is installed (`pytest.importorskip`); default test run still 41 tests.
 - Boundary: signing remains OpenSSL-only; this is independent verification, not an independent signing backend.
+
+## 14. Hosted deployment + fixes (2026-12-19)
+
+- Railway service `struk` in project `ciro`, volume `/data` mounted; live at https://struk-production.up.railway.app. Docker image builds Python 3.12 + OpenSSL 3.5.5 from source for ML-DSA-65.
+- Health/config live: OpenMinion 0.1.27, pricing configured, signing keys generated at first boot on `/data/keys.json`.
+- Hosted live smoke: retail order 1042 `ROUTED` grounded, 13,315 in / 392 out, cost estimate `$0.00391675`, receipt `rcpt_f8d5b86480664a919168cdfb9e3213a2` verified Ed25519 + ML-DSA-65; Cortensor `ROUTED` source `live`; normalized repeat `CACHE_HIT` 0 tokens. Evidence: `docs/evidence/hosted/`.
+- Pricing: built-in list-price defaults for `gemini-3.1-flash-lite-preview` ($0.25/$1.50 per 1M tokens), marked estimate; env override. No longer unpriced by default.
+- Fixtures: `STRUK_FIXTURES_DIR` overrides bundled data dir for retail and Cortensor snapshot; evidence source becomes `local_fixture`.
+- Frontend: all em/en dashes removed from `web/` (0 matches in served HTML).
+- Test suite now 44 tests (`tests/test_config_overrides.py`).
+- Google OAuth browser sign-in still pending user-created `GOOGLE_CLIENT_ID` with origin `https://struk-production.up.railway.app`.
