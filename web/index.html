@@ -35,6 +35,7 @@
   }
 
   .mono{font-family:'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;}
+  .nowrap{white-space:nowrap;}
   .hidden{display:none !important;}
 
   /* ---------- brand bar (always on top, before everything) ---------- */
@@ -755,7 +756,7 @@
     #chatScope{display:none;}
 
     .chat-col{height:60vh; height:min(60dvh, 540px); min-height:380px; padding:14px; border:1px solid var(--line);}
-    .chat-body{gap:12px; padding-right:0;}
+    .chat-body{gap:12px; padding-right:0; -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 14px); mask-image:linear-gradient(to bottom, transparent 0, #000 14px);}
     .msg{max-width:92%; font-size:13.5px; line-height:1.48; padding:9px 11px;}
     .msg.bot{gap:8px;}
     .msg-meta{gap:5px; margin-top:8px;}
@@ -1327,10 +1328,9 @@
       parts.push(`<span class="chip">grounding · cached</span>`);
     }
     (data.evidence || []).forEach(item => {
-      const bits = [];
-      if(item.source) bits.push(item.source);
-      if(item.observed_at) bits.push('seen ' + String(item.observed_at).replace('T', ' ').slice(0, 19) + 'Z');
-      parts.push(`<span class="chip" title="${esc(item.result_sha256 || '')}">evidence: ${esc(item.tool_name)}${bits.length ? ' · ' + esc(bits.join(' · ')) : ''}</span>`);
+      const head = `evidence: ${esc(item.tool_name)}` + (item.source ? ` · ${esc(item.source)}` : '');
+      const seen = item.observed_at ? `<span class="nowrap">seen ${esc(String(item.observed_at).replace('T', ' ').slice(0, 19) + 'Z')}</span>` : '';
+      parts.push(`<span class="chip" title="${esc(item.result_sha256 || '')}">${head}${seen ? ' · ' + seen : ''}</span>`);
     });
     if(data.receipt_id){
       parts.push(`<button class="chip chip-btn" data-receipt="${esc(data.receipt_id)}">receipt ▸ verify</button>`);
