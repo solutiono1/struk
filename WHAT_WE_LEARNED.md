@@ -54,7 +54,7 @@ What the SDK does not give you is a way for a third party to verify that an appr
 - Public `keys.json`; offline verifier recomputes root and checks both signatures; tampering breaks the root and both signatures.
 - PQC is used honestly as a **receipt seal** only. It says nothing about model truthfulness, transport security, or on-chain cryptography.
 
-**Lesson:** do not confuse "the runtime recorded it" with "an outsider can verify it". Hash + signature + public manifest + offline verify is the bridge. Also: using the same OpenSSL backend to sign and verify ML-DSA is not a cross-implementation check; say so.
+**Lesson:** do not confuse "the runtime recorded it" with "an outsider can verify it". Hash + signature + public manifest + offline verify is the bridge. Using one backend to sign and verify ML-DSA is not a cross-implementation check; we added an independent PQClean/liboqs verification path (`scripts/mldsa_crosscheck.py`) while keeping signing on OpenSSL, and we say exactly that.
 
 ## 5. Deterministic grounding needs timestamp discipline
 

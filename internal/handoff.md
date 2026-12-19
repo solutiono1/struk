@@ -68,6 +68,12 @@ Fresh clone of `https://github.com/solutiono1/struk.git` at `phase-2-day2-tools`
 - TestClient route smoke: `/api/health` 200, `/api/config` 200, `/api/usage` 401 unauth, `/legal/privacy` 200, font 200, `/keys.json` 200
 Log + limits: `docs/REPRODUCIBILITY.md`.
 
+## 2026-12-19 pre-deadline additions
+
+- Deadline corrected: DoraHacks live page `2026-12-19 07:59 UTC` (commit `ec3942d`).
+- Independent ML-DSA-65 **verification** via `pqcrypto` (PQClean/liboqs): `scripts/mldsa_crosscheck.py` → original verified, tampered rejected (`docs/evidence/day2/mldsa_pqclean_crosscheck.txt`); optional `pq` extra.
+- Google OAuth live test pending user-created `GOOGLE_CLIENT_ID`; local server running on :8000. Guide given.
+
 ## PR status
 
 - **PR #1:** https://github.com/solutiono1/struk/pull/1 — base `main`, head `phase-2-day2-tools`, includes commits `4093c2e` (Day 1), `dbf8061` (Day 2/3), `0c67030` (Day 4), `6fd76a7` (reproducibility). OPEN; not merged.

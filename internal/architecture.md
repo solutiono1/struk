@@ -123,7 +123,7 @@ Tenant id is part of account namespace for cache and conversations; receipts inc
 - **Grounding (`grounding.py`)**: verifier receives candidate answer + tool result list; returns per-claim evidence refs/verdict using structured output; unsupported claims flagged. Failure fails to "unverified", never silently "grounded".
 - **Cost ledger (`ledger.py`)**: reads OpenMinion `result.stats` + our phase instrumentation; attributes per phase; `/api/usage` summary; exposes fixed prompt overhead.
 - **Receipts (`receipt.py`, `verify.py`)**: deterministic canonicalization and signing; private keys outside git; public manifest in git (`keys.json`); rotation fields; verify CLI returns machine-readable JSON + exit codes.
-- **PQC backends**: Ed25519 via `cryptography`; ML-DSA-65 via OpenSSL CLI (verified working) and/or `dilithium-py` for cross-impl verification. `cryptography` here has no ml_dsa.
+- **PQC backends**: Ed25519 via `cryptography`; ML-DSA-65 signing via OpenSSL CLI; independent ML-DSA-65 verification via PQClean/`pqcrypto` (`scripts/mldsa_crosscheck.py`, optional `pq` extra). `cryptography` here has no ml_dsa.
 
 ## 7. Failure modes and fallbacks
 

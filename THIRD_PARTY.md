@@ -23,7 +23,7 @@ Audit date: 2026-12-17. Versions are those installed in the development venv (`.
 | pytest | 9.2.0 | MIT | Offline test suite |
 | Playwright (`playwright` npm module in `/home/solution/ciro/node_modules`, not a project runtime dependency) | supplied by host | Apache-2.0 | Local browser UI smoke only; not loaded by the app or required to run Struk |
 
-Optional extra `pq` (`dilithium-py`) is **not installed** and not used; receipt verification uses OpenSSL. `google-auth` is also **not installed**; Google ID token verification is implemented directly with `cryptography` and Google's JWKS endpoint.
+Optional extra `pq` installs **`pqcrypto` 1.0.0** (PQClean/liboqs bindings) for the independent ML-DSA-65 verification cross-check (`scripts/mldsa_crosscheck.py`); it is not required at runtime. `dilithium-py` is not used. `google-auth` is also **not installed**; Google ID token verification is implemented directly with `cryptography` and Google's JWKS endpoint.
 
 ## Notable transitive Python packages (installed via OpenMinion/FastAPI)
 

@@ -43,7 +43,7 @@ Not used from OpenMinion: channels/daemon, browser/portal routing, memory store,
 - The receipt verifier detects content tampering via Merkle root + both signatures.
 
 **Not proven / out of scope**
-- A second independent ML-DSA implementation (verification uses the same OpenSSL backend as signing).
+- Independent **signing** for ML-DSA-65 (signing remains OpenSSL-only). Independent **verification** is tested with PQClean via `pqcrypto` (`scripts/mldsa_crosscheck.py`, optional `pq` extra); the default verifier still uses OpenSSL.
 - Real Google OAuth browser flow end-to-end (server-side token verification is tested with generated keys; UI smoke uses an operator-minted session).
 - Hosted Cortensor Portal inference (no key; Portal degraded — see `WHAT_WE_LEARNED.md`). Cortensor tenant reads only public health/stats endpoints.
 - Upstream acceptance/merge of #1227/#1228; both are open and awaiting maintainer review.

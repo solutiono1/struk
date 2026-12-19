@@ -139,3 +139,10 @@ Last consolidated: 2026-12-15 (Day 1 start). Anything marked "as measured" was o
 
 - Struk **PR #1** opened: https://github.com/solutiono1/struk/pull/1 (base `main`, head `phase-2-day2-tools`, commits `4093c2e`, `dbf8061`, `0c67030`, `6fd76a7`). OPEN, not merged.
 - Upstream OpenMinion issue #1227 and PR #1228: OPEN, awaiting maintainers.
+
+## 13. Independent ML-DSA verification (2026-12-19)
+
+- Installed optional `pqcrypto 1.0.0` (PQClean/liboqs) and added `scripts/mldsa_crosscheck.py`: verifies the OpenSSL-produced ML-DSA-65 signature over the receipt Merkle root with PQClean.
+- Result on `docs/evidence/day2/receipt_retail_order.json`: original `VERIFIED`; tampered `status→ESCALATED` raises `InvalidSignatureError`. Output: `docs/evidence/day2/mldsa_pqclean_crosscheck.txt`.
+- `tests/test_receipt.py` cross-verifies fresh signed receipts with pqcrypto when the optional `pq` extra is installed (`pytest.importorskip`); default test run still 41 tests.
+- Boundary: signing remains OpenSSL-only; this is independent verification, not an independent signing backend.

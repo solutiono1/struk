@@ -1,0 +1,7 @@
+[original] PQClean ML-DSA-65: VERIFIED
+[tampered-status] PQClean ML-DSA-65: FAILED (InvalidSignatureError: signature verification failed)
+{
+  "original_verified": true,
+  "tampered_rejected": true,
+  "ok": true
+}
