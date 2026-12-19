@@ -81,6 +81,13 @@ Log + limits: `docs/REPRODUCIBILITY.md`.
 - Pricing default estimates enabled; `STRUK_FIXTURES_DIR` pluggable; em/en dashes removed from frontend; 44 tests.
 - Pending: user creates Google OAuth Web Client with authorized JS origin `https://struk-production.up.railway.app`; then set `GOOGLE_CLIENT_ID` on Railway (`railway variable set GOOGLE_CLIENT_ID=... --service struk`) and test browser sign-in.
 
+## 2026-12-19 late state
+
+- Google OAuth client id configured on Railway; hosted `/api/health` shows `google_auth_configured: true`; GIS button renders on the hosted sign-in page. Pending: user's real browser sign-in click.
+- Refund idempotency bug found on hosted shared DB and fixed (`UNIQUE(account_id, idempotency_key)` + migration); deployed and verified live; 46 tests pass.
+- Root research docs moved to `internal/`; README rewritten in reference style; screenshots captured from hosted site in `docs/screenshots/` (user may supply backdrop versions).
+- PR #1 still open (not merged). Upstream PR #1228 still open.
+
 ## PR status
 
 - **PR #1:** https://github.com/solutiono1/struk/pull/1 — base `main`, head `phase-2-day2-tools`, includes commits `4093c2e` (Day 1), `dbf8061` (Day 2/3), `0c67030` (Day 4), `6fd76a7` (reproducibility). OPEN; not merged.

@@ -83,3 +83,9 @@ Earlier research (2026-12-14) showed the same pattern and a 401 on `/v1/models` 
 - Self-host fonts and bundle assets so "the only third-party browser script is Google Identity Services" is literally true.
 - Local state directories and DB files should be locked to `0700`/`0600`; upstream issue #618 about world-readable SDK state DBs is a reminder not to rely on defaults.
 - Keep failed runs. They are the most convincing evidence that the passing run means something.
+
+## 9. Shared hosted state finds what single-account tests miss
+
+Every local test and smoke ran in a fresh SQLite file with one account, so refund idempotency passed every time. On the hosted deployment, a second account approving the same refund arguments (same order, same amount) hit `UNIQUE constraint failed: refunds.idempotency_key`: the lookup was scoped by account, but the table constraint was global. The fix is `UNIQUE(account_id, idempotency_key)` plus an automatic table rebuild in `init_db` so existing volumes migrate, and two regression tests (two accounts can each refund the same order; an old-schema database migrates). Lesson: test idempotency with two accounts, not two requests from one.
+
+Costs also changed here: the ledger used to show "unpriced" unless env vars were set. It now ships list-price estimates for the known demo model (`$0.25`/1M input, `$1.50`/1M output for `gemini-3.1-flash-lite-preview`), marks them `est.`, and lets env vars override them. Estimates are still not billing data.

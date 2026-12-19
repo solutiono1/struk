@@ -39,4 +39,5 @@
 - 2026-12-17: Day 2/3 tools, approvals, grounding, hybrid-signed receipts, both tenants, live 19/19 + UI 29/29 evidence, commit `dbf8061` (40 tests then).
 - 2026-12-17: CLI + 41 tests, public docs, upstream issue #1227/PR #1228, OpenSSL cross-check, demo video, UI smoke rerun 29/29 after fonts; commit `0c67030` pushed.
 - 2026-12-17: clean-clone check passed (`docs/REPRODUCIBILITY.md`; 41 pass on openminion 0.1.27); final docs commit `6fd76a7` pushed; **PR #1 opened** to `main`.
+- 2026-12-19 (later): set hosted `GOOGLE_CLIENT_ID`; fixed per-account refund idempotency + migration (46 tests); moved root docs to `internal/`; rewrote README; captured real hosted screenshots into `docs/screenshots/`.
 - 2026-12-19: corrected deadline to 2026-12-19 07:59 UTC (`ec3942d`); added independent ML-DSA-65 verification with PQClean/`pqcrypto` (`scripts/mldsa_crosscheck.py`, `docs/evidence/day2/mldsa_pqclean_crosscheck.txt`, optional `pq` extra).

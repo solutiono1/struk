@@ -36,3 +36,11 @@ Legend: [ ] todo · [~] in progress · [x] done · [!] blocked. Update after eve
 - [x] Compliance final copy audit; secret/author audit passed.
 - [x] Final docs commit `6fd76a7` + push; **PR #1 open** (https://github.com/solutiono1/struk/pull/1).
 - [ ] User merges PR #1 (explicit go) and submits on DoraHacks.
+
+## 2026-12-19 pre-submission — [x] hosted + docs polish
+- [x] Railway hosting with volume, Dockerfile (Python 3.12 + OpenSSL 3.5.5), entrypoint key generation.
+- [x] Google OAuth client configured on hosted deployment (ID token + JWKS verification).
+- [x] Independent ML-DSA-65 verification via PQClean/pqcrypto.
+- [x] Per-account refund idempotency + existing-DB migration + 2 regression tests (46 total).
+- [x] Root docs moved to `internal/`; README rewritten in reference style with real hosted screenshots.
+- [ ] User merges PR #1 and submits on DoraHacks.

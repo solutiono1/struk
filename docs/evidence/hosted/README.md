@@ -11,3 +11,10 @@ Target: **https://struk-production.up.railway.app** (Railway, Docker image built
 - `keys_2026-12-19.json`: hosted public manifest served at `/keys.json` (keys generated on the `/data` volume at first boot).
 
 The hosted smoke session was seeded with an operator-minted signed session cookie (same mechanism as the local demo; no app login bypass), because the Google OAuth client id was not yet configured at deploy time.
+
+## Later same day (2026-12-19)
+
+- `health_google_configured_2026-12-19.json`: `/api/health` after setting `GOOGLE_CLIENT_ID`; `google_auth_configured: true`. The signed-out page rendered the Google Identity Services button (`scripts/capture_screenshots.js`, GIS iframe present, setup note empty).
+- `usage_shots3_2026-12-19.json`: account usage after the screenshot flow (order 1042 live, refund approval, action receipt, Cortensor live, order 1187 mobile).
+- `receipt_verify_action_2026-12-19.json`: the hosted action receipt `rcpt_5cd90207aedb4fb0a5ec2dee7af2b09a` verified with Ed25519 + ML-DSA-65.
+- **Bug found and fixed on the shared hosted DB:** approving the same refund arguments from a second account hit `sqlite3.IntegrityError: UNIQUE constraint failed: refunds.idempotency_key`. Refund idempotency is now `UNIQUE(account_id, idempotency_key)` with an automatic table migration in `store.init_db` and two regression tests (46 offline tests total). The live hosted retry then issued `rf_69c1f4db68a44d9b957b1cb3ed5af43b` and verified the action receipt.

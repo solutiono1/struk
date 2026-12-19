@@ -157,3 +157,12 @@ Last consolidated: 2026-12-15 (Day 1 start). Anything marked "as measured" was o
 - Frontend: all em/en dashes removed from `web/` (0 matches in served HTML).
 - Test suite now 44 tests (`tests/test_config_overrides.py`).
 - Google OAuth browser sign-in still pending user-created `GOOGLE_CLIENT_ID` with origin `https://struk-production.up.railway.app`.
+
+## 15. Pre-submission fixes (2026-12-19, later)
+
+- Hosted Google OAuth client configured (`GOOGLE_CLIENT_ID` set on Railway); `/api/health` reports `google_auth_configured: true` and the signed-out hosted page renders the real Google Identity Services button. Live browser sign-in click remains the user's final check.
+- Root docs moved into `internal/` (`AGENTS.md`, `CLAUDE.md`, `BUILDING_BLOCKS_TESTED.md`, `THIRD_PARTY.md`, `THREAT_MODEL.md`, `WHAT_WE_LEARNED.md`); root keeps `README.md` and `LICENSE`. Internal links updated.
+- README rewritten in the style of reference project READMEs (centered header, status table, plain-language story, "what's real and what isn't", screenshots, developer section).
+- Real screenshots captured from the hosted site into `docs/screenshots/raw/` and copied to `docs/screenshots/*.png` (`scripts/capture_screenshots.js`): sign-in, retail order, ledger, receipt verified/tampered, approval pending/approved, action receipt, Cortensor live, mobile.
+- Hosted bug fixed: refund idempotency is now per account (`UNIQUE(account_id, idempotency_key)`) with automatic migration for existing DBs; the hosted volume migrated in place. Two new regression tests; suite is now **46 passed**.
+- Hosted verify of action receipt `rcpt_5cd90207aedb4fb0a5ec2dee7af2b09a`: Ed25519 + ML-DSA-65 both valid.
