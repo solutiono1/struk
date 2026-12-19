@@ -18,7 +18,18 @@ import httpx
 from openminion import tool
 
 ROOT = Path(__file__).resolve().parents[2]
-SNAPSHOT_PATH = ROOT / "tenants" / "fixtures" / "cortensor_snapshot.json"
+DEFAULT_SNAPSHOT_PATH = ROOT / "tenants" / "fixtures" / "cortensor_snapshot.json"
+
+
+def _snapshot_path() -> Path:
+    raw = (os.environ.get("STRUK_FIXTURES_DIR") or "").strip()
+    if not raw:
+        return DEFAULT_SNAPSHOT_PATH
+    base = Path(raw).expanduser()
+    if not base.is_absolute():
+        base = (ROOT / base).resolve()
+    candidate = base / "cortensor_snapshot.json"
+    return candidate if candidate.exists() else DEFAULT_SNAPSHOT_PATH
 
 
 def observed_now() -> str:
@@ -26,7 +37,7 @@ def observed_now() -> str:
 
 
 def _snapshot() -> dict[str, Any]:
-    return json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8"))
+    return json.loads(_snapshot_path().read_text(encoding="utf-8"))
 
 
 def _timeout() -> float:

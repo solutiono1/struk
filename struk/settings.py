@@ -53,6 +53,19 @@ def _bool(name: str, default: bool) -> bool:
     return raw in {"1", "true", "yes", "on"}
 
 
+# Published list prices (USD per 1M tokens) for the models we ship with. These
+# are estimates for the ledger, not billing data: the provider invoice is the
+# source of truth. Env vars override them. Source checked 2026-12-18:
+# https://models.litellm.ai/models/gemini-3.1-flash-lite-preview
+DEFAULT_MODEL_PRICES: dict[str, tuple[float, float]] = {
+    "gemini-3.1-flash-lite-preview": (0.25, 1.50),
+}
+
+
+def _model_prices(model: str) -> tuple[float | None, float | None]:
+    return DEFAULT_MODEL_PRICES.get(model, (None, None))
+
+
 @dataclass(frozen=True)
 class Settings:
     root: Path
@@ -96,6 +109,10 @@ def get_settings() -> Settings:
         # Local development only. Set SESSION_SECRET in any deployed instance so
         # sessions survive restarts and are not forgeable across processes.
         session_secret = secrets.token_urlsafe(48)
+    model = (os.environ.get("STRUK_MODEL") or "gemini-3.1-flash-lite-preview").strip()
+    default_input_price, default_output_price = _model_prices(model)
+    input_price = _optional_float("STRUK_INPUT_USD_PER_MTOK")
+    output_price = _optional_float("STRUK_OUTPUT_USD_PER_MTOK")
     return Settings(
         root=ROOT,
         data_dir=data_dir,
@@ -110,15 +127,15 @@ def get_settings() -> Settings:
         google_client_id=(os.environ.get("GOOGLE_CLIENT_ID") or "").strip(),
         session_secret=session_secret,
         origin=(os.environ.get("STRUK_ORIGIN") or "http://localhost:8000").rstrip("/"),
-        model=(os.environ.get("STRUK_MODEL") or "gemini-3.1-flash-lite-preview").strip(),
+        model=model,
         strong_model=(
             os.environ.get("STRUK_STRONG_MODEL")
             or os.environ.get("STRUK_MODEL")
             or "gemini-3.1-flash-lite-preview"
         ).strip(),
         turn_timeout_seconds=_float("STRUK_TURN_TIMEOUT_SECONDS", 180.0),
-        input_usd_per_mtok=_optional_float("STRUK_INPUT_USD_PER_MTOK"),
-        output_usd_per_mtok=_optional_float("STRUK_OUTPUT_USD_PER_MTOK"),
+        input_usd_per_mtok=input_price if input_price is not None else default_input_price,
+        output_usd_per_mtok=output_price if output_price is not None else default_output_price,
         base_url=(
             os.environ.get("OPENAI_BASE_URL")
             or "https://generativelanguage.googleapis.com/v1beta/openai"

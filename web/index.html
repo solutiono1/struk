@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Struk — receipts for AI work</title>
+<title>Struk · receipts for AI work</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
@@ -741,12 +741,12 @@
     </div>
   </div>
 
-  <p class="note" id="tenantNote">live — every answer is a real OpenMinion run. the runtime decides, tools return dated evidence, approvals hold write actions until a human clicks, and every turn gets a signed receipt.</p>
+  <p class="note" id="tenantNote">live · every answer is a real OpenMinion run. the runtime decides, tools return dated evidence, approvals hold write actions until a human clicks, and every turn gets a signed receipt.</p>
 
   <main>
     <section class="chat-col">
       <div class="panel-label">
-        <span id="chatLabel">CUSTOMER VIEW — RETAIL DESK</span>
+        <span id="chatLabel">CUSTOMER VIEW · RETAIL DESK</span>
         <span id="chatScope" class="mono" style="letter-spacing:0;text-transform:none"></span>
       </div>
       <div class="chat-body" id="chatBody"></div>
@@ -759,16 +759,16 @@
 
     <section class="ledger-col">
       <div class="panel-label">
-        <span>LEDGER — LIVE</span>
+        <span>LEDGER · LIVE</span>
         <button class="tear-btn" id="tearBtn">tear off receipt</button>
       </div>
       <div class="slit"></div>
       <div class="ledger-scroll" id="ledgerScroll">
-        <div class="ledger-empty">no charges yet — ask something.</div>
+        <div class="ledger-empty">no charges yet · ask something.</div>
       </div>
       <div class="ledger-total">
         <span class="label">TOTAL SPEND</span>
-        <span class="amount mono" id="totalAmount">—</span>
+        <span class="amount mono" id="totalAmount">-</span>
       </div>
       <div class="entry-micro">token counts are measured runtime facts. dollar costs are an estimate from a configured price table; a dash means no price is configured, not zero. click a receipt to verify it.</div>
       <div class="usage-stats mono" id="usageNote"></div>
@@ -782,7 +782,7 @@
       </a>
     </div>
     <div>built on OpenMinion 0.1 · ledger UI adapted from our earlier build · <a href="/legal/terms" target="_blank">terms</a> · <a href="/legal/privacy" target="_blank">privacy</a> · <a href="/legal/cookies" target="_blank">cookies</a> · <a href="/keys.json" target="_blank">public keys</a></div>
-    <div style="margin-top:6px">demo data only — no real orders or refunds. no email is sent. no reviews feature exists.</div>
+    <div style="margin-top:6px">demo data only · no real orders or refunds. no email is sent. no reviews feature exists.</div>
   </footer>
 </div>
 
@@ -860,7 +860,7 @@
     return s.length > n ? s.slice(0, n) + '…' : s;
   }
   function fmtTime(value){
-    if(!value) return '—';
+    if(!value) return '-';
     const d = new Date(value);
     return isNaN(d.getTime()) ? String(value) : d.toLocaleString();
   }
@@ -1003,7 +1003,7 @@
     const info = tenantInfo(currentTenant);
     const select = $('tenantSelect');
     if(select.value !== currentTenant) select.value = currentTenant;
-    $('chatLabel').textContent = 'CUSTOMER VIEW — ' + String(info.label || currentTenant).toUpperCase();
+    $('chatLabel').textContent = 'CUSTOMER VIEW · ' + String(info.label || currentTenant).toUpperCase();
     const mode = $('tenantMode');
     if(currentTenant === 'cortensor'){
       mode.textContent = 'READ-ONLY · LIVE + SNAPSHOT';
@@ -1133,11 +1133,11 @@
   }
 
   function microCopyForStatus(status){
-    if(status === 'CACHE_HIT' || status === 'CACHE_HIT_ESCALATED') return 'seen this exact question before — no model call, no spend.';
-    if(status === 'ROUTED') return 'in scope — answered from dated tool evidence.';
-    if(status === 'ESCALATED') return 'sensitive — answered with the stronger model and held up for review.';
-    if(status === 'HELD') return "not answered by a bot — flagged for a human.";
-    if(status === 'APPROVAL_REQUIRED') return 'write action proposed — waiting for a human decision.';
+    if(status === 'CACHE_HIT' || status === 'CACHE_HIT_ESCALATED') return 'seen this exact question before · no model call, no spend.';
+    if(status === 'ROUTED') return 'in scope · answered from dated tool evidence.';
+    if(status === 'ESCALATED') return 'sensitive · answered with the stronger model and held up for review.';
+    if(status === 'HELD') return "not answered by a bot · flagged for a human.";
+    if(status === 'APPROVAL_REQUIRED') return 'write action proposed · waiting for a human decision.';
     if(status === 'ACTION_APPROVED') return 'human approved the exact invocation; executed once.';
     if(status === 'ACTION_DENIED') return 'human denied the action; nothing executed.';
     if(status === 'ACTION_FAILED') return 'approved action failed validation; nothing moved.';
@@ -1297,7 +1297,7 @@
 
   function fmt(n){ return '$' + (n || 0).toFixed(4); }
   function fmtCost(cost, isEstimate){
-    if(cost === null || cost === undefined) return '— (unpriced)';
+    if(cost === null || cost === undefined) return '- (unpriced)';
     return fmt(cost) + (isEstimate ? ' est.' : '');
   }
 
@@ -1308,7 +1308,7 @@
     const cacheHits = (tiers.exact_response || 0) + (tiers.semantic || 0);
     const costLine = (typeof data.total_cost === 'number')
       ? fmt(data.total_cost) + (data.cost_is_estimate ? ' est.' : '')
-      : '— (unpriced)';
+      : '- (unpriced)';
     el.innerHTML = `
       <div class="stat"><span class="k">requests</span><span>${esc(data.request_count)}</span></div>
       <div class="stat"><span class="k">answered</span><span>${esc(data.success_count)}</span></div>
@@ -1359,7 +1359,7 @@
       .join('');
 
     el.innerHTML = `
-      <div class="entry-row"><span class="k">#${entryCount} · ${esc(now)}</span><span>${esc(model || '—')}</span></div>
+      <div class="entry-row"><span class="k">#${entryCount} · ${esc(now)}</span><span>${esc(model || '-')}</span></div>
       <div class="entry-row"><span class="${statusClass}">${esc(displayLabelForStatus(status))}</span><span>${esc(fmtCost(cost, costIsEstimate))}</span></div>
       ${extraCostLines}
       ${receiptId ? `<div class="entry-row"><span class="k">receipt</span><button class="receipt-link" data-receipt="${esc(receiptId)}">${esc(short(receiptId, 22))} ▸ verify</button></div>` : ''}
@@ -1401,7 +1401,7 @@
       if(micro) lines.push(`   ${micro}`);
     });
     lines.push('-'.repeat(42));
-    lines.push('TOTAL SPEND   ' + (totalPriced ? fmt(total) : '— (unpriced)'));
+    lines.push('TOTAL SPEND   ' + (totalPriced ? fmt(total) : '- (unpriced)'));
     const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -1488,7 +1488,7 @@
   const drawerBody = $('drawerBody');
 
   function kvRows(rows){
-    return `<div class="kv">${rows.map(([k, v]) => `<div class="k">${esc(k)}</div><div class="v">${esc(v === null || v === undefined || v === '' ? '—' : v)}</div>`).join('')}</div>`;
+    return `<div class="kv">${rows.map(([k, v]) => `<div class="k">${esc(k)}</div><div class="v">${esc(v === null || v === undefined || v === '' ? '-' : v)}</div>`).join('')}</div>`;
   }
 
   function integrityHtml(r, verify, note){
@@ -1496,14 +1496,14 @@
     if(verify){
       const good = !!verify.ok;
       const sigs = (verify.signatures || []).map(s =>
-        `<div>${esc(s.alg)} · ${esc(s.key_id || '')} — ${s.ok ? 'verified' : 'FAILED'}${s.detail && !s.ok ? ' · ' + esc(short(s.detail, 120)) : ''}</div>`
+        `<div>${esc(s.alg)} · ${esc(s.key_id || '')} · ${s.ok ? 'verified' : 'FAILED'}${s.detail && !s.ok ? ' · ' + esc(short(s.detail, 120)) : ''}</div>`
       ).join('');
       const reasons = (verify.reasons || []).length
         ? `<div style="color:var(--red);margin-top:4px">${(verify.reasons || []).map(x => '• ' + esc(x)).join('<br>')}</div>` : '';
       return `<div class="integrity-box ${good ? 'ok' : 'bad'}">
         <div class="verdict">${good ? 'VERIFIED · BOTH SIGNATURES VALID' : 'VERIFICATION FAILED'}</div>
-        <div>merkle root ${esc(verify.merkle_root_sha256 || verify.computed_merkle_root_sha256 || '—')}</div>
-        <div>recomputed root ${esc(verify.computed_merkle_root_sha256 || '—')}</div>
+        <div>merkle root ${esc(verify.merkle_root_sha256 || verify.computed_merkle_root_sha256 || '-')}</div>
+        <div>recomputed root ${esc(verify.computed_merkle_root_sha256 || '-')}</div>
         ${sigs}${reasons}
         ${note ? `<div style="color:var(--ink-soft);margin-top:5px">${esc(note)}</div>` : ''}
       </div>`;
@@ -1511,8 +1511,8 @@
     const sigs = (integ.signatures || []).map(s => `<div>${esc(s.alg)} · ${esc(s.key_id)} · ${esc(short(s.sig, 26))}</div>`).join('');
     return `<div class="integrity-box">
       <div class="verdict">${esc(String(integ.status || 'unknown').toUpperCase())}</div>
-      <div>${esc(integ.canonicalization || '—')} · ${esc(integ.hash || '—')} · manifest v${esc(integ.manifest_version === null || integ.manifest_version === undefined ? '—' : integ.manifest_version)}</div>
-      <div>merkle root ${esc(short(integ.merkle_root_sha256 || '—', 40))}</div>
+      <div>${esc(integ.canonicalization || '-')} · ${esc(integ.hash || '-')} · manifest v${esc(integ.manifest_version === null || integ.manifest_version === undefined ? '-' : integ.manifest_version)}</div>
+      <div>merkle root ${esc(short(integ.merkle_root_sha256 || '-', 40))}</div>
       ${sigs}
       ${integ.note ? `<div style="color:var(--red)">${esc(integ.note)}</div>` : ''}
     </div>`;
@@ -1529,10 +1529,10 @@
     const evidence = r.evidence || [];
 
     const phaseRows = phases.map(p => `<tr>
-      <td>${esc(p.name)}</td><td>${esc(p.model || '—')}</td>
+      <td>${esc(p.name)}</td><td>${esc(p.model || '-')}</td>
       <td>${esc(p.input_tokens)} / ${esc(p.output_tokens)}</td>
       <td>${esc(p.calls)}</td>
-      <td>${p.cost_usd === null || p.cost_usd === undefined ? '—' : esc(fmt(p.cost_usd)) + (p.cost_is_estimate ? ' est.' : '')}</td>
+      <td>${p.cost_usd === null || p.cost_usd === undefined ? '-' : esc(fmt(p.cost_usd)) + (p.cost_is_estimate ? ' est.' : '')}</td>
     </tr>`).join('');
 
     const claimRows = (grounding.claims || []).map(c => `<tr>
@@ -1544,7 +1544,7 @@
     const evidenceHtml = evidence.length ? evidence.map((item, idx) => `
       <div class="receipt-section" style="margin-top:8px">
         <div class="mono" style="font-size:11px;font-weight:600">${esc(item.tool_name)} ${item.ok ? '· ok' : '· FAILED'}</div>
-        <div class="entry-micro">call ${esc(item.call_id)} · source ${esc(item.source || '—')} · observed ${esc(item.observed_at || '—')} · sha256 ${esc(short(item.result_sha256, 24))}</div>
+        <div class="entry-micro">call ${esc(item.call_id)} · source ${esc(item.source || '-')} · observed ${esc(item.observed_at || '-')} · sha256 ${esc(short(item.result_sha256, 24))}</div>
         <pre>${esc(JSON.stringify(item.result, null, 2))}</pre>
       </div>`).join('') : '<div class="entry-micro">no tool evidence on this receipt</div>';
 

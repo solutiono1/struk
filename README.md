@@ -25,7 +25,7 @@ git clone https://github.com/solutiono1/struk.git
 cd struk
 python3.12 -m venv .venv
 .venv/bin/pip install -e ".[dev]"        # or: uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -e ".[dev]"
-.venv/bin/python -m pytest -q             # 41 offline tests (clean-clone log: docs/REPRODUCIBILITY.md)
+.venv/bin/python -m pytest -q             # 44 offline tests (clean-clone log: docs/REPRODUCIBILITY.md)
 cp .env.example .env                      # fill GEMINI_API_KEY, SESSION_SECRET, GOOGLE_CLIENT_ID
 .venv/bin/uvicorn app.main:app --port 8000
 ```
@@ -68,14 +68,14 @@ PY
 | `STRUK_KEYS_DIR` | receipt private-key dir (default `./data/keys`; must match repo `keys.json` for signing) |
 | `STRUK_INPUT_USD_PER_MTOK`, `STRUK_OUTPUT_USD_PER_MTOK` | optional price table; if unset costs show as unknown/unpriced, never invented |
 
-Secrets are never committed; `.env`, `data/`, `.openminion/`, `.venv/`, and private keys are gitignored. `keys.json` contains only public keys. Recorded evidence runs used OpenMinion **0.1.26**; a fresh clone on 2026-12-17 resolved **0.1.27** from PyPI and all 41 offline tests still passed (see [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md)).
+Secrets are never committed; `.env`, `data/`, `.openminion/`, `.venv/`, and private keys are gitignored. `keys.json` contains only public keys. Recorded evidence runs used OpenMinion **0.1.26**; a fresh clone on 2026-12-17 resolved **0.1.27** from PyPI and all 44 offline tests still passed (see [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md)).
 
 ## What works
 
 | Area | Implementation | Evidence |
 |---|---|---|
 | OpenMinion runtime | `struk/runtime.py` creates an `Agent` per tenant with explicit tools, captures `run_id`, session, stats, phases, tool events; guards failures and leaked tool-call prose | `docs/evidence/day1/`, `docs/evidence/day2/` |
-| Tenant tools | `struk/tools/retail.py`: `lookup_order`, `get_return_policy` (`READ_ONLY`), `issue_refund` (`WRITE_SAFE`, approval-gated); `struk/tools/cortensor.py`: `check_network_status` (live + snapshot fallback), `lookup_model_catalog` | 41 offline tests + live smoke |
+| Tenant tools | `struk/tools/retail.py`: `lookup_order`, `get_return_policy` (`READ_ONLY`), `issue_refund` (`WRITE_SAFE`, approval-gated); `struk/tools/cortensor.py`: `check_network_status` (live + snapshot fallback), `lookup_model_catalog` | 44 offline tests + live smoke |
 | Structured triage | `struk/routing.py`: Pydantic `TriageVerdict`, tenant intent allowlist, confidence threshold, fail-safe hold, strong profile for sensitive intents; degrades to agent loop if triage transport fails | `tests/test_day2.py`, live summary |
 | Approval hold | OpenMinion `approval_callback` stores exact invocation args and returns `False`; only `POST /api/approvals/{id}` with human approve runs `issue_refund_impl`, idempotent by invocation hash. Deny/expire never executes | live refund: `rf_9d65e54e927f4d6cb9e21407d81f1991`, replay returned same refund, one DB row |
 | Grounding | `struk/grounding.py`: deterministic claim extraction checked against tool evidence (dicts + legacy JSON strings); ungrounded answer held; ISO date/time parts matched | order answer: 4 claims checked; `tests/test_day2.py` |
@@ -166,7 +166,7 @@ This is product hygiene, not legal advice. Details: [`internal/compliance.md`](i
 ## Tests and evidence
 
 ```bash
-.venv/bin/python -m pytest -q                         # 41 offline tests, no network/API key
+.venv/bin/python -m pytest -q                         # 44 offline tests, no network/API key
 # Live full flow (needs GEMINI_API_KEY, SESSION_SECRET, fresh dirs):
 export GEMINI_API_KEY=... SESSION_SECRET=... STRUK_KEYS_DIR="$PWD/data/keys"
 export STRUK_DATA_DIR=/tmp/struk-live OPENMINION_HOME=/tmp/struk-live/openminion OPENMINION_DATA_ROOT=/tmp/struk-live/openminion
@@ -183,11 +183,11 @@ rm -rf /tmp/struk-live
 
 ## Honest limitations
 
-- The retail tenant is a **demo fixture ledger**; no real orders, payments, or money movement exist.
-- Costs are unpriced unless `STRUK_INPUT_USD_PER_MTOK`/`STRUK_OUTPUT_USD_PER_MTOK` are set; the UI shows unpriced rather than inventing prices.
+- The hosted demo uses the bundled **retail fixture ledger**; no real orders, payments, or money movement exist. The data path is pluggable: set `STRUK_FIXTURES_DIR` to a directory with the same `retail_orders.json` / `return_policy.json` shape and the tool evidence source changes to `local_fixture` (covered by a test).
+- Costs are list-price **estimates** marked `est.`: the known demo model (`gemini-3.1-flash-lite-preview`) defaults to `$0.25`/1M input and `$1.50`/1M output, and `STRUK_INPUT_USD_PER_MTOK`/`STRUK_OUTPUT_USD_PER_MTOK` override the table. They are not provider billing data; unknown models stay unpriced.
 - Gemini can rate-limit (HTTP 429) after rapid calls; the smoke retries only retryable held responses and records attempts.
 - Grounding is deterministic claim extraction over tool evidence, not a proof of truth; receipts prove what the runtime recorded and signed, not that external data is correct.
-- Private keys for the local deployment are file-based (gitignored, 0600); production key custody/KMS and automatic rotation are out of scope.
+- Private keys for the hosted deployment are generated on first boot on a mounted volume (0600, outside git); production key custody/KMS and automatic rotation are out of scope. ML-DSA-65 signing uses OpenSSL (independent PQClean verification is in `scripts/mldsa_crosscheck.py`).
 - Cortensor live endpoint results are point-in-time; the bundled fallback is clearly labelled with its capture time.
 - No Quest/on-chain anchoring, no PQ transport, no “quantum-safe AI” claim.
 
@@ -201,7 +201,7 @@ rm -rf /tmp/struk-live
 | `web/` | ledger UI, legal pages, favicon, bundled fonts |
 | `keys.json` | public receipt signing manifest |
 | `config/openminion/agents.json` | OpenMinion profiles/providers (no secrets) |
-| `tests/` | 41 offline tests |
+| `tests/` | 44 offline tests |
 | `scripts/` | live API smoke + Playwright UI smoke |
 | `docs/evidence/` | raw recorded live/UI/upstream evidence |
 | `docs/demo/` | recorded demo MP4, poster, captions, run log, disclosures |
