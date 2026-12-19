@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import json
 import os
 from pathlib import Path
@@ -155,6 +156,25 @@ def test_receipt_signing_and_tamper_detection(tmp_path: Path) -> None:
     bad = verify_receipt_with_settings(tampered, settings)
     assert bad["ok"] is False
     assert any("merkle root mismatch" in reason for reason in bad["reasons"])
+
+    # Independent backend check: verify the OpenSSL-produced ML-DSA-65
+    # signature with PQClean via pqcrypto, when the optional extra is installed.
+    ml_dsa_65 = pytest.importorskip("pqcrypto.sign.ml_dsa_65")
+    from struk.signing import receipt_merkle_root
+
+    manifest = json.loads((tmp_path / "keys.json").read_text(encoding="utf-8"))
+    ml_sig = next(s for s in sealed["integrity"]["signatures"] if s["alg"] == "ML-DSA-65")
+    ml_key = manifest["keys"][ml_sig["key_id"]]
+    pem_body = "".join(
+        line for line in ml_key["public_key"].splitlines() if not line.startswith("-----")
+    )
+    raw_public = base64.b64decode(pem_body)[-ml_dsa_65.PUBLIC_KEY_SIZE :]
+    root, _ = receipt_merkle_root(sealed)
+    signature = base64.b64decode(ml_sig["sig"])
+    ml_dsa_65.verify(raw_public, bytes.fromhex(root), signature)
+    tampered_root, _ = receipt_merkle_root(tampered)
+    with pytest.raises(Exception):
+        ml_dsa_65.verify(raw_public, bytes.fromhex(tampered_root), signature)
 
     # Manifest is public-only: no private key material.
     manifest_text = (tmp_path / "keys.json").read_text(encoding="utf-8")

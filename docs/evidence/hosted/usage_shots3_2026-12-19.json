@@ -1,0 +1,1 @@
+{"request_count":6,"success_count":4,"held_count":1,"cache_tiers":{"exact_response":0,"semantic":0},"avg_latency_ms":null,"customer_saved":null,"benchmark_direct_cost":null,"actual_upstream_cost":0.01867925,"total_cost":0.01867925,"cost_is_estimate":true,"input_tokens":58865,"output_tokens":2642}

@@ -20,7 +20,7 @@ Newest entries at the bottom. Format: date — decision — why — alternatives
 
 ## 2026-12-14 — D5: PQC scope = seal only, honest terms
 - Hybrid Ed25519 + ML-DSA-65 over SHA-256 Merkle root; RFC 8785 JCS; key manifest with rotation; offline `verify`; OpenSSL cross-check. No "quantum-safe AI", no PQ transport, no PQ-chain story. EVM anchor is optional stretch and never called PQC.
-- Verified OpenSSL 3.5.5 ML-DSA-65 works; `cryptography` here lacks ml_dsa; `dilithium-py` pure Python available.
+- Verified OpenSSL 3.5.5 ML-DSA-65 works; `cryptography` here lacks ml_dsa. Independent verification added with PQClean/`pqcrypto`; signing remains OpenSSL-only.
 
 ## 2026-12-14 — D6: Provider-agnostic, Gemini first
 - Demo uses Gemini via OpenMinion `openai` provider at Google's OpenAI-compatible base URL. Portal is degraded (45% success 24h, 401 without key) and has no access key here; Portal supported as config switch only if a key exists. Document Portal reliability as a finding, never a dependency.

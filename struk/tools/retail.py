@@ -26,12 +26,30 @@ ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = ROOT / "tenants" / "fixtures"
 
 
+def _fixtures_dir() -> Path:
+    """Bundled demo fixtures, or a directory pointed to by STRUK_FIXTURES_DIR.
+
+    The JSON shape is the same, so an operator can export a real catalog and
+    mount it without code changes. The receipt source field says which one ran.
+    """
+
+    raw = (os.environ.get("STRUK_FIXTURES_DIR") or "").strip()
+    if not raw:
+        return FIXTURES
+    candidate = Path(raw).expanduser()
+    return candidate if candidate.is_absolute() else (ROOT / candidate).resolve()
+
+
+def _fixture_source() -> str:
+    return "demo_fixture" if _fixtures_dir() == FIXTURES else "local_fixture"
+
+
 def observed_now() -> str:
     return datetime.now(UTC).isoformat()
 
 
 def _load_json(name: str) -> dict[str, Any]:
-    return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
+    return json.loads((_fixtures_dir() / name).read_text(encoding="utf-8"))
 
 
 def _orders() -> dict[str, Any]:
@@ -52,14 +70,14 @@ def lookup_order(order_id: str) -> dict[str, Any]:
             "found": False,
             "order_id": str(order_id),
             "observed_at": observed_now(),
-            "source": "demo_fixture",
+            "source": _fixture_source(),
             "message": "No order with that id exists in the demo ledger.",
         }
     return {
         "found": True,
         "order": order,
         "observed_at": observed_now(),
-        "source": "demo_fixture",
+        "source": _fixture_source(),
         "fixture_version": _load_json("retail_orders.json").get("fixture_version"),
     }
 
@@ -73,7 +91,7 @@ def get_return_policy(topic: str = "returns") -> dict[str, Any]:
         "topic": topic,
         "policy": policy,
         "observed_at": observed_now(),
-        "source": "demo_fixture",
+        "source": _fixture_source(),
     }
 
 
@@ -163,7 +181,7 @@ def issue_refund_impl(
         "source": "demo_fixture_ledger",
         "mode": os.environ.get("STRUK_REFUND_MODE", "fixture"),
     }
-    store.add_refund(
+    stored = store.add_refund(
         db_path,
         account_id=account_id,
         tenant=tenant,
@@ -174,4 +192,7 @@ def issue_refund_impl(
         idempotency_key=idempotency_key,
         result=result,
     )
-    return result
+    stored_result = json.loads(stored["result_json"])
+    if stored_result.get("refund_id") != result["refund_id"]:
+        stored_result["idempotent_replay"] = True
+    return stored_result

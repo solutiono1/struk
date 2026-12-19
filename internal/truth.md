@@ -139,3 +139,41 @@ Last consolidated: 2026-12-15 (Day 1 start). Anything marked "as measured" was o
 
 - Struk **PR #1** opened: https://github.com/solutiono1/struk/pull/1 (base `main`, head `phase-2-day2-tools`, commits `4093c2e`, `dbf8061`, `0c67030`, `6fd76a7`). OPEN, not merged.
 - Upstream OpenMinion issue #1227 and PR #1228: OPEN, awaiting maintainers.
+
+## 13. Independent ML-DSA verification (2026-12-19)
+
+- Installed optional `pqcrypto 1.0.0` (PQClean/liboqs) and added `scripts/mldsa_crosscheck.py`: verifies the OpenSSL-produced ML-DSA-65 signature over the receipt Merkle root with PQClean.
+- Result on `docs/evidence/day2/receipt_retail_order.json`: original `VERIFIED`; tampered `status→ESCALATED` raises `InvalidSignatureError`. Output: `docs/evidence/day2/mldsa_pqclean_crosscheck.txt`.
+- `tests/test_receipt.py` cross-verifies fresh signed receipts with pqcrypto when the optional `pq` extra is installed (`pytest.importorskip`); default test run still 41 tests.
+- Boundary: signing remains OpenSSL-only; this is independent verification, not an independent signing backend.
+
+## 14. Hosted deployment + fixes (2026-12-19)
+
+- Railway service `struk` in project `ciro`, volume `/data` mounted; live at https://struk-production.up.railway.app. Docker image builds Python 3.12 + OpenSSL 3.5.5 from source for ML-DSA-65.
+- Health/config live: OpenMinion 0.1.27, pricing configured, signing keys generated at first boot on `/data/keys.json`.
+- Hosted live smoke: retail order 1042 `ROUTED` grounded, 13,315 in / 392 out, cost estimate `$0.00391675`, receipt `rcpt_f8d5b86480664a919168cdfb9e3213a2` verified Ed25519 + ML-DSA-65; Cortensor `ROUTED` source `live`; normalized repeat `CACHE_HIT` 0 tokens. Evidence: `docs/evidence/hosted/`.
+- Pricing: built-in list-price defaults for `gemini-3.1-flash-lite-preview` ($0.25/$1.50 per 1M tokens), marked estimate; env override. No longer unpriced by default.
+- Fixtures: `STRUK_FIXTURES_DIR` overrides bundled data dir for retail and Cortensor snapshot; evidence source becomes `local_fixture`.
+- Frontend: all em/en dashes removed from `web/` (0 matches in served HTML).
+- Test suite now 44 tests (`tests/test_config_overrides.py`).
+- Google OAuth browser sign-in still pending user-created `GOOGLE_CLIENT_ID` with origin `https://struk-production.up.railway.app`.
+
+## 15. Pre-submission fixes (2026-12-19, later)
+
+- Hosted Google OAuth client configured (`GOOGLE_CLIENT_ID` set on Railway); `/api/health` reports `google_auth_configured: true` and the signed-out hosted page renders the real Google Identity Services button. Live browser sign-in click remains the user's final check.
+- Root docs moved into `internal/` (`AGENTS.md`, `CLAUDE.md`, `BUILDING_BLOCKS_TESTED.md`, `THIRD_PARTY.md`, `THREAT_MODEL.md`, `WHAT_WE_LEARNED.md`); root keeps `README.md` and `LICENSE`. Internal links updated.
+- README rewritten in the style of reference project READMEs (centered header, status table, plain-language story, "what's real and what isn't", screenshots, developer section).
+- Real screenshots captured from the hosted site into `docs/screenshots/raw/` and copied to `docs/screenshots/*.png` (`scripts/capture_screenshots.js`): sign-in, retail order, ledger, receipt verified/tampered, approval pending/approved, action receipt, Cortensor live, mobile.
+- Hosted bug fixed: refund idempotency is now per account (`UNIQUE(account_id, idempotency_key)`) with automatic migration for existing DBs; the hosted volume migrated in place. Two new regression tests; suite is now **46 passed**.
+- Hosted verify of action receipt `rcpt_5cd90207aedb4fb0a5ec2dee7af2b09a`: Ed25519 + ML-DSA-65 both valid.
+
+## 16. Mobile layout rework (2026-12-19)
+
+- Phone layout was jam-packed: wrapped brand tagline + 4-line motto, all topbar buttons on screen, long mono desk note, three stacked prompt rows, and a 2-column receipt drawer. Reworked at `<=640px`: motto/note/scope hidden, desk select + MENU sheet, compact chat bubbles with larger panel height, fade at chat scroll edge, two-line evidence chip (`tool · source` + `seen ...`), swipeable quick prompts, full-width stacked receipt drawer with sticky 2x2 actions and stacked key/value rows; tables scroll horizontally. Added `main > section{min-width:0}` to stop grid min-content overflow.
+- Fixed chat auto-scroll after metadata chips render (`scrollChatToEnd`).
+- Verified locally (390x844) and live hosted deployment (`scripts/capture_mobile_screenshots.js`, order 2201): no horizontal overflow, no console errors. New raw mobile shot in `docs/screenshots/raw/11_mobile.png`.
+- User-supplied backdrop composites (9 desktop shots) copied to `docs/screenshots/backdrop/` and used at the top-level `docs/screenshots/*.png` names referenced by README.
+
+## 17. Merge state (2026-12-19 pre-submission)
+
+- PR #1 merged by author at 03:34 UTC at commit ec3942d. Later work (hosted deploy, pricing/fixtures, PQClean cross-check, per-account refund idempotency + migration, internal docs move, README rewrite, hosted/backdrop screenshots, mobile rework) landed on `phase-2-day2-tools`; PR #2 carries it into `main` (conflict in README resolved to the rewritten README).

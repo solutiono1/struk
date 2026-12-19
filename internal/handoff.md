@@ -68,6 +68,32 @@ Fresh clone of `https://github.com/solutiono1/struk.git` at `phase-2-day2-tools`
 - TestClient route smoke: `/api/health` 200, `/api/config` 200, `/api/usage` 401 unauth, `/legal/privacy` 200, font 200, `/keys.json` 200
 Log + limits: `docs/REPRODUCIBILITY.md`.
 
+## 2026-12-19 pre-deadline additions
+
+- Deadline corrected: DoraHacks live page `2026-12-19 07:59 UTC` (commit `ec3942d`).
+- Independent ML-DSA-65 **verification** via `pqcrypto` (PQClean/liboqs): `scripts/mldsa_crosscheck.py` → original verified, tampered rejected (`docs/evidence/day2/mldsa_pqclean_crosscheck.txt`); optional `pq` extra.
+- Google OAuth live test pending user-created `GOOGLE_CLIENT_ID`; local server running on :8000. Guide given.
+
+## 2026-12-19 hosted state
+
+- Live: https://struk-production.up.railway.app (Railway project `ciro`, service `struk`, volume `/data`).
+- Hosted live run verified: order 1042 routed + grounded, receipt verified (Ed25519 + ML-DSA-65), Cortensor live routed, cache hit. Evidence in `docs/evidence/hosted/`.
+- Pricing default estimates enabled; `STRUK_FIXTURES_DIR` pluggable; em/en dashes removed from frontend; 44 tests.
+- Pending: user creates Google OAuth Web Client with authorized JS origin `https://struk-production.up.railway.app`; then set `GOOGLE_CLIENT_ID` on Railway (`railway variable set GOOGLE_CLIENT_ID=... --service struk`) and test browser sign-in.
+
+## 2026-12-19 late state
+
+- Google OAuth client id configured on Railway; hosted `/api/health` shows `google_auth_configured: true`; GIS button renders on the hosted sign-in page. Pending: user's real browser sign-in click.
+- Refund idempotency bug found on hosted shared DB and fixed (`UNIQUE(account_id, idempotency_key)` + migration); deployed and verified live; 46 tests pass.
+- Root research docs moved to `internal/`; README rewritten in reference style; screenshots captured from hosted site in `docs/screenshots/` (user may supply backdrop versions).
+- PR #1 still open (not merged). Upstream PR #1228 still open.
+
+## 2026-12-19 mobile pass
+
+- Phone UI reworked and deployed (compact topbar + MENU, fade edge, two-line evidence chip, swipeable prompts, stacked receipt drawer). Verified hosted 390x844 with fresh question, no overflow, no console errors. Raw new mobile shot `docs/screenshots/raw/11_mobile.png`; awaiting optional backdrop composite from user if they want it styled like the desktop set.
+- Desktop screenshots replaced with the user's backdrop composites in `docs/screenshots/backdrop/` (same filenames at `docs/screenshots/`).
+- PR #1 was merged by the author at 2026-12-19 03:34 UTC (ec3942d). All later commits are on PR #2, merged to main on explicit author go (2026-12-19). README conflict with author's main edit resolved in favour of the rewritten README. Upstream PR #1228 still open.
+
 ## PR status
 
 - **PR #1:** https://github.com/solutiono1/struk/pull/1 — base `main`, head `phase-2-day2-tools`, includes commits `4093c2e` (Day 1), `dbf8061` (Day 2/3), `0c67030` (Day 4), `6fd76a7` (reproducibility). OPEN; not merged.

@@ -24,7 +24,7 @@ Measured on 2026-12-17 (fresh account/run, Gemini `gemini-3.1-flash-lite-preview
 - Refund proposal (held): **6,606 in / 318 out, 4 calls**.
 - Cortensor status (live fetch): **12,966 in / 815 out, 6 calls**.
 - Day 1 baseline hello with `tools=[]`: **4,628 in / 123 out, 3 calls**; research raw `"hello"` without explicit tools: **11,051 in / 104 out / 1 call**.
-Honest caveat: single provider/session state; token counts vary with prompts/tools/history; prices unavailable in provider response so currency costs are marked unpriced. Deliverable: `docs/WHAT_WE_LEARNED.md` + routing-cost table; raw summaries in `docs/evidence/day2/`.
+Honest caveat: single provider/session state; token counts vary with prompts/tools/history; prices unavailable in provider response so currency costs are marked unpriced. Deliverable: `internal/WHAT_WE_LEARNED.md` + routing-cost table; raw summaries in `docs/evidence/day2/`.
 
 ## C. Architectural gap → upstream issue + PR (ours): F6
 

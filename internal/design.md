@@ -42,6 +42,6 @@ Costs: `exact` only when exact billing known; otherwise suffix `est.`. Zero for 
 
 ## 6. Copy guardrails
 
-- Never say "quantum-safe AI", "100% accurate", "bank-grade", "guaranteed". Say what is verified: "hybrid-signed (Ed25519 + ML-DSA-65); verify offline with OpenSSL/dilithium-py".
+- Never say "quantum-safe AI", "100% accurate", "bank-grade", "guaranteed". Say what is verified: "hybrid-signed (Ed25519 + ML-DSA-65); verify offline with OpenSSL, and ML-DSA-65 cross-checked with PQClean/pqcrypto".
 - Don't call the demo support desk a real merchant; fixtures labelled. Cortensor stats labelled live vs snapshot with timestamp.
 - The wordmark changes from Receipts to **struk**; page title/favicon updated; README credit stays.
