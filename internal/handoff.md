@@ -92,7 +92,7 @@ Log + limits: `docs/REPRODUCIBILITY.md`.
 
 - Phone UI reworked and deployed (compact topbar + MENU, fade edge, two-line evidence chip, swipeable prompts, stacked receipt drawer). Verified hosted 390x844 with fresh question, no overflow, no console errors. Raw new mobile shot `docs/screenshots/raw/11_mobile.png`; awaiting optional backdrop composite from user if they want it styled like the desktop set.
 - Desktop screenshots replaced with the user's backdrop composites in `docs/screenshots/backdrop/` (same filenames at `docs/screenshots/`).
-- PR #1 still open (not merged); upstream PR #1228 still open.
+- PR #1 was merged by the author at 2026-12-19 03:34 UTC (ec3942d). All later commits are on PR #2, merged to main on explicit author go (2026-12-19). README conflict with author's main edit resolved in favour of the rewritten README. Upstream PR #1228 still open.
 
 ## PR status
 

@@ -173,3 +173,7 @@ Last consolidated: 2026-12-15 (Day 1 start). Anything marked "as measured" was o
 - Fixed chat auto-scroll after metadata chips render (`scrollChatToEnd`).
 - Verified locally (390x844) and live hosted deployment (`scripts/capture_mobile_screenshots.js`, order 2201): no horizontal overflow, no console errors. New raw mobile shot in `docs/screenshots/raw/11_mobile.png`.
 - User-supplied backdrop composites (9 desktop shots) copied to `docs/screenshots/backdrop/` and used at the top-level `docs/screenshots/*.png` names referenced by README.
+
+## 17. Merge state (2026-12-19 pre-submission)
+
+- PR #1 merged by author at 03:34 UTC at commit ec3942d. Later work (hosted deploy, pricing/fixtures, PQClean cross-check, per-account refund idempotency + migration, internal docs move, README rewrite, hosted/backdrop screenshots, mobile rework) landed on `phase-2-day2-tools`; PR #2 carries it into `main` (conflict in README resolved to the rewritten README).

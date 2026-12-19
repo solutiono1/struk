@@ -258,6 +258,6 @@ This is product hygiene, not legal advice. Details: [`internal/compliance.md`](i
 
 Built by **Solution** ([github.com/solutiono1](https://github.com/solutiono1), [solutionkanu206128@gmail.com](mailto:solutionkanu206128@gmail.com)) for **Cortensor Hackathon #5**.
 
-- Repo: [github.com/solutiono1/struk](https://github.com/solutiono1/struk) · PR: [#1](https://github.com/solutiono1/struk/pull/1)
+- Repo: [github.com/solutiono1/struk](https://github.com/solutiono1/struk) · PRs: [#1](https://github.com/solutiono1/struk/pull/1), [#2](https://github.com/solutiono1/struk/pull/2)
 - Upstream: OpenMinion issue [#1227](https://github.com/openminion/openminion/issues/1227) · PR [#1228](https://github.com/openminion/openminion/pull/1228)
 - License: Apache-2.0 ([`LICENSE`](LICENSE)). Third-party components: [`internal/THIRD_PARTY.md`](internal/THIRD_PARTY.md).
