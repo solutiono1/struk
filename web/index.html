@@ -519,6 +519,8 @@
   .chip.warn{border-color:var(--red); color:var(--red);}
   .chip.held{border-color:var(--ink); color:var(--ink); background:var(--cream-2);}
   .chip.cache{border-color:var(--green); color:var(--green); border-style:dashed;}
+  .chip.evidence{display:inline-block; text-align:left;}
+  .chip.evidence .ev-seen{display:block; color:var(--ink-soft); font-size:9px;}
   .chip-btn{cursor:pointer; background:transparent; text-decoration:underline; text-underline-offset:2px;}
   .chip-btn:hover{background:var(--ink); color:var(--cream); border-color:var(--ink);}
   .msg.bot .bot-text{min-width:0; flex:1;}
@@ -1329,8 +1331,8 @@
     }
     (data.evidence || []).forEach(item => {
       const head = `evidence: ${esc(item.tool_name)}` + (item.source ? ` · ${esc(item.source)}` : '');
-      const seen = item.observed_at ? `<span class="nowrap">seen ${esc(String(item.observed_at).replace('T', ' ').slice(0, 19) + 'Z')}</span>` : '';
-      parts.push(`<span class="chip" title="${esc(item.result_sha256 || '')}">${head}${seen ? ' · ' + seen : ''}</span>`);
+      const seen = item.observed_at ? `<span class="ev-seen">seen ${esc(String(item.observed_at).replace('T', ' ').slice(0, 19) + 'Z')}</span>` : '';
+      parts.push(`<span class="chip evidence" title="${esc(item.result_sha256 || '')}">${head}${seen}</span>`);
     });
     if(data.receipt_id){
       parts.push(`<button class="chip chip-btn" data-receipt="${esc(data.receipt_id)}">receipt ▸ verify</button>`);
